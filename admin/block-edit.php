@@ -5,13 +5,14 @@ $errorMessage='';$newImage=null;
 try{
     require_permission('manage_blocks');if(!materials_ready()){redirect('admin/');}
     $id=material_id($_GET['id']??'');$row=$id?block_find($id):null;if(isset($_GET['id'])&&!$row){not_found();}
-    $registry=block_registry();$views=views_list();$vocabs=vocabularies();$menus=menu_list();
+    $registry=block_registry();$views=views_list();$vocabs=vocabularies();$menus=menu_list();$publicFields=database()->query('SELECT f.id,f.label,t.label AS type_label FROM cms_content_fields f JOIN cms_content_types t ON t.id=f.type_id WHERE f.public_flag=1 ORDER BY t.label,f.weight,f.id')->fetchAll();
     $data=$row??block_definition_defaults();
     if(!$row){$kind=$_GET['kind']??'';if(is_string($kind)&&isset($registry[$kind])){$data['kind']=$kind;$data['label']=$registry[$kind]['label'];$data['show_title']=(in_array($registry[$kind]['category'],['Системные','Источники страниц','Расширения'],true)||block_context_kind($kind)!==null?0:1);}}
     if(($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
         verify_csrf();
         $raw=[];foreach(array_keys(block_definition_defaults()) as $key){$raw[$key]=post_string($key);}
         if($raw['kind']==='menu'){$raw['body']=post_string('menu_id');}
+        elseif($raw['kind']==='material_field'){$raw['body']=post_string('field_id');}
         elseif($raw['kind']==='html'){$raw['body']=post_string('html_body');}
         elseif($raw['kind']==='site_footer'){$raw['body']=post_string('footer_body');}
         $data=array_replace($data,$raw);
@@ -49,6 +50,7 @@ page_start($id?'Настройка блока':'Новый блок',true);
 <div data-block-kind="image_block"><label for="block_image">Изображение блока</label><?php if($id&&($row['kind']??'')==='image_block'): ?><img class="image-preview" src="<?= e(url('block-image.php?id='.$id)) ?>" alt="Текущее изображение"><?php endif; ?><input type="file" id="block_image" name="block_image" accept="image/png,image/jpeg,image/webp,image/gif"><small>Загруженное изображение доступно посетителям при включении блока. Старые файлы не удаляются автоматически.</small></div>
 <div data-block-kind="view"><label for="view_id">Представление</label><select id="view_id" name="view_id"><option value="">— Выберите —</option><?php foreach($views as $view): ?><option value="<?= e($view['id']) ?>"<?= (int)$data['view_id']===(int)$view['id']?' selected':'' ?>><?= e($view['label']) ?></option><?php endforeach; ?></select><label for="item_limit">Число материалов (1–20)</label><input id="item_limit" name="item_limit" type="number" min="1" max="20" value="<?= e($data['item_limit']) ?>"></div>
 <div data-block-kind="taxonomy"><label for="vocabulary_id">Словарь</label><select id="vocabulary_id" name="vocabulary_id"><option value="">— Выберите —</option><?php foreach($vocabs as $v): ?><option value="<?= e($v['id']) ?>"<?= (int)$data['vocabulary_id']===(int)$v['id']?' selected':'' ?>><?= e($v['label']) ?></option><?php endforeach; ?></select></div>
+<div data-block-kind="material_field"><label for="field_id">Публичное поле</label><select id="field_id" name="field_id"><option value="">— Выберите —</option><?php foreach($publicFields as $f): ?><option value="<?= e($f['id']) ?>"<?= $data['kind']==='material_field'&&(int)$data['body']===(int)$f['id']?' selected':'' ?>><?= e($f['type_label'].' — '.$f['label']) ?></option><?php endforeach; ?></select><small>Выводится только на материалах, которым принадлежит поле. Название блока и его показ можно настроить отдельно. Уберите общий блок публичных полей, чтобы не дублировать это поле.</small></div>
 <div data-block-kind="menu"><label for="menu_id">Меню</label><select id="menu_id" name="menu_id"><option value="">— Выберите —</option><?php foreach($menus as $m): ?><option value="<?= e($m['id']) ?>"<?= $data['kind']==='menu'&&(int)$data['body']===(int)$m['id']?' selected':'' ?>><?= e($m['label']) ?></option><?php endforeach; ?></select><small>Чтобы выводить меню только через блок, выберите в настройках меню регион «Только через блок».</small></div>
 <label class="checkbox-label"><input type="checkbox" name="enabled" value="1"<?= $data['enabled']?' checked':'' ?>> Блок включён во всех размещениях</label>
 <label class="checkbox-label"><input type="checkbox" name="show_title" value="1"<?= $data['show_title']?' checked':'' ?>> Показывать название по умолчанию в новых размещениях</label>

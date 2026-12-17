@@ -122,6 +122,11 @@ function layout_required(string $scope): array
         default=>($kind=page_main_block_kind($scope))!==null?[$kind]:[],
     };
 }
+function layout_required_for_counts(string $scope,array $counts): array
+{
+    if($scope==='home'&&empty($counts['page_home_main'])&&(!empty($counts['material_title'])||!empty($counts['material_text']))){return ['material_title','material_text'];}
+    return layout_required($scope);
+}
 function layout_validate_active(string $scope,array $layout,array $library): void
 {
     if(!isset(layout_modes($scope)[$layout['mode']])){throw new InvalidArgumentException('Режим компоновки недоступен.');}
@@ -131,20 +136,20 @@ function layout_validate_active(string $scope,array $layout,array $library): voi
         if(!$block||!block_context_scope_compatible($block['kind'],$scope)){throw new InvalidArgumentException('Один из блоков удалён или несовместим с типом страницы.');}
         if($r['enabled']&&$block['enabled']){
             $kind=$block['kind'];$counts[$kind]=($counts[$kind]??0)+1;
-            if($layout['mode']==='blocks'&&in_array($kind,layout_required($scope),true)&&!in_array($r['region'],['page_header','content','after_content','page_bottom'],true)){
+            if($layout['mode']==='blocks'&&in_array($kind,array_merge(layout_required($scope),$scope==='home'?['material_title','material_text']:[]),true)&&!in_array($r['region'],['page_header','content','after_content','page_bottom'],true)){
                 throw new InvalidArgumentException('Основные заголовок и содержимое разместите в центральной области.');
             }
         }
     }
     if($layout['mode']==='blocks'){
-        foreach(layout_required($scope) as $kind){
+        foreach(layout_required_for_counts($scope,$counts) as $kind){
             if(($counts[$kind]??0)!==1){throw new InvalidArgumentException('Нужен ровно один включённый блок «'.block_kinds()[$kind].'».');}
         }
     }
 }
 function layout_render_complete(string $scope,array $rendered): bool
 {
-    $required=layout_required($scope);
+    $required=layout_required_for_counts($scope,$rendered);
     if(!$required){return false;}
     foreach($required as $kind){if(($rendered[$kind]??0)!==1){return false;}}
     return true;
@@ -175,7 +180,7 @@ function layout_preset(string $scope,array $library): array
     ];
     if(($main=page_main_block_kind($scope))!==null){$spec[]=[$main,'content',10];}
     if($scope==='material'){
-        array_push($spec,['material_title','page_header',10],['material_subtitle','page_header',20],['material_metadata','page_header',30],['material_image','content',10],['material_text','content',20],['material_sidebar_image','right',20],['material_fields','right',30],['material_terms','after_content',10],['material_outgoing','after_content',20],['material_incoming','after_content',30]);
+        array_push($spec,['material_title','page_header',10],['material_date','page_header',30],['material_summary','content',5],['material_image','content',10],['material_text','content',20],['material_sidebar_image','after_content',5],['material_fields','after_content',8],['material_terms','after_content',10],['material_incoming','after_content',30]);
     }elseif($scope==='vocabulary'){
         array_push($spec,['vocabulary_title','page_header',10],['vocabulary_description','content',10],['vocabulary_terms','content',20]);
     }elseif($scope==='term'){

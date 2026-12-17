@@ -26,6 +26,12 @@ function block_registry(): array
         'menu'=>['label'=>'Меню','category'=>'Источники данных'],
         'material_title'=>['label'=>'Заголовок материала','category'=>'Контекстные: материал','context'=>'material'],
         'material_subtitle'=>['label'=>'Подзаголовок материала','category'=>'Контекстные: материал','context'=>'material'],
+        'material_summary'=>['label'=>'Анонс материала','category'=>'Контекстные: материал','context'=>'material'],
+        'material_date'=>['label'=>'Дата публикации','category'=>'Контекстные: материал','context'=>'material'],
+        'material_author'=>['label'=>'Автор (имя учётной записи)','category'=>'Контекстные: материал','context'=>'material'],
+        'material_updated'=>['label'=>'Дата изменения','category'=>'Контекстные: материал','context'=>'material'],
+        'material_status'=>['label'=>'Статус материала','category'=>'Контекстные: материал','context'=>'material'],
+        'material_field'=>['label'=>'Отдельное дополнительное поле','category'=>'Контекстные: материал','context'=>'material'],
         'material_text'=>['label'=>'Текст материала','category'=>'Контекстные: материал','context'=>'material'],
         'material_image'=>['label'=>'Основное изображение материала','category'=>'Контекстные: материал','context'=>'material'],
         'material_sidebar_image'=>['label'=>'Дополнительное изображение материала','category'=>'Контекстные: материал','context'=>'material'],
@@ -163,6 +169,11 @@ function block_normalize(array $raw,array $views,array $vocabs,array $types): ar
         $menuId=material_id($data['body']);
         if(!$menuId||!menu_find($menuId)){throw new InvalidArgumentException('Выберите существующее меню.');}
         $data['body']=(string)$menuId;
+    }elseif($data['kind']==='material_field'){
+        $fieldId=material_id($data['body']);
+        $q=database()->prepare('SELECT id FROM cms_content_fields WHERE id=? AND public_flag=1');$q->execute([$fieldId]);
+        if(!$fieldId||!$q->fetchColumn()){throw new InvalidArgumentException('Выберите публичное дополнительное поле.');}
+        $data['body']=(string)$fieldId;
     }elseif($data['kind']!=='text'){$data['body']='';}
     if(($data['kind']==='view'&&!$data['view_id'])||($data['kind']==='taxonomy'&&!$data['vocabulary_id'])){throw new InvalidArgumentException('Выберите источник содержимого блока.');}
     if(!region_scope_compatible($data['region'],$data['page_scope'])){throw new InvalidArgumentException('Этот регион доступен только на странице материала или на главной с материалом в качестве источника.');}
