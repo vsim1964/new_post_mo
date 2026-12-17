@@ -34,7 +34,7 @@ $GLOBALS['cms_page_layout']['regions']=$regions;
 <div class="postmo-masthead">
 <a class="brand postmo-brand" href="<?= e(url()) ?>" aria-label="<?= e($state['site_name']) ?>">
 <?php if($state['logo']!==''): ?><img class="site-logo" src="<?= e(url('logo.php')) ?>" alt=""><?php endif; ?>
-<span class="postmo-brand-text"><span class="postmo-wordmark"><?= e($state['site_name']) ?></span><span class="postmo-brand-caption">Энциклопедия постмодерна</span></span></a>
+<span class="postmo-brand-text"><span class="postmo-wordmark"><?= e($state['site_name']) ?></span></span></a>
 <div class="postmo-utilities">
 <a class="postmo-map-trigger" data-map-open href="<?= e(url('taxonomy.php')) ?>" aria-haspopup="dialog" aria-controls="postmo-site-map">Карта сайта</a>
 <a class="postmo-login" href="<?= e(url('admin/')) ?>">Вход</a>

@@ -472,11 +472,6 @@
       "kind": "site_title",
       "label": "Название сайта"
     },
-    "caption": {
-      "kind": "text",
-      "label": "Подпись сайта",
-      "body": "Энциклопедия постмодерна"
-    },
     "login": {
       "kind": "login",
       "label": "Вход в управление"
@@ -772,11 +767,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -874,11 +864,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -970,11 +955,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -1064,11 +1044,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -1190,11 +1165,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -1267,11 +1237,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -1356,11 +1321,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -1457,11 +1417,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -1534,11 +1489,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -1615,11 +1565,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -1693,11 +1638,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -1818,11 +1758,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -1917,11 +1852,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -2042,11 +1972,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -2137,11 +2062,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -2262,11 +2182,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -2361,11 +2276,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -2486,11 +2396,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -2581,11 +2486,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -2706,11 +2606,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -2805,11 +2700,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -2930,11 +2820,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -3025,11 +2910,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -3152,11 +3032,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -3247,11 +3122,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -3379,11 +3249,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -3474,11 +3339,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
@@ -3601,11 +3461,6 @@
           20
         ],
         [
-          "caption",
-          "header",
-          30
-        ],
-        [
           "login",
           "header",
           40
@@ -3696,11 +3551,6 @@
           "title",
           "header",
           20
-        ],
-        [
-          "caption",
-          "header",
-          30
         ],
         [
           "login",
