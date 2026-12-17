@@ -106,7 +106,7 @@ function install_cms(array $db, string $site, string $username, string $password
         $pdo->prepare('INSERT INTO cms_users (username, password_hash, role) VALUES (?, ?, ?)')->execute([$username, password_hash($password, PASSWORD_DEFAULT), 'administrator']);
         seed_content_types($pdo);
         seed_roles($pdo);
-        $pdo->exec('INSERT INTO cms_schema_migrations (version) VALUES (1), (2), (3), (4), (5), (6), (7), (8), (9), (10), (11), (12), (13), (14), (15), (16), (17), (18), (19), (20)');
+        $pdo->exec('INSERT INTO cms_schema_migrations (version) VALUES (1), (2), (3), (4), (5), (6), (7), (8), (9), (10), (11), (12), (13), (14), (15), (16), (17), (18), (19), (20), (21)');
         $pdo->commit();
 
         $data = "<?php\ndeclare(strict_types=1);\nreturn " . var_export(['database' => $db], true) . ";\n";

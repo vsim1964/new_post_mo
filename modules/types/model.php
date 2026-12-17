@@ -15,7 +15,7 @@ function content_type(int $id): ?array
 
 function default_content_type_id(): int
 {
-    return (int) database()->query("SELECT id FROM cms_content_types WHERE machine_name='material'")->fetchColumn();
+    return (int) database()->query("SELECT id FROM cms_content_types WHERE machine_name='page'")->fetchColumn();
 }
 
 function content_type_for_material(int $id): ?array

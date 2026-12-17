@@ -150,6 +150,20 @@ function backup_read(string $filename): array
         $data['tables']['cms_schema_migrations'][]=['version'=>20,'applied_at'=>gmdate('Y-m-d H:i:s')];
         $data['schema']=20;
     }
+    if(is_array($data)&&($data['format']??null)==='cms-snapshot-v1'&&($data['schema']??null)===20&&CMS_SCHEMA_VERSION>=21&&is_array($data['tables']['cms_content_types']??null)&&is_array($data['tables']['cms_settings']??null)&&is_array($data['tables']['cms_schema_migrations']??null)&&in_array(20,array_map('intval',array_column($data['tables']['cms_schema_migrations'],'version')),true)){
+        $names=array_column($data['tables']['cms_content_types'],'machine_name');
+        if(count(array_keys($names,'material',true))!==1||in_array('page',$names,true)){throw new InvalidArgumentException('Невозможно переименовать базовый тип в резервной копии: отсутствует material или имя page занято.');}
+        foreach($data['tables']['cms_content_types'] as &$typeRow){
+            if(($typeRow['machine_name']??null)==='material'){$typeRow['machine_name']='page';}
+        }
+        unset($typeRow);
+        foreach($data['tables']['cms_settings'] as &$setting){
+            if(($setting['name']??null)==='catalog_config'){$setting['value']=migration_page_catalog((string)$setting['value']);}
+        }
+        unset($setting);
+        $data['tables']['cms_schema_migrations'][]=['version'=>21,'applied_at'=>gmdate('Y-m-d H:i:s')];
+        $data['schema']=21;
+    }
     if(!is_array($data)||($data['format']??null)!=='cms-snapshot-v1'||($data['schema']??null)!==CMS_SCHEMA_VERSION||!is_array($data['tables']??null)||!is_array($data['files']??null)){throw new InvalidArgumentException('Неподдерживаемый формат или версия схемы.');}
     $tables=$data['tables'];
     if(count($tables)!==count(backup_tables())||array_diff(backup_tables(),array_keys($tables))){throw new InvalidArgumentException('Неполный набор таблиц.');}
