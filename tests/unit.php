@@ -359,3 +359,18 @@ if(is_file(CMS_ROOT.'/site/config/presentations.json')){
     }
 }
 
+
+
+require_once CMS_ROOT.'/modules/site/region-update.php';
+$regionExample=['mode'=>'blocks','items'=>[
+    ['block_id'=>41,'region'=>'footer','weight'=>10,'enabled'=>true,'show_title'=>false],
+    ['block_id'=>42,'region'=>'content','weight'=>10,'enabled'=>true,'show_title'=>false],
+]];
+$regionBlocks=[['id'=>41,'kind'=>'text','label'=>'Test','body'=>'Original','enabled'=>1]];
+$regionSpecs=[['definition'=>['kind'=>'text','label'=>'Test','body'=>'Original'],'weight'=>10,'show_title'=>false]];
+check(region_update_matches($regionExample,'footer',$regionSpecs,$regionBlocks),'exact region update matches');
+$regionBlocks[0]['body']='Edited';
+check(!region_update_matches($regionExample,'footer',$regionSpecs,$regionBlocks),'region update preserves edited content');
+$regionBlocks[0]['body']='Original';
+$regionExample['items'][0]['weight']=15;
+check(!region_update_matches($regionExample,'footer',$regionSpecs,$regionBlocks),'region update preserves edited order');
