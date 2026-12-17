@@ -82,6 +82,7 @@ function render_library_block(array $block,array $context): void
         case 'views_link':
             echo '<a href="'.e(url('views.php')).'">Представления</a>';break;
         case 'site_footer':
+            if(trim($block['body'])!==''){echo '<div class="block-html rich-content">'.rich_clean(str_replace('{{year}}',date('Y'),$block['body']),true).'</div>';break;}
             $state=theme_public_state();echo '<span>&copy; '.e(date('Y')).' '.e($state['site_name']).'</span>';break;
         case 'menu':
             $menu=menu_find(material_id($block['body']));if(!$menu||!$menu['enabled']){break;}

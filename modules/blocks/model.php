@@ -152,7 +152,7 @@ function block_normalize(array $raw,array $views,array $vocabs,array $types): ar
         $data[$key]=$id;
     }
     if($data['kind']==='text'&&trim($data['body'])===''){throw new InvalidArgumentException('Введите текст блока.');}
-    if($data['kind']==='html'){
+    if($data['kind']==='html'||($data['kind']==='site_footer'&&trim($data['body'])!=='')){
         if(trim($data['body'])===''){throw new InvalidArgumentException('Введите форматированный текст.');}
         if(!class_exists('DOMDocument')){throw new InvalidArgumentException('Для HTML-блока требуется расширение PHP DOM.');}
         $data['body']=rich_clean($data['body']);

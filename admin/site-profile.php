@@ -2,17 +2,20 @@
 declare(strict_types=1);
 require __DIR__.'/../core/bootstrap.php';require_installation();
 require_once CMS_ROOT.'/modules/site/profile.php';
-$error='';$report=null;$profile=null;
+require_once CMS_ROOT.'/modules/site/region-update.php';
+$error='';$report=null;$profile=null;$regionPatch=null;
 try{
     require_admin();if(!materials_ready()){redirect('admin/');}
     header('Cache-Control: no-store');
     try{
         $profile=site_profile_read();
+        if(is_file(CMS_ROOT.'/site/config/region-update.json')){$regionPatch=region_update_read();}
         if(($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
             verify_csrf();$action=post_string('action');
             if(post_string('confirm')!=='1'){throw new InvalidArgumentException('Подтвердите создание или публикацию настроек.');}
             if($action==='prepare'){$report=site_profile_prepare($profile,post_string('replace_drafts')==='1');}
             elseif($action==='publish'){$report=site_profile_publish();}
+            elseif($action==='region_update'&&$regionPatch!==null){$report=region_update_apply($regionPatch);}
             else{throw new InvalidArgumentException('Неизвестное действие.');}
         }
     }catch(InvalidArgumentException|JsonException $e){$error=$e->getMessage();}
@@ -24,8 +27,9 @@ page_start('Профиль компоновок сайта',true);
 <h1>Профиль компоновок сайта</h1>
 <?php if($error!==''): ?><p class="notice error"><?= e($error) ?></p><?php endif; ?>
 <?php if($report!==null): ?><section class="panel"><h2>Результат</h2>
-<?php foreach(['menus'=>'Новых меню','views'=>'Новых включённых Views','blocks'=>'Новых блоков','drafts'=>'Сохранённых черновиков','published'=>'Опубликованных компоновок','skipped'=>'Пропущено'] as $key=>$label):if(isset($report[$key])): ?><p><?= e($label) ?>: <?= e((int)$report[$key]) ?></p><?php endif;endforeach; ?>
+<?php foreach(['menus'=>'Новых меню','views'=>'Новых включённых Views','blocks'=>'Новых блоков','drafts'=>'Сохранённых черновиков','published'=>'Опубликованных компоновок','skipped'=>'Пропущено','active'=>'Обновлено опубликованных компоновок','draft'=>'Обновлено черновиков','unchanged'=>'Уже обновлены'] as $key=>$label):if(isset($report[$key])): ?><p><?= e($label) ?>: <?= e((int)$report[$key]) ?></p><?php endif;endforeach; ?>
 <?php foreach($report['warnings'] as $warning): ?><p class="notice"><?= e($warning) ?></p><?php endforeach; ?></section><?php endif; ?>
+<?php if($regionPatch!==null): ?><section class="panel"><h2><?= e($regionPatch['label']) ?></h2><p>Заменяет только прежний неизменённый набор блоков указанного региона в опубликованных компоновках и черновиках. Остальные регионы, материалы и пользовательские изменения не затрагиваются.</p><form method="post"><?= csrf_field() ?><label class="checkbox-label"><input type="checkbox" name="confirm" value="1" required> Подтверждаю обновление региона после резервного копирования базы.</label><button name="action" value="region_update">Применить обновление региона</button></form></section><?php endif; ?>
 <?php if($profile!==null): ?>
 <section class="panel"><h2><?= e($profile['label']) ?></h2><p>Источник: <code>site/config/presentations.json</code>. Данные записываются в штатные таблицы CMS; готовые объекты можно редактировать в административной панели. Материалы и адреса не изменяются.</p>
 <p>Профиль: <?= count($profile['layouts']) ?> компоновок, <?= count($profile['views']) ?> Views, <?= count($profile['menus']) ?> меню. Перед применением сделайте резервную копию базы данных. Не редактируйте настройки сайта параллельно с этой операцией.</p>

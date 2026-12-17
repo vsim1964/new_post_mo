@@ -516,25 +516,6 @@
       "label": "Подпись авторской статьи",
       "body": "Владимир Симиненко"
     },
-    "footer": {
-      "kind": "site_footer",
-      "label": "Название сайта и год"
-    },
-    "footer_about": {
-      "kind": "html",
-      "label": "О проекте — подвал",
-      "body": "<p>Postmodern — платформа для изучения философии постмодернизма.</p><p>«Повелители хаоса» — авторский цикл Владимира Симиненко. Тексты и дополнительные материалы.</p>"
-    },
-    "footer_contact": {
-      "kind": "html",
-      "label": "Контакты",
-      "body": "<p>Email: info@postmo.ru</p><p><a href=\"https://vk.com/ru_rus_man\">VK</a> · <a href=\"https://t.me/vsimi\">Telegram</a></p>"
-    },
-    "footer_credits": {
-      "kind": "text",
-      "label": "Авторы и поддержка",
-      "body": "План, идеи, тексты — Владимир Симиненко. Все права защищены. Иллюстрации выполнены ChatGPT. Консультативная и техническая поддержка, грамматическая и стилистическая правка, поиск и фактчекинг: ChatGPT, Gemini, Grok, DeepSeek, Claude, Le Chat, Perplexity."
-    },
     "page_home_main": {
       "kind": "page_home_main",
       "system": true
@@ -754,6 +735,26 @@
     "map": {
       "kind": "taxonomy_map",
       "label": "Карта сайта"
+    },
+    "footer_v2_0": {
+      "kind": "html",
+      "label": "Подвал: О проекте",
+      "body": "<h2>О проекте</h2><p>Postmodern - платформа для изучения философии постмодернизма.</p><p>«Повелители хаоса» - авторский цикл Владимира Симиненко. Тексты и дополнительные материалы</p>"
+    },
+    "footer_v2_1": {
+      "kind": "html",
+      "label": "Подвал: Контакты",
+      "body": "<h2>Контакты</h2><p>Email: info@postmo.ru</p>"
+    },
+    "footer_v2_2": {
+      "kind": "html",
+      "label": "Подвал: Социальные сети",
+      "body": "<h2>Социальные сети</h2><p><a href=\"https://vk.com/ru_rus_man\">VK</a><a href=\"https://t.me/vsimi\">Telegram</a></p>"
+    },
+    "footer_v2_3": {
+      "kind": "site_footer",
+      "label": "Подвал: авторские права",
+      "body": "<p>&copy; {{year}} План, идеи, тексты - Владимир Симиненко. Все права защищены. Иллюстрации выполнены chatGPT</p><p>&copy; {{year}} Консультативная и техническая поддержка, грамматическая и стилистическая правка, поиск и фактчекинг:</p><p>chatGPT, Gemini, Grok, DeepSeek, Claude, Le Chat, Perplexity</p>"
     }
   },
   "layouts": [
@@ -801,28 +802,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "page_home_main",
           "content",
           20
@@ -854,6 +833,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -901,28 +904,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "page_catalog_main",
           "content",
           20
@@ -948,6 +929,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -995,28 +1000,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "page_catalog_main",
           "content",
           20
@@ -1042,6 +1025,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -1087,28 +1094,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "material_title",
@@ -1164,6 +1149,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -1211,28 +1220,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "page_taxonomy_main",
           "content",
           20
@@ -1241,6 +1228,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -1288,28 +1299,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "vocabulary_title",
           "page_header",
           20
@@ -1328,6 +1317,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -1375,28 +1388,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "term_path",
           "page_header",
           20
@@ -1425,6 +1416,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -1472,28 +1487,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "page_search_main",
           "content",
           20
@@ -1502,6 +1495,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -1549,28 +1566,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "page_views_main",
           "content",
           20
@@ -1579,6 +1574,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -1626,28 +1645,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "page_view_main",
           "content",
           20
@@ -1656,6 +1653,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -1702,28 +1723,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "material_title",
@@ -1779,6 +1778,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -1825,28 +1848,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "page_catalog_main",
@@ -1874,6 +1875,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -1920,28 +1945,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "material_title",
@@ -1997,6 +2000,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -2043,28 +2070,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "page_catalog_main",
@@ -2092,6 +2097,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -2138,28 +2167,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "material_title",
@@ -2215,6 +2222,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -2261,28 +2292,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "page_catalog_main",
@@ -2310,6 +2319,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -2356,28 +2389,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "material_title",
@@ -2433,6 +2444,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -2479,28 +2514,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "page_catalog_main",
@@ -2528,6 +2541,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -2574,28 +2611,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "material_title",
@@ -2651,6 +2666,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -2697,28 +2736,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "page_catalog_main",
@@ -2746,6 +2763,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -2792,28 +2833,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "material_title",
@@ -2869,6 +2888,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -2915,28 +2958,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "page_catalog_main",
@@ -2964,6 +2985,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -3010,28 +3055,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "material_title",
@@ -3087,6 +3110,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -3135,28 +3182,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "page_catalog_main",
           "content",
           20
@@ -3182,6 +3207,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -3228,28 +3277,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "material_title",
@@ -3310,6 +3337,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -3358,28 +3409,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "page_catalog_main",
           "content",
           20
@@ -3405,6 +3434,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -3451,28 +3504,6 @@
           "glossary",
           "right",
           90
-        ],
-        [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
         ],
         [
           "material_title",
@@ -3528,6 +3559,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -3576,28 +3631,6 @@
           90
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "page_catalog_main",
           "content",
           20
@@ -3623,6 +3656,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     },
@@ -3666,28 +3723,6 @@
           10
         ],
         [
-          "footer_about",
-          "footer",
-          10,
-          true
-        ],
-        [
-          "footer_contact",
-          "footer",
-          20,
-          true
-        ],
-        [
-          "footer",
-          "footer",
-          30
-        ],
-        [
-          "footer_credits",
-          "footer",
-          40
-        ],
-        [
           "material_title",
           "page_header",
           20
@@ -3701,6 +3736,30 @@
           "map",
           "header",
           35
+        ],
+        [
+          "footer_v2_0",
+          "footer",
+          10,
+          false
+        ],
+        [
+          "footer_v2_1",
+          "footer",
+          20,
+          false
+        ],
+        [
+          "footer_v2_2",
+          "footer",
+          30,
+          false
+        ],
+        [
+          "footer_v2_3",
+          "footer",
+          40,
+          false
         ]
       ]
     }
