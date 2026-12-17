@@ -1,0 +1,988 @@
+{
+  "format": "arzamas-content-types",
+  "version": 1,
+  "types": [
+    {
+      "machine_name": "concept",
+      "label": "Понятие",
+      "description": "Энциклопедическая статья о понятии.",
+      "display": {
+        "show_type": false,
+        "show_date": false
+      },
+      "fields": [
+        {
+          "machine_name": "original_term",
+          "label": "Оригинальное написание",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 10
+        },
+        {
+          "machine_name": "alternative_names",
+          "label": "Альтернативные названия",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 20
+        },
+        {
+          "machine_name": "definition",
+          "label": "Краткое определение",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 30
+        },
+        {
+          "machine_name": "etymology",
+          "label": "Этимология",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 40
+        },
+        {
+          "machine_name": "origin_period",
+          "label": "Время возникновения",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 50
+        },
+        {
+          "machine_name": "term_author",
+          "label": "Автор термина",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 60,
+          "target_type": "person",
+          "multiple": false
+        },
+        {
+          "machine_name": "related_concepts",
+          "label": "Связанные понятия",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 70,
+          "target_type": "concept",
+          "multiple": true
+        },
+        {
+          "machine_name": "key_sources",
+          "label": "Основные источники",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 80,
+          "target_type": "work",
+          "multiple": true
+        },
+        {
+          "machine_name": "bibliography",
+          "label": "Литература",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 90
+        },
+        {
+          "machine_name": "external_links",
+          "label": "Внешние источники",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 100,
+          "help_text": "Указывайте адреса и названия источников, по одному на строку."
+        },
+        {
+          "machine_name": "see_also",
+          "label": "См. также",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 110,
+          "help_text": "Текстовый перечень. Для структурированных связей используйте специальные поля ссылок."
+        }
+      ],
+      "vocabularies": [
+        "postmo_rubrics",
+        "postmo_traditions",
+        "postmo_tags",
+        "postmo_periods",
+        "postmo_geography"
+      ]
+    },
+    {
+      "machine_name": "school_of_thought",
+      "label": "Направление",
+      "description": "Энциклопедическая статья о философском течении, научной школе, интеллектуальной традиции или художественном направлении.",
+      "display": {
+        "show_type": false,
+        "show_date": false
+      },
+      "fields": [
+        {
+          "machine_name": "original_name",
+          "label": "Оригинальное название",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 10
+        },
+        {
+          "machine_name": "alternative_names",
+          "label": "Альтернативные названия",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 20
+        },
+        {
+          "machine_name": "definition",
+          "label": "Краткая характеристика",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 30
+        },
+        {
+          "machine_name": "origin_period",
+          "label": "Время возникновения",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 40
+        },
+        {
+          "machine_name": "founders",
+          "label": "Основатели",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 50,
+          "target_type": "person",
+          "multiple": true
+        },
+        {
+          "machine_name": "representatives",
+          "label": "Представители",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 60,
+          "target_type": "person",
+          "multiple": true
+        },
+        {
+          "machine_name": "preceding_movements",
+          "label": "Предшествующие направления",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 70,
+          "target_type": "school_of_thought",
+          "multiple": true
+        },
+        {
+          "machine_name": "key_concepts",
+          "label": "Основные понятия",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 80,
+          "target_type": "concept",
+          "multiple": true
+        },
+        {
+          "machine_name": "key_works",
+          "label": "Основные произведения",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 90,
+          "target_type": "work",
+          "multiple": true
+        },
+        {
+          "machine_name": "bibliography",
+          "label": "Литература",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 100
+        },
+        {
+          "machine_name": "external_links",
+          "label": "Внешние источники",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 110,
+          "help_text": "Указывайте адреса и названия источников, по одному на строку."
+        },
+        {
+          "machine_name": "see_also",
+          "label": "См. также",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 120,
+          "help_text": "Текстовый перечень. Для структурированных связей используйте специальные поля ссылок."
+        }
+      ],
+      "vocabularies": [
+        "postmo_rubrics",
+        "postmo_traditions",
+        "postmo_tags",
+        "postmo_periods",
+        "postmo_geography"
+      ]
+    },
+    {
+      "machine_name": "person",
+      "label": "Персоналия",
+      "description": "Энциклопедическая статья о мыслителе, исследователе, писателе или деятеле искусства.",
+      "display": {
+        "show_type": false,
+        "show_date": false
+      },
+      "fields": [
+        {
+          "machine_name": "original_name",
+          "label": "Имя на языке оригинала",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 10
+        },
+        {
+          "machine_name": "full_name",
+          "label": "Полное имя",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 20
+        },
+        {
+          "machine_name": "birth_date",
+          "label": "Дата рождения",
+          "field_type": "date",
+          "required": false,
+          "public": true,
+          "weight": 30
+        },
+        {
+          "machine_name": "death_date",
+          "label": "Дата смерти",
+          "field_type": "date",
+          "required": false,
+          "public": true,
+          "weight": 40
+        },
+        {
+          "machine_name": "birth_place",
+          "label": "Место рождения",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 50
+        },
+        {
+          "machine_name": "death_place",
+          "label": "Место смерти",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 60
+        },
+        {
+          "machine_name": "occupation",
+          "label": "Род деятельности",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 70
+        },
+        {
+          "machine_name": "education",
+          "label": "Образование",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 80
+        },
+        {
+          "machine_name": "summary",
+          "label": "Краткая характеристика",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 90
+        },
+        {
+          "machine_name": "influenced_by",
+          "label": "Интеллектуальные предшественники",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 100,
+          "target_type": "person",
+          "multiple": true
+        },
+        {
+          "machine_name": "influenced",
+          "label": "Последователи",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 110,
+          "target_type": "person",
+          "multiple": true
+        },
+        {
+          "machine_name": "key_concepts",
+          "label": "Основные понятия",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 120,
+          "target_type": "concept",
+          "multiple": true
+        },
+        {
+          "machine_name": "key_works",
+          "label": "Основные произведения",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 130,
+          "target_type": "work",
+          "multiple": true
+        },
+        {
+          "machine_name": "bibliography",
+          "label": "Литература",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 140
+        },
+        {
+          "machine_name": "external_links",
+          "label": "Внешние источники",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 150,
+          "help_text": "Указывайте адреса и названия источников, по одному на строку."
+        },
+        {
+          "machine_name": "see_also",
+          "label": "См. также",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 160,
+          "help_text": "Текстовый перечень. Для структурированных связей используйте специальные поля ссылок."
+        }
+      ],
+      "vocabularies": [
+        "postmo_rubrics",
+        "postmo_traditions",
+        "postmo_tags",
+        "postmo_periods",
+        "postmo_geography"
+      ]
+    },
+    {
+      "machine_name": "work",
+      "label": "Произведение",
+      "description": "Энциклопедическая статья о произведении.",
+      "display": {
+        "show_type": false,
+        "show_date": false
+      },
+      "fields": [
+        {
+          "machine_name": "original_title",
+          "label": "Оригинальное название",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 10
+        },
+        {
+          "machine_name": "alternative_titles",
+          "label": "Альтернативные названия",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 20
+        },
+        {
+          "machine_name": "authors",
+          "label": "Автор",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 30,
+          "target_type": "person",
+          "multiple": true
+        },
+        {
+          "machine_name": "publication_year",
+          "label": "Год первой публикации",
+          "field_type": "integer",
+          "required": false,
+          "public": true,
+          "weight": 40
+        },
+        {
+          "machine_name": "publication_place",
+          "label": "Место первой публикации",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 50
+        },
+        {
+          "machine_name": "publisher",
+          "label": "Издательство",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 60
+        },
+        {
+          "machine_name": "original_language",
+          "label": "Язык оригинала",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 70
+        },
+        {
+          "machine_name": "genre",
+          "label": "Жанр",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 80
+        },
+        {
+          "machine_name": "abstract",
+          "label": "Краткая аннотация",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 90
+        },
+        {
+          "machine_name": "key_concepts",
+          "label": "Основные понятия",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 100,
+          "target_type": "concept",
+          "multiple": true
+        },
+        {
+          "machine_name": "related_works",
+          "label": "Связанные произведения",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 110,
+          "target_type": "work",
+          "multiple": true
+        },
+        {
+          "machine_name": "russian_editions",
+          "label": "Русские издания",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 120
+        },
+        {
+          "machine_name": "source_url",
+          "label": "Электронный источник",
+          "field_type": "url",
+          "required": false,
+          "public": true,
+          "weight": 130
+        },
+        {
+          "machine_name": "bibliography",
+          "label": "Литература",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 140
+        },
+        {
+          "machine_name": "external_links",
+          "label": "Внешние источники",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 150,
+          "help_text": "Указывайте адреса и названия источников, по одному на строку."
+        },
+        {
+          "machine_name": "see_also",
+          "label": "См. также",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 160,
+          "help_text": "Текстовый перечень. Для структурированных связей используйте специальные поля ссылок."
+        }
+      ],
+      "vocabularies": [
+        "postmo_rubrics",
+        "postmo_traditions",
+        "postmo_tags",
+        "postmo_periods",
+        "postmo_geography"
+      ]
+    },
+    {
+      "machine_name": "problem_article",
+      "label": "Проблемная статья",
+      "description": "Проблемная статья со свободной композицией.",
+      "display": {
+        "show_type": false,
+        "show_date": false
+      },
+      "fields": [
+        {
+          "machine_name": "subtitle",
+          "label": "Подзаголовок",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 10
+        },
+        {
+          "machine_name": "abstract",
+          "label": "Аннотация",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 20
+        },
+        {
+          "machine_name": "article_author",
+          "label": "Автор статьи",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 30
+        },
+        {
+          "machine_name": "related_concepts",
+          "label": "Связанные понятия",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 40,
+          "target_type": "concept",
+          "multiple": true
+        },
+        {
+          "machine_name": "related_movements",
+          "label": "Связанные направления",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 50,
+          "target_type": "school_of_thought",
+          "multiple": true
+        },
+        {
+          "machine_name": "related_persons",
+          "label": "Связанные персоналии",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 60,
+          "target_type": "person",
+          "multiple": true
+        },
+        {
+          "machine_name": "related_works",
+          "label": "Связанные произведения",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "weight": 70,
+          "target_type": "work",
+          "multiple": true
+        },
+        {
+          "machine_name": "bibliography",
+          "label": "Литература",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 80
+        },
+        {
+          "machine_name": "external_links",
+          "label": "Внешние источники",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 90,
+          "help_text": "Указывайте адреса и названия источников, по одному на строку."
+        },
+        {
+          "machine_name": "see_also",
+          "label": "См. также",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 100,
+          "help_text": "Текстовый перечень. Для структурированных связей используйте специальные поля ссылок."
+        }
+      ],
+      "vocabularies": [
+        "postmo_rubrics",
+        "postmo_traditions",
+        "postmo_tags",
+        "postmo_periods",
+        "postmo_geography"
+      ]
+    },
+    {
+      "machine_name": "interpretation",
+      "label": "Интерпретация",
+      "description": "Рефераты, конспекты и аналитические комментарии к книгам, статьям и отдельным главам.",
+      "display": {
+        "show_type": false,
+        "show_date": false
+      },
+      "fields": [
+        {
+          "machine_name": "subtitle",
+          "label": "Подзаголовок",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 10
+        },
+        {
+          "machine_name": "interpretation_kind",
+          "label": "Вид интерпретации",
+          "field_type": "select",
+          "required": false,
+          "public": true,
+          "options": [
+            "Реферат",
+            "Конспект",
+            "Аналитический обзор",
+            "Комментарий",
+            "Рецензия",
+            "Пародия",
+            "Другое"
+          ],
+          "weight": 20
+        },
+        {
+          "machine_name": "source_author",
+          "label": "Автор исходного произведения",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "help_text": "Автор книги или статьи, а не автор реферата.",
+          "weight": 30
+        },
+        {
+          "machine_name": "source_title",
+          "label": "Название исходного произведения",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 40
+        },
+        {
+          "machine_name": "original_title",
+          "label": "Название на языке оригинала",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 50
+        },
+        {
+          "machine_name": "source_year",
+          "label": "Год первой публикации",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 60
+        },
+        {
+          "machine_name": "source_edition",
+          "label": "Использованное издание",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "help_text": "Издательство, год, переводчик, том, номер журнала, страницы или DOI.",
+          "weight": 70
+        },
+        {
+          "machine_name": "source_part",
+          "label": "Глава или раздел",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 80
+        },
+        {
+          "machine_name": "article_author",
+          "label": "Автор интерпретации",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 90
+        },
+        {
+          "machine_name": "abstract",
+          "label": "Аннотация",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 100
+        },
+        {
+          "machine_name": "source_url",
+          "label": "Исходный текст",
+          "field_type": "url",
+          "required": false,
+          "public": true,
+          "weight": 110
+        },
+        {
+          "machine_name": "source_work",
+          "label": "Исходное произведение в энциклопедии",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "target_type": "work",
+          "multiple": true,
+          "weight": 120
+        },
+        {
+          "machine_name": "source_persons",
+          "label": "Авторы и исследователи",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "target_type": "person",
+          "multiple": true,
+          "weight": 130
+        },
+        {
+          "machine_name": "related_concepts",
+          "label": "Связанные понятия",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "target_type": "concept",
+          "multiple": true,
+          "weight": 140
+        },
+        {
+          "machine_name": "related_movements",
+          "label": "Связанные направления",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "target_type": "school_of_thought",
+          "multiple": true,
+          "weight": 150
+        },
+        {
+          "machine_name": "bibliography",
+          "label": "Литература",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 160
+        },
+        {
+          "machine_name": "external_links",
+          "label": "Внешние источники",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "help_text": "Название и адрес источника, по одному на строку.",
+          "weight": 170
+        },
+        {
+          "machine_name": "see_also",
+          "label": "См. также",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 180
+        }
+      ],
+      "vocabularies": [
+        "postmo_rubrics",
+        "postmo_traditions",
+        "postmo_tags",
+        "postmo_periods",
+        "postmo_geography"
+      ]
+    },
+    {
+      "machine_name": "author_article",
+      "label": "Авторская статья",
+      "description": "Самостоятельные авторские исследования, эссе и публицистика Владимира Симиненко.",
+      "display": {
+        "show_type": false,
+        "show_date": true
+      },
+      "fields": [
+        {
+          "machine_name": "subtitle",
+          "label": "Подзаголовок",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 10
+        },
+        {
+          "machine_name": "article_genre",
+          "label": "Жанр",
+          "field_type": "select",
+          "required": false,
+          "public": true,
+          "options": [
+            "Исследовательская статья",
+            "Эссе",
+            "Публицистика",
+            "Заметка",
+            "Полемика",
+            "Другое"
+          ],
+          "weight": 20
+        },
+        {
+          "machine_name": "abstract",
+          "label": "Аннотация",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 30
+        },
+        {
+          "machine_name": "article_series",
+          "label": "Цикл или серия",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "weight": 40
+        },
+        {
+          "machine_name": "first_publication",
+          "label": "Первая публикация",
+          "field_type": "text",
+          "required": false,
+          "public": true,
+          "help_text": "При необходимости укажите издание, площадку и дату первоначальной публикации.",
+          "weight": 50
+        },
+        {
+          "machine_name": "related_concepts",
+          "label": "Связанные понятия",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "target_type": "concept",
+          "multiple": true,
+          "weight": 60
+        },
+        {
+          "machine_name": "related_movements",
+          "label": "Связанные направления",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "target_type": "school_of_thought",
+          "multiple": true,
+          "weight": 70
+        },
+        {
+          "machine_name": "related_persons",
+          "label": "Связанные персоналии",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "target_type": "person",
+          "multiple": true,
+          "weight": 80
+        },
+        {
+          "machine_name": "related_works",
+          "label": "Связанные произведения",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "target_type": "work",
+          "multiple": true,
+          "weight": 90
+        },
+        {
+          "machine_name": "related_interpretations",
+          "label": "Связанные интерпретации",
+          "field_type": "entity_reference",
+          "required": false,
+          "public": true,
+          "target_type": "interpretation",
+          "multiple": true,
+          "weight": 100
+        },
+        {
+          "machine_name": "bibliography",
+          "label": "Литература",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 110
+        },
+        {
+          "machine_name": "external_links",
+          "label": "Внешние источники",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "help_text": "Название и адрес источника, по одному на строку.",
+          "weight": 120
+        },
+        {
+          "machine_name": "see_also",
+          "label": "См. также",
+          "field_type": "textarea",
+          "required": false,
+          "public": true,
+          "weight": 130
+        }
+      ],
+      "vocabularies": [
+        "postmo_rubrics",
+        "postmo_traditions",
+        "postmo_tags",
+        "postmo_periods",
+        "postmo_geography"
+      ]
+    }
+  ]
+}

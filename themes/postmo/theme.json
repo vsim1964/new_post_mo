@@ -1,0 +1,18 @@
+{
+  "label": "Postmo",
+  "description": "Современная редакционная тема энциклопедии: тёплый светлый фон, бирюзовый акцент, заголовки без засечек, книжный текст Georgia и адаптивный алфавитный каталог.",
+  "defaults": {
+    "background": "#f5f4ef",
+    "surface": "#ffffff",
+    "text": "#263735",
+    "accent": "#246765",
+    "header": "#fdfcf8",
+    "header_text": "#263735",
+    "font": "serif",
+    "heading_font": "system",
+    "font_size": 17,
+    "site_width": 1280,
+    "sidebar_width": 320,
+    "radius": 14
+  }
+}

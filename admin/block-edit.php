@@ -1,0 +1,51 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/../core/bootstrap.php';require_installation();
+$errorMessage='';
+try{
+    require_permission('manage_blocks');if(!materials_ready()){redirect('admin/');}
+    $id=material_id($_GET['id']??'');$row=$id?block_find($id):null;if(isset($_GET['id'])&&!$row){not_found();}
+    $registry=block_registry();$views=views_list();$vocabs=vocabularies();$menus=menu_list();
+    $data=$row??block_definition_defaults();
+    if(!$row){$kind=$_GET['kind']??'';if(is_string($kind)&&isset($registry[$kind])){$data['kind']=$kind;$data['label']=$registry[$kind]['label'];$data['show_title']=(in_array($registry[$kind]['category'],['Системные','Источники страниц','Расширения'],true)||block_context_kind($kind)!==null?0:1);}}
+    if(($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
+        verify_csrf();
+        $raw=[];foreach(array_keys(block_definition_defaults()) as $key){$raw[$key]=post_string($key);}
+        if($raw['kind']==='menu'){$raw['body']=post_string('menu_id');}
+        elseif($raw['kind']==='html'){$raw['body']=post_string('html_body');}
+        $data=array_replace($data,$raw);
+        try{
+            if(post_string('form_complete')!=='1'){throw new InvalidArgumentException('Форма передана не полностью.');}
+            $normalized=block_definition_normalize($raw,$views,$vocabs);
+            if($id&&$row['kind']!==$normalized['kind']){
+                foreach(blocks_list() as $placement){
+                    if((int)$placement['id']===$id&&!block_context_scope_compatible($normalized['kind'],$placement['page_scope'])){
+                        throw new InvalidArgumentException('Новый тип блока несовместим с существующим размещением. Сначала измените область видимости размещения.');
+                    }
+                }
+            }
+            $saved=block_save($id,$normalized);
+            redirect(post_string('action')==='place'?'admin/block-placement.php?block='.$saved:'admin/block-library.php?saved=1');
+        }catch(InvalidArgumentException $e){$errorMessage=$e->getMessage();}
+    }
+    $placements=$id?array_filter(blocks_list(),static fn($p)=>(int)$p['id']===$id):[];
+}catch(Throwable $e){unavailable($e);}
+page_start($id?'Настройка блока':'Новый блок',true);
+?>
+<p><a href="<?= e(url('admin/block-library.php')) ?>">Библиотека блоков</a></p><h1><?= $id?'Настройка блока':'Новый блок' ?></h1>
+<?php if($errorMessage): ?><p class="notice error" role="alert"><?= e($errorMessage) ?></p><?php endif; ?>
+<form method="post" id="block-editor"><?= csrf_field() ?>
+<section class="panel"><h2>Содержимое блока</h2>
+<label for="label">Название блока</label><input id="label" name="label" required maxlength="160" value="<?= e($data['label']) ?>">
+<label for="kind">Тип блока</label><select name="kind" id="kind"><?php foreach(block_categories() as $category): ?><optgroup label="<?= e($category) ?>"><?php foreach($registry as $key=>$def): if($def['category']!==$category){continue;} ?><option value="<?= e($key) ?>"<?= $data['kind']===$key?' selected':'' ?>><?= e($def['label']) ?></option><?php endforeach; ?></optgroup><?php endforeach; ?></select>
+<div data-block-kind="text"><label for="body">Текст</label><textarea id="body" name="body" rows="6"><?= e($data['kind']==='text'?$data['body']:'') ?></textarea><small>Обычный текст; HTML не исполняется.</small></div>
+<div data-block-kind="html"><label for="html_body">HTML</label><textarea id="html_body" name="html_body" rows="10"><?= e($data['kind']==='html'?$data['body']:'') ?></textarea><small>Разрешены безопасные элементы форматирования и ссылки. Скрипты и формы удаляются. До 60 000 байт.</small></div>
+<div data-block-kind="view"><label for="view_id">Представление</label><select id="view_id" name="view_id"><option value="">— Выберите —</option><?php foreach($views as $view): ?><option value="<?= e($view['id']) ?>"<?= (int)$data['view_id']===(int)$view['id']?' selected':'' ?>><?= e($view['label']) ?></option><?php endforeach; ?></select><label for="item_limit">Число материалов (1–20)</label><input id="item_limit" name="item_limit" type="number" min="1" max="20" value="<?= e($data['item_limit']) ?>"></div>
+<div data-block-kind="taxonomy"><label for="vocabulary_id">Словарь</label><select id="vocabulary_id" name="vocabulary_id"><option value="">— Выберите —</option><?php foreach($vocabs as $v): ?><option value="<?= e($v['id']) ?>"<?= (int)$data['vocabulary_id']===(int)$v['id']?' selected':'' ?>><?= e($v['label']) ?></option><?php endforeach; ?></select></div>
+<div data-block-kind="menu"><label for="menu_id">Меню</label><select id="menu_id" name="menu_id"><option value="">— Выберите —</option><?php foreach($menus as $m): ?><option value="<?= e($m['id']) ?>"<?= $data['kind']==='menu'&&(int)$data['body']===(int)$m['id']?' selected':'' ?>><?= e($m['label']) ?></option><?php endforeach; ?></select><small>Меню пока сохраняет своё прежнее размещение; при дополнительном размещении возможен повтор.</small></div>
+<label class="checkbox-label"><input type="checkbox" name="enabled" value="1"<?= $data['enabled']?' checked':'' ?>> Блок включён во всех размещениях</label>
+<label class="checkbox-label"><input type="checkbox" name="show_title" value="1"<?= $data['show_title']?' checked':'' ?>> Показывать название по умолчанию в новых размещениях</label>
+<p class="muted">Контекстный блок автоматически получает данные текущего объекта. Вне подходящей страницы он не отображается. Заголовок самого блока можно скрыть. Регион, порядок, видимость и показ названия настраиваются в каждом размещении отдельно.</p></section>
+<input type="hidden" name="form_complete" value="1"><div class="form-actions"><button name="action" value="save">Сохранить блок</button><button name="action" value="place">Сохранить и разместить</button><a href="<?= e(url('admin/block-library.php')) ?>">Отмена</a></div></form>
+<?php if($id): ?><section class="panel"><h2>Размещения блока</h2><?php if(!$placements): ?><p>Пока не размещён.</p><?php else: ?><ul><?php foreach($placements as $p): ?><li><a href="<?= e(url('admin/block-placement.php?id='.$p['placement_id'])) ?>"><?= e(block_regions()[$p['region']]??$p['region']) ?> · <?= e(block_scopes()[$p['page_scope']]??$p['page_scope']) ?><?= $p['page_key']!==''?' · '.e($p['page_key']):'' ?></a></li><?php endforeach; ?></ul><?php endif; ?><a href="<?= e(url('admin/block-placement.php?block='.$id)) ?>">Добавить размещение</a></section><?php endif; ?>
+<script src="<?= e(url('assets/js/blocks.js?v='.CMS_VERSION)) ?>" defer></script><?php page_end(); ?>
