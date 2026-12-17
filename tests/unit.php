@@ -130,6 +130,13 @@ foreach([['background'=>'red;display:none'],['font'=>'bad'],['site_width'=>9000]
     try{theme_normalize(array_replace($theme,$invalid));check(false,'invalid theme accepted');}catch(InvalidArgumentException $e){check(true,'invalid theme rejected');}
 }
 check(isset(theme_registry()['modern'],theme_registry()['classic'],theme_registry()['dark']),'built-in themes');
+check(theme_stylesheet_path('modern')==='themes/modern/style.css','built-in theme asset path');
+if(is_file(CMS_ROOT.'/site/themes/postmo/theme.json')){
+    check(theme_stylesheet_path('postmo')==='site/themes/postmo/style.css','site theme asset path');
+    $GLOBALS['cms_render_theme']='postmo';
+    check(theme_template('catalog')===CMS_ROOT.'/site/themes/postmo/templates/catalog.php','site template path');
+    unset($GLOBALS['cms_render_theme']);
+}
 $GLOBALS['cms_render_theme']='modern';
 check(is_file(theme_template('material'))&&is_file(theme_template('view-results')),'template fallback');
 try{theme_template('../config/local');check(false,'invalid slot accepted');}catch(InvalidArgumentException $e){check(true,'invalid template slot rejected');}

@@ -22,3 +22,8 @@
 /site/backups/
 /site/logs/
 *.sql.gz
+
+/*.sql
+/*.sql.zip
+/.env
+/.env.*

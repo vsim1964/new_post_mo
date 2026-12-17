@@ -15,7 +15,7 @@
 - Короткие латинские адреса материалов с сохранением старых числовых ссылок.
 
 ## Дальнейшая работа с Postmo
-Postmo — самостоятельный информационный продукт. Арзамас — CMS. Базовый тип material («Страница») и семь специальных типов Postmo: concept, school_of_thought, person, work, problem_article, interpretation, author_article. Конфигурация специальных типов: docs/postmo-content-types.json. Дополнительные два типа для уже настроенного сайта: docs/postmo-additional-types.json. Пять словарей: postmo_rubrics, postmo_traditions, postmo_tags, postmo_periods, postmo_geography.
+Postmo — самостоятельный информационный продукт. Арзамас — CMS. Базовый тип material («Страница») и семь специальных типов Postmo: concept, school_of_thought, person, work, problem_article, interpretation, author_article. Конфигурация специальных типов: site/config/postmo-content-types.json. Дополнительные два типа для уже настроенного сайта: site/config/postmo-additional-types.json. Пять словарей: postmo_rubrics, postmo_traditions, postmo_tags, postmo_periods, postmo_geography.
 
 Материалы готовятся в согласованном формате arzamas-materials версии 1, импортируются как черновики, проходят редактуру и публикуются. Существующие ключи не перезаписываются импортом. Содержание сайта и локальные настройки хранятся в его базе данных, изображения — в uploads, а не в репозитории CMS. Для сохранения состояния реального сайта нужна отдельная резервная копия БД и файлов.
 
