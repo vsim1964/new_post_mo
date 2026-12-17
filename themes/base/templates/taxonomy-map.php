@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-?>?><div data-taxonomy-map><a href="<?= e(url('taxonomy.php')) ?>" data-taxonomy-map-open aria-haspopup="dialog">Карта сайта</a>
+?><div data-taxonomy-map><a href="<?= e(url('taxonomy.php')) ?>" data-taxonomy-map-open aria-haspopup="dialog">Карта сайта</a>
     <dialog class="taxonomy-map-dialog" aria-label="Карта сайта"><div class="taxonomy-map-heading"><h2>Карта сайта</h2><form method="dialog"><button aria-label="Закрыть">×</button></form></div><div class="taxonomy-map-columns">
     <?php foreach($vocabs as $v): ?><section><h3><a href="<?= e(url('vocabulary.php?id='.$v['id'])) ?>"><?= e($v['label']) ?></a></h3>
     <?php $children=[];$seen=[];foreach($v['terms'] as $t){$children[(int)($t['parent_id']??0)][]=$t;}
@@ -14,4 +14,4 @@ declare(strict_types=1);
         }
         echo '</ul>';
     };$branch(0); ?></section><?php endforeach; ?>
-    </div></dialog></div><?php
+    </div></dialog></div>
