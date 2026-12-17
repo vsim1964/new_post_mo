@@ -55,18 +55,19 @@ function render_context_block(array $block,array $context): void
         case 'vocabulary_terms':
             $terms=$source['terms']??[];
             if(!$terms){if(($context['layout_mode']??'')==='blocks'){echo '<p>Терминов пока нет.</p>';}break;}
-            ?><ul class="taxonomy-tree"><?php foreach($terms as $term): ?><li><?= e(str_repeat('— ',min(20,max(0,(int)$term['depth'])))) ?><a href="<?= e(url('term.php?id='.$term['id'])) ?>"><?= e($term['label']) ?></a></li><?php endforeach; ?></ul><?php break;
+            render_index_list($terms,'term');break;
         case 'term_children':
             $children=$source['children']??[];
             if(!$children){break;}
-            ?><div class="term-row"><?php foreach($children as $child): ?><a class="term-chip" href="<?= e(url('term.php?id='.$child['id'])) ?>"><?= e($child['label']) ?></a><?php endforeach; ?></div><?php break;
+            echo '<h2 class="index-subheading">Подрубрики</h2>';render_index_list($children,'term');break;
         case 'term_path':
             $parent=$source['parent']??null;
             ?><nav aria-label="Навигационная цепочка"><a href="<?= e(url('taxonomy.php')) ?>">Рубрики</a> / <a href="<?= e(url('vocabulary.php?id='.$row['vocabulary_id'])) ?>"><?= e($row['vocabulary_label']) ?></a><?php if($parent): ?> / <a href="<?= e(url('term.php?id='.$parent['id'])) ?>"><?= e($parent['label']) ?></a><?php endif; ?> / <span aria-current="page"><?= e($row['label']) ?></span></nav><?php break;
         case 'term_materials':
             $rows=$source['materials']??[];$page=(int)($source['page']??1);
             if(!$rows&&$page===1){if(($context['layout_mode']??'')==='blocks'){echo '<p>Опубликованных материалов пока нет.</p>';}break;}
-            if($rows): ?><ul class="context-material-list"><?php foreach(array_slice($rows,0,20) as $item): ?><li><a href="<?= e(url('material.php?id='.$item['id'])) ?>"><?= e($item['title']) ?></a></li><?php endforeach; ?></ul><?php endif;
+            if(empty($block['show_title'])){echo '<h2 class="catalog-heading index-subheading">Материалы рубрики</h2>';}
+            if($rows){render_index_list(array_slice($rows,0,20));}
             if($page>1||count($rows)>20): ?><div class="pagination"><?php if($page>1): ?><a href="<?= e(url('term.php?id='.$id.'&page='.($page-1))) ?>">Назад</a><?php endif; ?><?php if(count($rows)>20&&$page<100000): ?><a href="<?= e(url('term.php?id='.$id.'&page='.($page+1))) ?>">Далее</a><?php endif; ?></div><?php endif;
             break;
     }

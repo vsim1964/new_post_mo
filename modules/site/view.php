@@ -36,3 +36,12 @@ function render_target_select(array $options,int $selected,string $kind): void
 {
     ?><label>Страница<select name="target_id" data-target-select data-options="<?= e(json_encode($options,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)) ?>"><option value="0">— Выберите —</option><?php foreach($options[$kind]??[] as $row): ?><option value="<?= e($row['id']) ?>" <?= (int)$row['id']===$selected?'selected':'' ?>><?= e($row['label'].' (№'.$row['id'].')') ?></option><?php endforeach; ?></select></label><?php
 }
+
+
+// One compact index renderer for lists of published materials, terms and vocabularies.
+// Callers control selection, ordering and pagination; the renderer never queries data.
+function render_index_list(array $rows,string $kind='material',bool $showType=true): void
+{
+    if(!in_array($kind,['material','term','vocabulary'],true)){throw new InvalidArgumentException('Неизвестный вид списка.');}
+    require theme_template('index-list');
+}

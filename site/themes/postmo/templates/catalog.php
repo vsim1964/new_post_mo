@@ -18,6 +18,6 @@ if($showIntro&&trim($intro)!==''): ?>
 <?php $heading=$showIntro&&trim($intro)!==''?'h2':'h1'; ?>
 <<?= $heading ?> id="postmo-catalog-title" class="postmo-catalog-heading"><?= e($sectionTitle) ?><?= $letter!==''?' · '.e($letter==='latin'?'A–Z':($letter==='other'?'#':$letter)):'' ?></<?= $heading ?>>
 </div>
-<?php if(!$items): ?><p class="muted">Нет опубликованных материалов.</p><?php else: ?><ul><?php foreach(array_slice($items,0,100) as $item): ?><li><a href="<?= e(url('material.php?id='.$item['id'])) ?>"><?= e($item['title']) ?><?php if(!$typeFilter&&!empty($item['type_label'])): ?><span class="postmo-catalog-type"><?= e($item['type_label']) ?></span><?php endif; ?></a></li><?php endforeach; ?></ul><?php endif; ?>
+<?php if(!$items): ?><p class="muted">Нет опубликованных материалов.</p><?php else: ?><?php render_index_list(array_slice($items,0,100),'material',!$typeFilter); ?><?php endif; ?>
 <div class="pagination"><?php if($page>1): ?><a href="<?= e(postmo_catalog_url($letter,$typeFilter,$page-1)) ?>">Назад</a><?php endif; ?><?php if(count($items)>100&&$page<100000): ?><a href="<?= e(postmo_catalog_url($letter,$typeFilter,$page+1)) ?>">Далее</a><?php endif; ?></div>
 </section>

@@ -678,3 +678,38 @@ html.postmo-map-open{overflow:hidden}
 html.taxonomy-modal-open{overflow:hidden}
 .theme-postmo.composed-page .postmo-map{font-family:var(--cms-heading-font)}
 .theme-postmo.composed-page .postmo-map-panel[hidden]{display:none}
+
+/* Unified index: same compact list for catalog, rubric, vocabulary and search.
+   No rules depend on site-specific terms or identifiers. */
+.theme-postmo .index-list{
+    list-style:none;margin:0;padding:0;column-count:1;column-gap:24px;
+    font-family:var(--cms-heading-font);
+}
+.theme-postmo .index-list>.catalog-entry{
+    display:block;break-inside:avoid;border-bottom:1px solid var(--postmo-line);
+    font-size:1rem;font-weight:500;margin:0;padding:0;border-radius:0;
+    line-height:1.42;overflow-wrap:anywhere;
+}
+.public-theme.theme-postmo .index-list>.catalog-entry>a:not(.button){
+    display:block;padding:10px 9px 0;color:var(--cms-text);text-decoration:none;
+}
+.theme-postmo .index-list>.catalog-entry>a:only-child{padding-bottom:10px}
+.public-theme.theme-postmo .index-list>.catalog-entry>a:not(.button):hover{color:var(--cms-link-color)}
+.theme-postmo .index-list>.catalog-entry:hover{background:var(--postmo-tint)}
+.theme-postmo .index-list .catalog-entry-type{
+    display:block;padding:0 9px 10px;margin-top:3px;
+    font-size:.71rem;font-weight:400;color:var(--postmo-muted);opacity:1
+}
+@media(min-width:1060px){.theme-postmo .index-list{column-count:2}}
+.theme-postmo.composed-page :is([data-block-kind="term_materials"],[data-block-kind="vocabulary_terms"],[data-block-kind="term_children"]){
+    padding:clamp(20px,3vw,30px);font-family:var(--cms-heading-font);
+}
+.theme-postmo.composed-page :is([data-block-kind="term_materials"],[data-block-kind="vocabulary_terms"],[data-block-kind="term_children"])>.block-title,
+.theme-postmo.composed-page .index-subheading{
+    font-size:clamp(1.55rem,2.7vw,2.1rem);line-height:1.2;margin:0 0 10px;
+    padding-bottom:14px;border-bottom:1px solid var(--postmo-line)
+}
+.theme-postmo.composed-page :is([data-block-kind="page_search_main"],[data-block-kind="page_taxonomy_main"]):has(.catalog-results){
+    padding:0;border:0;background:transparent;box-shadow:none
+}
+.theme-postmo .catalog-results .pagination:empty{display:none}
