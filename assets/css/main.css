@@ -313,3 +313,5 @@ input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:1px s
 .taxonomy-map-columns{columns:3 250px;column-gap:24px}
 .taxonomy-map-columns section{break-inside:avoid;margin-bottom:20px}
 .taxonomy-map-columns ul{padding-inline-start:18px;list-style:disc}
+
+html.taxonomy-modal-open{overflow:hidden}

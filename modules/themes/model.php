@@ -179,7 +179,7 @@ function theme_stylesheet_versioned_path(string $key): string
 
 function theme_template(string $slot): string
 {
-    if(!in_array($slot,['page-start','page-end','layout-body-start','layout-body-end','material','block','view-results','home','catalog','search','taxonomy','views','term','vocabulary'],true)){throw new InvalidArgumentException('Неизвестный шаблон.');}
+    if(!in_array($slot,['page-start','page-end','layout-body-start','layout-body-end','taxonomy-map','material','block','view-results','home','catalog','search','taxonomy','views','term','vocabulary'],true)){throw new InvalidArgumentException('Неизвестный шаблон.');}
     $key=$GLOBALS['cms_render_theme']??'';
     if(isset(theme_registry()[$key])){
         $file=theme_registry()[$key]['directory'].'/templates/'.$slot.'.php';

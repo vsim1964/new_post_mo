@@ -673,3 +673,8 @@ html.postmo-map-open{overflow:hidden}
     .theme-postmo.composed-page .postmo-composed-article .material-region-body .article-body{font-size:1.04rem}
     .theme-postmo.composed-page .postmo-material-main>.material-page-actions{padding:18px}
 }
+
+/* Original map markup uses the original .postmo-map rules above. */
+html.taxonomy-modal-open{overflow:hidden}
+.theme-postmo.composed-page .postmo-map{font-family:var(--cms-heading-font)}
+.theme-postmo.composed-page .postmo-map-panel[hidden]{display:none}

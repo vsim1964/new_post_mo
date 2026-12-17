@@ -10,7 +10,7 @@ declare(strict_types=1);
 <link rel="stylesheet" href="<?= e(url('theme-css.php')) ?>">
 <link rel="stylesheet" href="<?= e(url('assets/css/rich-editor.css?v='.CMS_VERSION)) ?>">
 <?php render_extension_assets(); ?>
-<script src="<?= e(url('assets/js/taxonomy-map.js?v='.CMS_VERSION)) ?>" defer></script>
+<script src="<?= e(url('assets/js/taxonomy-map.js?v='.substr(hash_file('sha256',CMS_ROOT.'/assets/js/taxonomy-map.js'),0,16))) ?>" defer></script>
 </head><body class="public-theme theme-<?= e($state['key']) ?> composed-page" data-page-scope="<?= e($context['scope']??'') ?>">
 <?php if(page_presentation_is_preview()): $preview=$GLOBALS['cms_presentation_preview']; ?><div class="wrap notice" role="status">Предпросмотр черновика. Публичная версия не изменена. <a href="<?= e(url(page_presentation_url($preview['scope'],$preview['level'],$preview['id']))) ?>">Вернуться к представлению</a></div><?php endif; ?>
 <a class="layout-skip" href="#layout-main">Перейти к содержанию</a>
