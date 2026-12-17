@@ -8,19 +8,21 @@ function restore_snapshot(array $data,string $databaseName,string $targetDirecto
     $source=config()['database'];
     if(!valid_database_name($databaseName)||strcasecmp($databaseName,$source['name'])===0){throw new InvalidArgumentException('Укажите отдельную пустую базу данных, не рабочую базу CMS.');}
     $target=realpath($targetDirectory);
-    if(!$target||strcasecmp($target,(string)realpath(CMS_ROOT))===0||!is_file($target.'/core/bootstrap.php')||!is_dir($target.'/config')||!is_dir($target.'/uploads')||is_link($target.'/config')||is_link($target.'/uploads')||!is_file($target.'/uploads/.htaccess')){
-        throw new InvalidArgumentException('Укажите отдельную папку чистого клона CMS 1.0.0.');
+    if(!$target||strcasecmp($target,(string)realpath(CMS_ROOT))===0||!is_file($target.'/core/bootstrap.php')||!storage_protected_directory($target.'/site/config')||!storage_protected_directory(storage_upload_directory($target))){
+        throw new InvalidArgumentException('Укажите отдельную папку чистого клона CMS этой версии.');
     }
     $bootstrap=file_get_contents($target.'/core/bootstrap.php');
     if(!is_string($bootstrap)||!str_contains($bootstrap,"const CMS_SCHEMA_VERSION = ".CMS_SCHEMA_VERSION.";")){throw new InvalidArgumentException('Версия схемы целевого клона не совпадает.');}
-    if(is_file($target.'/config/local.php')){throw new InvalidArgumentException('Целевая CMS уже установлена.');}
-    if(array_diff(scandir($target.'/uploads')?:[],['.','..','.htaccess'])){throw new InvalidArgumentException('Целевая папка uploads должна быть пустой.');}
-    $lock=fopen($target.'/config/.install.lock','c');
+    if(is_file(storage_config_path($target))||is_link(storage_config_path($target))){throw new InvalidArgumentException('Целевая CMS уже установлена.');}
+    foreach([storage_upload_directory($target),$target.'/uploads'] as $dir){
+        if(is_link($dir)||(is_dir($dir)&&array_diff(scandir($dir)?:[],['.','..','.htaccess']))){throw new InvalidArgumentException('Целевые папки изображений должны быть пустыми.');}
+    }
+    $lock=fopen($target.'/site/config/.install.lock','c');
     if(!$lock||!flock($lock,LOCK_EX|LOCK_NB)){throw new RuntimeException('Не удалось заблокировать целевую установку.');}
     $pdo=null;$created=[];$written=[];$temporary=null;$dbLock=null;
     try{
-        clearstatcache(true,$target.'/config/local.php');
-        if(is_file($target.'/config/local.php')){throw new InvalidArgumentException('Целевая CMS уже установлена.');}
+        clearstatcache();
+        if(is_file(storage_config_path($target))||is_link(storage_config_path($target))){throw new InvalidArgumentException('Целевая CMS уже установлена.');}
         $db=$source;$db['name']=$databaseName;$pdo=connect_database($db);
         $dbLock='cms_schema_'.substr(hash('sha256',(string)$pdo->query('SELECT DATABASE()')->fetchColumn()),0,40);
         $q=$pdo->prepare('SELECT GET_LOCK(?,10)');$q->execute([$dbLock]);if((int)$q->fetchColumn()!==1){$dbLock=null;throw new RuntimeException('Целевая база занята.');}
@@ -54,18 +56,18 @@ function restore_snapshot(array $data,string $databaseName,string $targetDirecto
         foreach($pdo->query('SELECT u.id FROM cms_users u LEFT JOIN cms_user_state s ON s.user_id=u.id WHERE s.user_id IS NULL')->fetchAll(PDO::FETCH_COLUMN) as $id){$q->execute([$id,bin2hex(random_bytes(16))]);}
         theme_setting_set($pdo,'maintenance','0');
         foreach($data['files'] as $name=>$file){
-            $path=$target.'/uploads/'.$name;
+            $path=storage_upload_directory($target).'/'.$name;
             $stream=fopen($path,'xb');if(!$stream){throw new RuntimeException('Не удалось создать изображение.');}
             $written[]=$path;
             $raw=base64_decode($file['data'],true);
             try{if($raw===false||fwrite($stream,$raw)!==strlen($raw)){throw new RuntimeException('Не удалось записать изображение.');}}finally{fclose($stream);}
         }
         $content="<?php\ndeclare(strict_types=1);\nreturn ".var_export(['database'=>$db],true).";\n";
-        $temporary=$target.'/config/local.php.'.bin2hex(random_bytes(8)).'.tmp';
+        $temporary=$target.'/site/config/local.php.'.bin2hex(random_bytes(8)).'.tmp';
         if(file_put_contents($temporary,$content,LOCK_EX)!==strlen($content)){throw new RuntimeException('Не удалось создать конфигурацию.');}
         @chmod($temporary,0600);
         $pdo->commit();
-        if(is_file($target.'/config/local.php')||!rename($temporary,$target.'/config/local.php')){throw new RuntimeException('Не удалось сохранить конфигурацию.');}
+        if(is_file(storage_config_path($target))||is_link(storage_config_path($target))||!rename($temporary,$target.'/site/config/local.php')){throw new RuntimeException('Не удалось сохранить конфигурацию.');}
         $temporary=null;
     }catch(Throwable $e){
         if($pdo){if($pdo->inTransaction()){$pdo->rollBack();}foreach(array_reverse($created) as $table){try{$pdo->exec('DROP TABLE `'.$table.'`');}catch(Throwable $cleanup){fwrite(STDERR,"Не удалось очистить созданную таблицу ".$table."\n");}}}

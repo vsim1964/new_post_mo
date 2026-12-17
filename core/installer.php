@@ -15,9 +15,12 @@ function install_cms(array $db, string $site, string $username, string $password
     if (!valid_database_name($db['name'])) {
         throw new InvalidArgumentException('Имя базы: от 1 до 64 латинских букв, цифр или подчёркиваний.');
     }
-    $lock = @fopen(CMS_ROOT . '/config/.install.lock', 'c');
+    if(!storage_protected_directory(CMS_ROOT.'/site/config')||!storage_protected_directory(storage_upload_directory(CMS_ROOT))||!is_writable(storage_upload_directory(CMS_ROOT))){
+        throw new RuntimeException('Проверьте защищённые каталоги site/config и site/uploads.');
+    }
+    $lock = @fopen(CMS_ROOT . '/site/config/.install.lock', 'c');
     if (!$lock) {
-        throw new RuntimeException('Нет прав на запись в папку config.');
+        throw new RuntimeException('Нет прав на запись в папку site/config.');
     }
     $pdo = null;
     $created = [];
@@ -26,7 +29,7 @@ function install_cms(array $db, string $site, string $username, string $password
         if (!flock($lock, LOCK_EX | LOCK_NB)) {
             throw new RuntimeException('Установка уже выполняется. Повторите попытку позже.');
         }
-        clearstatcache(true, CMS_CONFIG);
+        clearstatcache();
         if (installed()) {
             throw new RuntimeException('CMS уже установлена.');
         }

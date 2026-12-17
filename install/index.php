@@ -14,7 +14,8 @@ start_session();
 $requirements = [
     'PHP 8.2 или новее' => PHP_VERSION_ID >= 80200,
     'Расширение pdo_mysql' => extension_loaded('pdo_mysql'),
-    'Папка config доступна для записи' => is_writable(CMS_ROOT . '/config'),
+    'Защищённая папка site/config доступна для записи' => storage_protected_directory(CMS_ROOT.'/site/config')&&is_writable(CMS_ROOT.'/site/config'),
+    'Защищённая папка site/uploads доступна для записи' => storage_protected_directory(storage_upload_directory(CMS_ROOT))&&is_writable(storage_upload_directory(CMS_ROOT)),
 ];
 $ready = !in_array(false, $requirements, true);
 $values = ['host' => '127.0.0.1', 'port' => '3306', 'name' => 'cms', 'user' => 'root', 'site' => 'Мой сайт', 'admin' => 'admin'];

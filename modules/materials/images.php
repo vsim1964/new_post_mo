@@ -1,12 +1,11 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__.'/../../core/storage.php';
+
 function image_path(string $name): ?string
 {
-    if (!preg_match('/\A[a-f0-9]{32}\.(jpg|png|webp|gif)\z/D', $name)) {
-        return null;
-    }
-    return CMS_ROOT . '/uploads/' . $name;
+    return storage_image_path(CMS_ROOT,$name);
 }
 
 function save_image(array $file,bool $original=false): ?string
@@ -18,9 +17,11 @@ function save_image(array $file,bool $original=false): ?string
     $result=image_optimized_raster($image,$options);
     $types=['image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp','image/gif'=>'gif'];
     $name=bin2hex(random_bytes(16)).'.'.$types[$result['mime']];
-    $path=image_path($name);
+    if(!storage_protected_directory(storage_upload_directory(CMS_ROOT))){throw new InvalidArgumentException('Не найден защищённый каталог site/uploads.');}
+    if(file_exists(CMS_ROOT.'/uploads/'.$name)||is_link(CMS_ROOT.'/uploads/'.$name)){throw new RuntimeException('Совпадение имён изображений. Повторите загрузку.');}
+    $path=storage_upload_directory(CMS_ROOT).'/'.$name;
     $stream=@fopen($path,'xb');
-    if(!$stream){throw new InvalidArgumentException('Не удалось сохранить изображение. Проверьте папку uploads.');}
+    if(!$stream){throw new InvalidArgumentException('Не удалось сохранить изображение. Проверьте папку site/uploads.');}
     try{
         if(fwrite($stream,$result['raw'])!==strlen($result['raw'])){throw new InvalidArgumentException('Не удалось записать изображение.');}
     }catch(Throwable $error){fclose($stream);@unlink($path);throw $error;}
