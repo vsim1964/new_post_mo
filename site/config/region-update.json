@@ -60,5 +60,6 @@
       "weight": 40,
       "show_title": false
     }
-  ]
+  ],
+  "apply_on_local_update": true
 }

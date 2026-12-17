@@ -35,13 +35,14 @@ function region_update_matches(array $layout,string $region,array $specs,array $
     }
     return true;
 }
-function region_update_apply(array $patch): array
+function region_update_apply(array $patch,?string $updateKey=null): array
 {
     $before=region_update_specs($patch['before']);$after=region_update_specs($patch['after']);$region=$patch['region'];
-    return site_profile_transaction(static function(PDO $pdo) use($before,$after,$region): array{
+    return site_profile_transaction(static function(PDO $pdo) use($before,$after,$region,$updateKey): array{
         $settings=$pdo->query('SELECT name,value FROM cms_settings FOR UPDATE')->fetchAll(PDO::FETCH_KEY_PAIR);
         $pdo->query('SELECT id FROM cms_blocks FOR UPDATE')->fetchAll();
         $library=block_library_list();$matches=[];$report=['active'=>0,'draft'=>0,'skipped'=>0,'unchanged'=>0,'blocks'=>0,'warnings'=>[]];
+        if($updateKey!==null&&isset($settings[$updateKey])){return $report;}
         foreach($settings as $key=>$value){
             $target=layout_parse_key((string)$key);if(!$target||$value===''){continue;}
             try{$layout=layout_decode($value);}catch(Throwable $e){$report['skipped']++;continue;}
@@ -50,7 +51,7 @@ function region_update_apply(array $patch): array
             if(!region_update_matches($layout,$region,$before,$library)){$report['skipped']++;continue;}
             $matches[]=[$target,$layout,$key,$value];
         }
-        if(!$matches){return $report;}
+        if(!$matches){if($updateKey!==null&&$report['unchanged']>0){theme_setting_set($pdo,$updateKey,'1');}return $report;}
         $new=[];
         foreach($after as $s){
             $d=$s['definition'];$id=0;
@@ -67,6 +68,8 @@ function region_update_apply(array $patch): array
             $items=array_values(array_filter($layout['items'],static fn($r)=>$r['region']!==$region));
             $layout=layout_normalize($t['scope'],$layout['mode'],array_merge($items,$new),$library);
             layout_validate_active($t['scope'],$layout,$library);
+            // Keep the previous layout in a separate setting; old block definitions are retained.
+            if($updateKey!==null){theme_setting_set($pdo,'layout_backup_'.substr(hash('sha256',$updateKey.'|'.$key),0,32),$old);}
             layout_save($pdo,$t['scope'],$t['stage'],$layout,$t['level'],$t['id']);
             if($t['stage']==='draft'&&isset($prepared[$key])&&is_string($prepared[$key])&&hash_equals($prepared[$key],hash('sha256',$old))){
                 $prepared[$key]=hash('sha256',json_encode($layout,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE));
@@ -74,6 +77,30 @@ function region_update_apply(array $patch): array
             $report[$t['stage']]++;
         }
         theme_setting_set($pdo,'site_profile_prepared',json_encode($prepared,JSON_THROW_ON_ERROR));
+        if($updateKey!==null){theme_setting_set($pdo,$updateKey,'1');}
         return $report;
     });
+}
+
+
+// Explicitly opted-in installation updates on a local development server.
+// The trusted local profile, never request data, determines the change.
+function region_update_local_once(): void
+{
+    static $checked=false;
+    if($checked){return;}$checked=true;
+    if(!in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true)||($_SERVER['REQUEST_METHOD']??'GET')!=='GET'||isset($_GET['layout_preview'])){return;}
+    $path=CMS_ROOT.'/site/config/region-update.json';
+    if(!is_file($path)||is_link($path)){return;}
+    try{
+        if(!materials_ready()){return;}
+        $patch=region_update_read();
+        if(($patch['apply_on_local_update']??false)!==true){return;}
+        $key='site_region_update_'.substr(hash('sha256',json_encode($patch,JSON_THROW_ON_ERROR)),0,32);
+        if(isset(site_settings()[$key])){return;}
+        region_update_apply($patch,$key);
+    }catch(Throwable $e){
+        // Failed updates roll back; the existing public layout stays available.
+        error_log('CMS local configuration update: '.get_class($e).' '.$e->getMessage());
+    }
 }
