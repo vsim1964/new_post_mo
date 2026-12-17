@@ -78,7 +78,7 @@ page_start('Конструктор компоновок',true);
 <div class="admin-header"><div><p><a href="<?= e(url(page_presentation_url($scope,$level,$id))) ?>">Представление страницы</a> / Компоновки</p><h1>Конструктор компоновок</h1></div><a href="<?= e(url('admin/block-library.php')) ?>">Библиотека блоков</a></div>
 <?php if(isset($_GET['saved'])): ?><p class="notice">Изменения сохранены.</p><?php endif; ?>
 <?php if($error): ?><p class="notice error" role="alert"><?= e($error) ?></p><?php endif; ?>
-<section class="panel"><form method="get" class="filterbar"><label for="scope">Тип страницы</label><select id="scope" name="scope"><?php foreach($types as $k=>$label): ?><option value="<?= e($k) ?>"<?= $scope===$k?' selected':'' ?>><?= e($label) ?></option><?php endforeach; ?></select><button>Открыть</button></form>
+<section class="panel"><form method="get" class="filterbar"><label for="scope">Тип страницы</label><select id="scope" name="scope"><?php foreach($types as $k=>$scopeLabel): ?><option value="<?= e($k) ?>"<?= $scope===$k?' selected':'' ?>><?= e($scopeLabel) ?></option><?php endforeach; ?></select><button>Открыть</button></form>
 <h2><?= e(layout_level_label($level)) ?>: <?= e($label??('Удалённый объект №'.$id)) ?></h2>
 <?php if($level!=='scope'): ?><p><a href="<?= e(url(layout_target_url($scope))) ?>">Компоновка типа страницы</a><?php if($parent&&$parent['level']==='type'): ?> · <a href="<?= e(url(layout_target_url($scope,'type',$parent['id']))) ?>">Компоновка типа материала</a><?php endif; ?></p><?php endif; ?>
 <p>Публичная версия: <strong><?= $active?'Собственная опубликованная компоновка':e($parentLabel) ?></strong>. <?= $active?'Родительские изменения размещений не применяются.':'Наследование действует до публикации собственной версии.' ?> Черновик не меняет размещения на публичном сайте. Содержимое общих блоков изменяется сразу во всех размещениях.</p>
@@ -88,7 +88,7 @@ page_start('Конструктор компоновок',true);
 <?php if($hasDraft||$active): ?><form method="post"><?= csrf_field() ?><p class="muted">Удаление собственной настройки удаляет черновик и публикацию, не удаляя блоки. Страница вернётся к наследованию или штатному шаблону.</p><button class="danger" name="action" value="reset">Удалить собственную настройку</button></form><?php endif; ?>
 <p class="muted">Начальная компоновка заменяет только черновик, создаёт недостающие блоки в библиотеке и не воспроизводит все специальные элементы Postmo.</p></section>
 <form method="post" id="layout-editor"><?= csrf_field() ?>
-<section class="panel"><h2><?= e($label) ?> — черновик<?= !$hasDraft&&!$active&&$parent?' (копия родительской)':'' ?></h2><label for="mode">Режим содержимого</label><select id="mode" name="mode"><?php foreach($modes as $k=>$label): ?><option value="<?= e($k) ?>"<?= $draft['mode']===$k?' selected':'' ?>><?= e($label) ?></option><?php endforeach; ?></select>
+<section class="panel"><h2><?= e($label) ?> — черновик<?= !$hasDraft&&!$active&&$parent?' (копия родительской)':'' ?></h2><label for="mode">Режим содержимого</label><select id="mode" name="mode"><?php foreach($modes as $k=>$modeLabel): ?><option value="<?= e($k) ?>"<?= $draft['mode']===$k?' selected':'' ?>><?= e($modeLabel) ?></option><?php endforeach; ?></select>
 <p>Переместите блок, выбрав другой регион. Порядок задаётся числом: меньшее значение выводится раньше. Отметка «Удалить» убирает только размещение из черновика.</p>
 <div class="layout-editor-grid">
 <?php foreach($regions as $code=>$region): ?>

@@ -18,7 +18,7 @@ function render_material_actions(?array $user,array $row,int $typeId,bool $onPag
     $id=(int)$row['id'];
     $edit='admin/material-edit.php?id='.$id.($onPage?'&return=material':'');
     if($onPage){
-        echo '<div class="panel material-page-actions" aria-label="Управление материалом">';
+        echo '<aside class="wrap material-editor-tools" aria-label="Управление материалом"><div class="material-editor-heading">Управление материалом</div><div class="panel material-page-actions">';
         echo '<span class="status material-current-status '.e($row['status']).'">'.e(material_status_message($row['status'])).'</span>';
     }else{
         echo '<a href="'.e(url($edit)).'">Внести изменения</a>';
@@ -31,5 +31,5 @@ function render_material_actions(?array $user,array $row,int $typeId,bool $onPag
             .(!$onPage?'<input type="hidden" name="return_catalog" value="1"><input type="hidden" name="catalog_query" value="'.e($returnQuery).'">':'')
             .'<button type="submit"'.(!$onPage?' class="catalog-action-link"':($target!=='published'?' class="secondary"':'')).'>'.e($label).'</button></form>';
     }
-    if($onPage){echo '<a class="button" href="'.e(url($edit)).'">Внести изменения</a></div>';}
+    if($onPage){echo '<a class="button" href="'.e(url($edit)).'">Внести изменения</a></div></aside>';}
 }

@@ -9,7 +9,7 @@ try {
 } catch(Throwable $error){ unavailable($error); }
 page_start('Типы материалов',true);
 ?>
-<div class="admin-header"><div><p><a href="<?= e(url('admin/')) ?>">Управление</a> / Структура</p><h1>Типы материалов</h1></div><div class="actions"><a class="button" href="<?= e(url('admin/type-edit.php')) ?>">Создать тип</a> <a class="button" href="<?= e(url('admin/types-import.php')) ?>">Импорт JSON</a> <a class="button" href="<?= e(url('admin/types-export.php')) ?>">Экспорт JSON</a></div></div>
+<div class="admin-header"><div><p><a href="<?= e(url('admin/')) ?>">Управление</a> / Типы материалов</p><h1>Типы материалов</h1></div><div class="actions"><a class="button" href="<?= e(url('admin/type-edit.php')) ?>">Создать тип</a> <a class="button" href="<?= e(url('admin/types-import.php')) ?>">Импорт JSON</a> <a class="button" href="<?= e(url('admin/types-export.php')) ?>">Экспорт JSON</a></div></div>
 <?php if(isset($_GET['saved'])): ?><p class="notice">Тип сохранён.</p><?php endif; ?>
 <?php if(isset($_GET['deleted'])): ?><p class="notice">Тип удалён.</p><?php endif; ?>
 <section class="panel"><?php $bulkForm=bulk_toolbar('types',0); ?><div class="table-wrap"><table class="content-types-table"><thead><tr><?php bulk_header($bulkForm); ?><th>Название</th><th>Системное имя</th><th>Описание</th><th>Действия</th></tr></thead><tbody>
