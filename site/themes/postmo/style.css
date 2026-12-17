@@ -713,3 +713,8 @@ html.taxonomy-modal-open{overflow:hidden}
     padding:0;border:0;background:transparent;box-shadow:none
 }
 .theme-postmo .catalog-results .pagination:empty{display:none}
+
+/* The shared index remains readable in narrow columns, regardless of viewport size. */
+.theme-postmo .index-list{column-width:260px;column-count:2}
+@media(max-width:1059px){.theme-postmo .index-list{column-count:1;column-width:auto}}
+.theme-postmo.composed-page .index-list>.catalog-entry{padding:0}

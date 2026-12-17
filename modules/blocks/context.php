@@ -59,7 +59,7 @@ function render_context_block(array $block,array $context): void
         case 'term_children':
             $children=$source['children']??[];
             if(!$children){break;}
-            echo '<h2 class="index-subheading">Подрубрики</h2>';render_index_list($children,'term');break;
+            if(empty($block['show_title'])){echo '<h2 class="index-subheading">Подрубрики</h2>';}render_index_list($children,'term');break;
         case 'term_path':
             $parent=$source['parent']??null;
             ?><nav aria-label="Навигационная цепочка"><a href="<?= e(url('taxonomy.php')) ?>">Рубрики</a> / <a href="<?= e(url('vocabulary.php?id='.$row['vocabulary_id'])) ?>"><?= e($row['vocabulary_label']) ?></a><?php if($parent): ?> / <a href="<?= e(url('term.php?id='.$parent['id'])) ?>"><?= e($parent['label']) ?></a><?php endif; ?> / <span aria-current="page"><?= e($row['label']) ?></span></nav><?php break;
