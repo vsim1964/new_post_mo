@@ -1,7 +1,11 @@
 <?php
 declare(strict_types=1);
 if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
+define('CMS_ROOT',dirname(__DIR__));
 require __DIR__.'/../core/http.php';
+require __DIR__.'/../modules/types/model.php';
+require __DIR__.'/../modules/themes/model.php';
+require __DIR__.'/../modules/site/view.php';
 require __DIR__.'/../modules/site/pages.php';
 require __DIR__.'/../modules/blocks/regions.php';
 require __DIR__.'/../modules/blocks/model.php';
@@ -13,7 +17,7 @@ $v=['scope'=>'vocabulary','key'=>'4','source'=>['kind'=>'vocabulary','row'=>['id
 $t=['scope'=>'term','key'=>'8','source'=>['kind'=>'term','row'=>['id'=>8,'label'=>'Термин','description'=>'','vocabulary_id'=>4,'vocabulary_label'=>'Словарь'],'children'=>[],'materials'=>[],'page'=>1]];
 $contexts=['material'=>$m,'vocabulary'=>$v,'term'=>$t];
 $kinds=array_filter(block_registry(),static fn($d)=>isset($d['context']));
-verify_context(count($kinds)===18&&count(block_registry())===37,'18 contextual kinds');
+verify_context(count($kinds)===24&&count(block_registry())===45,'24 contextual kinds, 45 built-in kinds');
 foreach($kinds as $kind=>$def){
     verify_context(strlen($kind)<=24,'schema capacity '.$kind);
     foreach($contexts as $name=>$context){verify_context(block_context_available($kind,$context)===($name===$def['context']),$kind.' / '.$name);}
