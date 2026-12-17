@@ -30,6 +30,7 @@ function view_catalog(): array
         'updated_at'=>['label'=>'Время изменения','kind'=>'datetime','expr'=>'m.updated_at'],
         'views'=>['label'=>'Количество просмотров','kind'=>'integer','expr'=>'COALESCE(mv.view_count,0)'],
         'type'=>['label'=>'Тип материала','kind'=>'select','expr'=>'t.id','options'=>[]],
+        'summary'=>['label'=>'Анонс','kind'=>'textarea','expr'=>"COALESCE(NULLIF(m.summary,''),m.body)"],
         'body'=>['label'=>'Текст (анонс)','kind'=>'textarea','expr'=>'m.body'],
         'image'=>['label'=>'Изображение','kind'=>'image'],
     ];
@@ -206,7 +207,7 @@ function view_query_plan(array $config,array $catalog,array $active,int $page): 
     $sort=$config['sort']==='type'?'t.label':view_value_expr($catalog[$config['sort']]);
     $dir=$config['direction']==='asc'?'ASC':'DESC';
     $size=(int)$config['page_size'];$offset=(max(1,min(100000,$page))-1)*$size;
-    $select='m.id,m.title,m.material_date,m.created_at,m.updated_at,COALESCE(mv.view_count,0) AS view_count,m.image_name,LEFT(m.body,360) AS excerpt,t.label AS type_label,'.$sort.' AS sort_value';
+    $select='m.id,m.title,m.material_date,m.created_at,m.updated_at,COALESCE(mv.view_count,0) AS view_count,m.image_name,m.summary,LEFT(m.body,360) AS excerpt,t.label AS type_label,'.$sort.' AS sort_value';
     $sql='SELECT '.$select.' FROM cms_materials m JOIN cms_material_type_map mm ON mm.material_id=m.id JOIN cms_content_types t ON t.id=mm.type_id LEFT JOIN cms_material_views mv ON mv.material_id=m.id WHERE '.implode(' AND ',$conditions).' ORDER BY (sort_value IS NULL) ASC,sort_value '.$dir.',m.id DESC LIMIT '.($size+1).' OFFSET '.$offset;
     return [$sql,$params];
 }
@@ -217,7 +218,7 @@ function view_results(array $config,array $catalog,array $active,int $page): arr
     $stmt=database()->prepare($sql);$stmt->execute($params);$rows=$stmt->fetchAll();
     $more=count($rows)>$config['page_size'];$rows=array_slice($rows,0,$config['page_size']);
     if(!$rows){return [$rows,$more];}
-    if(in_array('body',$config['columns'],true)){$rows=material_excerpts($rows);}
+    if(in_array('body',$config['columns'],true)||in_array('summary',$config['columns'],true)){$rows=material_excerpts($rows);}
     // Batch-load only selected public values; taxonomy links are also fetched in one query.
     $ids=array_map('intval',array_column($rows,'id'));
     $marks=implode(',',array_fill(0,count($ids),'?'));

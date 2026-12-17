@@ -164,6 +164,11 @@ function backup_read(string $filename): array
         $data['tables']['cms_schema_migrations'][]=['version'=>21,'applied_at'=>gmdate('Y-m-d H:i:s')];
         $data['schema']=21;
     }
+    if(is_array($data)&&($data['format']??null)==='cms-snapshot-v1'&&($data['schema']??null)===21&&CMS_SCHEMA_VERSION>=22&&is_array($data['tables']['cms_materials']??null)&&is_array($data['tables']['cms_schema_migrations']??null)&&in_array(21,array_map('intval',array_column($data['tables']['cms_schema_migrations'],'version')),true)){
+        foreach($data['tables']['cms_materials'] as &$row){if(!is_array($row)){throw new InvalidArgumentException('Некорректный материал.');}$row['summary']??=null;}
+        unset($row);
+        $data['tables']['cms_schema_migrations'][]=['version'=>22,'applied_at'=>gmdate('Y-m-d H:i:s')];$data['schema']=22;
+    }
     if(!is_array($data)||($data['format']??null)!=='cms-snapshot-v1'||($data['schema']??null)!==CMS_SCHEMA_VERSION||!is_array($data['tables']??null)||!is_array($data['files']??null)){throw new InvalidArgumentException('Неподдерживаемый формат или версия схемы.');}
     $tables=$data['tables'];
     if(count($tables)!==count(backup_tables())||array_diff(backup_tables(),array_keys($tables))){throw new InvalidArgumentException('Неполный набор таблиц.');}

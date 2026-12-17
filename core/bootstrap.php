@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-const CMS_VERSION = '3.3.0-rc2';
+const CMS_VERSION = '3.3.0-rc3';
 const CMS_NAME = 'Арзамас';
-const CMS_DISPLAY_VERSION = '3.3.0-rc2';
-const CMS_SCHEMA_VERSION = 21;
+const CMS_DISPLAY_VERSION = '3.3.0-rc3';
+const CMS_SCHEMA_VERSION = 22;
 const CMS_ROOT = __DIR__ . '/..';
 const CMS_CONFIG = CMS_ROOT . '/site/config/local.php';
 require_once __DIR__ . '/storage.php';

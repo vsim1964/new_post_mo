@@ -29,7 +29,7 @@ function material_json_decode(string $raw,string $today): array
     if(!$rows){throw new InvalidArgumentException('Файл не содержит материалов.');}
     foreach($rows as $r){
         $r=material_json_object($r,'material');
-        if(array_diff(array_keys($r),['key','type','title','status','body','body_format','material_date','fields','taxonomy'])){
+        if(array_diff(array_keys($r),['key','type','title','status','body','body_format','material_date','summary','fields','taxonomy'])){
             throw new InvalidArgumentException('Неизвестное свойство материала; изображения обложки пока не импортируются.');
         }
         $key=material_json_key($r['key']??null);
@@ -45,7 +45,7 @@ function material_json_decode(string $raw,string $today): array
         // Imported HTML goes through exactly the same filter as the editor.
         $html=$format==='html'?rich_clean($body):null;
         $plain=$html===null?$body:rich_plain($html);
-        $data=['title'=>trim($title),'body'=>$plain,'material_date'=>$date,'status'=>'draft'];
+        $data=['title'=>trim($title),'body'=>$plain,'summary'=>$r['summary']??'','material_date'=>$date,'status'=>'draft'];
         if($errors=validate_material($data)){throw new InvalidArgumentException($key.': '.implode(' ',$errors));}
         $fields=material_json_object($r['fields']??new stdClass(),'fields');$taxonomy=material_json_object($r['taxonomy']??new stdClass(),'taxonomy');
         foreach($fields as $name=>$value){material_json_key($name);}
@@ -245,7 +245,7 @@ function material_json_export(PDO $pdo,?int $only=null): string
             // Numeric internal links are local to a site, not portable.
             if($html!==null&&preg_match('/(?:cms-material:|material\.php\?id=)/i',$html)){throw new InvalidArgumentException('В тексте есть локальная гиперссылка: '.$r['title'].'. Экспорт таких ссылок пока не поддерживается.');}
             $out[]=['key'=>$keys[$id],'type'=>$r['type_name'],'title'=>$r['title'],'status'=>$r['status'],'material_date'=>$r['material_date'],
-                'body'=>$html??$r['body'],'body_format'=>$html===null?'text':'html','fields'=>(object)$fields,'taxonomy'=>(object)$taxonomy];
+                'summary'=>$r['summary']??'','body'=>$html??$r['body'],'body_format'=>$html===null?'text':'html','fields'=>(object)$fields,'taxonomy'=>(object)$taxonomy];
         }
         if(!$out){throw new InvalidArgumentException('Нет материалов для экспорта.');}
         $json=json_encode(['format'=>'arzamas-materials','version'=>1,'materials'=>$out],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n";

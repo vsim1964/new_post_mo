@@ -181,6 +181,13 @@ function update_schema(PDO $pdo): void
                 $pdo->exec('INSERT INTO cms_schema_migrations(version) VALUES(21)');
                 $pdo->commit();
             }catch(Throwable $error){if($pdo->inTransaction()){$pdo->rollBack();}throw $error;}
+            $version=21;
+        }
+        if($version===21){
+            if(!$pdo->query("SHOW COLUMNS FROM cms_materials LIKE 'summary'")->fetch()){
+                $pdo->exec('ALTER TABLE cms_materials ADD COLUMN summary TEXT DEFAULT NULL AFTER body');
+            }
+            $pdo->exec('INSERT INTO cms_schema_migrations(version) VALUES(22)');
         }
     }finally{
         $stmt=$pdo->prepare('SELECT RELEASE_LOCK(?)');
