@@ -31,3 +31,9 @@
 }
 
 .block-image{display:block;max-width:100%;height:auto;margin:0 auto}
+
+/* Neutral markup for textual blocks and the search control. */
+.block-text>p{margin:0 0 1em;white-space:pre-wrap}
+.block-text>p:last-child{margin-bottom:0}
+.library-search-icon{vertical-align:middle}
+.library-search-label{margin-inline-start:4px}
