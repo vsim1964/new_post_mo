@@ -598,17 +598,17 @@ html.postmo-map-open{overflow:hidden}
 .theme-postmo.composed-page .composed-footer>[data-block-kind="html"] .block-html p:has(>a:only-child),
 .theme-postmo.composed-page .composed-footer>[data-block-kind="html"] .block-html p:has(>a+a){display:flex;flex-wrap:wrap;gap:1rem}
 .theme-postmo.composed-page .composed-footer>[data-block-kind="html"] .block-html p>a{border:1px solid #68817c;border-radius:999px;padding:5px 12px}
-.theme-postmo.composed-page .composed-footer>[data-block-kind="site_footer"]{
+.theme-postmo.composed-page .composed-footer-shell>.composed-footer>[data-block-kind="site_footer"]{
     grid-column:1/-1;margin-top:calc(2rem - 28px);padding-top:1rem;
     border-top:1px solid #49615f;color:#d1dfdc;text-align:left;
     font-family:var(--cms-heading-font);font-size:.78rem;line-height:1.65;
 }
-.theme-postmo.composed-page .composed-footer>[data-block-kind="site_footer"] :is(.block-html,p){
+.theme-postmo.composed-page .composed-footer-shell>.composed-footer>[data-block-kind="site_footer"] :is(.block-html,p){
     font-family:var(--cms-heading-font);font-size:inherit;line-height:1.65;
 }
-.theme-postmo.composed-page .composed-footer>[data-block-kind="site_footer"] p{margin:0 0 1rem}
-.theme-postmo.composed-page .composed-footer>[data-block-kind="site_footer"] p:last-child{margin-bottom:0}
-.theme-postmo.composed-page .composed-footer>[data-block-kind="text"]{grid-column:1/-1;font-family:var(--cms-heading-font);font-size:.78rem;line-height:1.65}
+.theme-postmo.composed-page .composed-footer-shell>.composed-footer>[data-block-kind="site_footer"] p{margin:0 0 1rem}
+.theme-postmo.composed-page .composed-footer-shell>.composed-footer>[data-block-kind="site_footer"] p:last-child{margin-bottom:0}
+.theme-postmo.composed-page .composed-footer-shell>.composed-footer>[data-block-kind="text"]{grid-column:1/-1;font-family:var(--cms-heading-font);font-size:.78rem;line-height:1.65}
 /* Older layouts with two upper blocks still display horizontally. */
 .theme-postmo.composed-page .composed-footer-shell>.composed-footer:has(>[data-block-kind="html"]:nth-child(1)+[data-block-kind="html"]:nth-child(2)+[data-block-kind="site_footer"]:nth-child(3)){
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -618,5 +618,5 @@ html.postmo-map-open{overflow:hidden}
     .theme-postmo.composed-page .composed-footer-shell>.composed-footer:has(>[data-block-kind="html"]:nth-child(1)+[data-block-kind="html"]:nth-child(2)+[data-block-kind="site_footer"]:nth-child(3)){
         grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-inline:14px;
     }
-    .theme-postmo.composed-page .composed-footer>[data-block-kind="site_footer"]{margin-top:0}
+    .theme-postmo.composed-page .composed-footer-shell>.composed-footer>[data-block-kind="site_footer"]{margin-top:0}
 }
