@@ -60,11 +60,11 @@ function theme_apply_compatibility(array $saved,array $defaults,array $policy): 
     $key=$policy['revision_key']??'';
     if(!is_string($key)||!preg_match('/\A_[a-z0-9_]{1,63}\z/D',$key)){return $saved;}
     $revision=$saved[$key]??null;
-    foreach($policy['rules']??[] as $rule){
+    foreach(is_array($policy['rules']??null)?$policy['rules']:[] as $rule){
         if(!is_array($rule)){continue;}
         if(isset($rule['only'])&&(!is_array($rule['only'])||!in_array($revision,$rule['only'],true))){continue;}
         if(isset($rule['except'])&&is_array($rule['except'])&&in_array($revision,$rule['except'],true)){continue;}
-        foreach($rule['previous']??[] as $field=>$value){
+        foreach(is_array($rule['previous']??null)?$rule['previous']:[] as $field=>$value){
             if(array_key_exists($field,$defaults)&&array_key_exists($field,$saved)&&$field!=='custom_css'&&$saved[$field]===$value){$saved[$field]=$defaults[$field];}
         }
     }

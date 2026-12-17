@@ -193,7 +193,7 @@ function site_profile_audit(array $settings,array $library,array $placements,arr
     $special=[];
     foreach($library as $b){
         $kind=$b['kind'];$def=$registry[$kind]??null;
-        if($def!==null&&!isset($def['extension'])){continue;}
+        if(is_array($def)&&!isset($def['extension'])){continue;}
         $id=(int)$b['id'];$r=$refs[$id]??[];
         $special[]=['id'=>$id,'label'=>$b['label'],'kind'=>$kind,'extension'=>$def['extension']??null,'active'=>$r['active']??0,'draft'=>$r['draft']??0,'placement'=>$r['placement']??0];
     }
