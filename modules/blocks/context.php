@@ -23,6 +23,19 @@ function render_context_block(array $block,array $context): void
         case 'material_subtitle':
             $parts=context_material_fields($source['fields']??[]);
             if(trim($parts['subtitle'])!==''){echo '<p class="material-subtitle">'.e($parts['subtitle']).'</p>';}break;
+        case 'material_summary':
+            if(trim((string)($row['summary']??''))!==''){echo '<p class="excerpt">'.e($row['summary']).'</p>';}break;
+        case 'material_date':
+            echo '<time datetime="'.e($row['material_date']).'">'.e($row['material_date']).'</time>';break;
+        case 'material_updated':
+            echo '<time>'.e($row['updated_at']??'').'</time>';break;
+        case 'material_author':
+            $q=database()->prepare('SELECT username FROM cms_users WHERE id=?');$q->execute([(int)$row['author_id']]);$name=$q->fetchColumn();
+            if($name!==false){echo '<p>'.e($name).'</p>';}break;
+        case 'material_status':
+            echo '<p>'.e(material_statuses()[$row['status']]??'').'</p>';break;
+        case 'material_field':
+            foreach($source['fields']??[] as $field){if((int)$field['id']===material_id($block['body']??'')){render_public_fields([$field],theme_render_option('field_paragraphs'),false);break;}}break;
         case 'material_text':
             render_article_body($row);break;
         case 'material_image':
@@ -30,8 +43,7 @@ function render_context_block(array $block,array $context): void
         case 'material_sidebar_image':
             if(material_sidebar_image($id)!==null){echo '<img class="article-image" src="'.e(url('image.php?id='.$id.'&slot=sidebar')).'" alt="'.e($row['title']).'">';}break;
         case 'material_fields':
-            $parts=context_material_fields($source['fields']??[]);
-            render_public_fields($parts['info'],theme_render_option('field_paragraphs'));break;
+            render_public_fields($source['fields']??[],theme_render_option('field_paragraphs'));break;
         case 'material_terms':
             render_material_terms($source['terms']??[]);break;
         case 'material_outgoing':

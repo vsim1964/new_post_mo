@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-const CMS_VERSION = '3.2.8';
+const CMS_VERSION = '3.3.0';
 const CMS_NAME = 'Арзамас';
-const CMS_DISPLAY_VERSION = '3.2.8';
-const CMS_SCHEMA_VERSION = 20;
+const CMS_DISPLAY_VERSION = '3.3.0';
+const CMS_SCHEMA_VERSION = 22;
 const CMS_ROOT = __DIR__ . '/..';
 const CMS_CONFIG = CMS_ROOT . '/site/config/local.php';
 require_once __DIR__ . '/storage.php';
@@ -25,6 +25,7 @@ require_once CMS_ROOT . '/modules/materials/svg.php';
 require_once CMS_ROOT . '/modules/materials/rich.php';
 require_once CMS_ROOT . '/modules/materials/editor.php';
 require_once CMS_ROOT . '/modules/types/model.php';
+require_once CMS_ROOT . '/modules/types/field-registry.php';
 require_once CMS_ROOT . '/modules/types/conversion.php';
 require_once CMS_ROOT . '/modules/types/view.php';
 require_once CMS_ROOT . '/modules/taxonomy/model.php';

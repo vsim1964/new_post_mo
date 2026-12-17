@@ -1,0 +1,53 @@
+name: Postmo 3.3.0 acceptance
+on:
+  push:
+    branches: [sync-arzamas-3.3.0]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci_fixture_root
+          MYSQL_DATABASE: postmo_ci
+          MYSQL_USER: postmo_ci
+          MYSQL_PASSWORD: postmo_ci_fixture
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: f797332caeb8d83ec1705abbd434cafcde2e8f55
+          path: old-postmo-fixture
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php-cli php-mysql php-xml php-mbstring php-gd php-curl
+      - name: PHP syntax
+        run: |
+          git ls-files -z '*.php' | xargs -0 -n1 php -l
+      - name: Core and Postmo standalone tests
+        run: |
+          for f in tests/*.php; do
+            [ "$f" = tests/clean-distribution.php ] && continue
+            php "$f"
+          done
+          for f in site/themes/postmo/tests/*.php; do php "$f"; done
+      - name: Migration of disposable MySQL fixture
+        run: |
+          php site/tests/upgrade-3.3.0.php before "$PWD/old-postmo-fixture" "$RUNNER_TEMP/postmo-before.json"
+          php site/tests/upgrade-3.3.0.php after "$PWD" "$RUNNER_TEMP/postmo-before.json"

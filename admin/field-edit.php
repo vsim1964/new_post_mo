@@ -7,6 +7,7 @@ try{
  require_permission('manage_types');if(!materials_ready()){redirect('admin/');}
  $typeId=material_id($_GET['type']??'');$type=content_type($typeId);if(!$type){not_found();}
  $id=material_id($_GET['id']??'');$field=$id?content_field($typeId,$id):null;if(isset($_GET['id'])&&!$field){not_found();}
+ $back=($_GET['return']??'')==='fields'?'admin/fields.php':'admin/type-fields.php?id='.$typeId;
  $kinds=field_types();
  $nextWeight=0;foreach(content_fields($typeId) as $existing){$nextWeight=max($nextWeight,(int)$existing['weight']);}
  $nextWeight=min(10000,$nextWeight+10);
@@ -34,14 +35,14 @@ try{
      $pdo->commit();
     }catch(Throwable $error){if($pdo->inTransaction()){$pdo->rollBack();}throw $error;}
    }
-   redirect('admin/type-fields.php?id='.$typeId.'&saved=1');
+   redirect($back.(str_contains($back,'?')?'&':'?').'saved=1');
   }catch(InvalidArgumentException $error){$errorMessage=$error->getMessage();}
   catch(PDOException $error){if(($error->errorInfo[1]??null)==1062){$errorMessage='Поле с таким системным именем уже существует.';}else{throw $error;}}
  }
 }catch(Throwable $error){unavailable($error);}
 page_start('Настройка поля',true);
 ?>
-<p><a href="<?= e(url('admin/type-fields.php?id='.$typeId)) ?>"><?= e($type['label']) ?> — поля</a></p><section class="panel narrow"><h1><?= $id?'Редактирование поля':'Добавление поля' ?></h1>
+<p><a href="<?= e(url($back)) ?>"><?= ($_GET['return']??'')==='fields'?'Все поля':e($type['label']).' — поля' ?></a></p><section class="panel narrow"><h1><?= $id?'Редактирование поля':'Добавление поля' ?></h1>
 <?php if($errorMessage): ?><p class="notice error"><?= e($errorMessage) ?></p><?php endif; ?>
 <form method="post"><?= csrf_field() ?>
 <label for="label">Название</label><input id="label" name="label" required maxlength="160" value="<?= e($data['label']) ?>">
@@ -55,4 +56,4 @@ page_start('Настройка поля',true);
 <label class="checkbox-label"><input type="checkbox" name="public_flag" value="1" <?= $data['public_flag']?'checked':'' ?>> Показывать на публичной странице</label>
 <label for="weight">Порядок (меньшее число — выше)</label><input id="weight" name="weight" type="number" min="-10000" max="10000" required value="<?= e($data['weight']) ?>"><small>Для нового поля автоматически предлагается следующий номер с шагом 10. Можно изменить.</small>
 <label for="help_text">Подсказка при заполнении</label><textarea id="help_text" name="help_text" rows="3"><?= e($data['help_text']) ?></textarea>
-<div class="form-actions"><button>Сохранить</button><a href="<?= e(url('admin/type-fields.php?id='.$typeId)) ?>">Отмена</a></div></form></section><script src="<?= e(url('assets/js/references.js')) ?>" defer></script><?php page_end(); ?>
+<div class="form-actions"><button>Сохранить</button><a href="<?= e(url($back)) ?>">Отмена</a></div></form></section><script src="<?= e(url('assets/js/references.js')) ?>" defer></script><?php page_end(); ?>

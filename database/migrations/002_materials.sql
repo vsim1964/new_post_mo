@@ -2,6 +2,7 @@ CREATE TABLE IF NOT EXISTS cms_materials (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     body MEDIUMTEXT NOT NULL,
+    summary TEXT DEFAULT NULL,
     material_date DATE NOT NULL,
     status ENUM('draft','published') NOT NULL DEFAULT 'draft',
     image_name VARCHAR(80) DEFAULT NULL,

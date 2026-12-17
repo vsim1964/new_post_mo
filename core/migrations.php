@@ -12,10 +12,36 @@ function apply_sql_file(PDO $pdo, string $file): void
         if (trim($statement)!=='') { $pdo->exec(trim($statement)); }
     }
 }
-function seed_content_types(PDO $pdo): void
+function seed_content_types(PDO $pdo, string $baseName='page'): void
 {
-    $pdo->prepare('INSERT INTO cms_content_types(machine_name,label,description) VALUES(?,?,?) ON DUPLICATE KEY UPDATE machine_name=VALUES(machine_name)')->execute(['material','Страница','Базовый тип для уникальных страниц сайта.']);
-    $pdo->exec("INSERT INTO cms_material_type_map(material_id,type_id) SELECT m.id,t.id FROM cms_materials m CROSS JOIN cms_content_types t LEFT JOIN cms_material_type_map mt ON mt.material_id=m.id WHERE t.machine_name='material' AND mt.material_id IS NULL");
+    $pdo->prepare('INSERT INTO cms_content_types(machine_name,label,description) VALUES(?,?,?) ON DUPLICATE KEY UPDATE machine_name=VALUES(machine_name)')->execute([$baseName,'Страница','Базовый тип для уникальных страниц сайта.']);
+    $pdo->prepare("INSERT INTO cms_material_type_map(material_id,type_id) SELECT m.id,t.id FROM cms_materials m CROSS JOIN cms_content_types t LEFT JOIN cms_material_type_map mt ON mt.material_id=m.id WHERE t.machine_name=? AND mt.material_id IS NULL")->execute([$baseName]);
+}
+// The catalog stores machine names rather than numerical type IDs.
+function migration_page_catalog(string $json): string
+{
+    $config=json_decode($json,true,32,JSON_THROW_ON_ERROR);
+    if(!is_array($config)){throw new RuntimeException('Некорректные настройки каталога.');}
+    if(is_array($config['types']??null)){
+        $config['types']=array_values(array_unique(array_map(static fn($name)=>$name==='material'?'page':$name,$config['types'])));
+    }
+    if(is_array($config['labels']??null)&&array_key_exists('material',$config['labels'])){
+        if(!array_key_exists('page',$config['labels'])){$config['labels']['page']=$config['labels']['material'];}
+        unset($config['labels']['material']);
+    }
+    return json_encode($config,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+}
+function migrate_base_page_type(PDO $pdo): void
+{
+    $rows=$pdo->query("SELECT id,machine_name FROM cms_content_types WHERE machine_name IN ('material','page') FOR UPDATE")->fetchAll(PDO::FETCH_ASSOC);
+    if(count($rows)!==1||$rows[0]['machine_name']!=='material'){
+        throw new RuntimeException('Невозможно переименовать базовый тип: отсутствует material или имя page уже занято.');
+    }
+    $pdo->prepare("UPDATE cms_content_types SET machine_name='page' WHERE id=?")->execute([$rows[0]['id']]);
+    $setting=$pdo->query("SELECT value FROM cms_settings WHERE name='catalog_config' FOR UPDATE")->fetchColumn();
+    if($setting!==false){
+        $pdo->prepare("UPDATE cms_settings SET value=? WHERE name='catalog_config'")->execute([migration_page_catalog((string)$setting)]);
+    }
 }
 function update_schema(PDO $pdo): void
 {
@@ -35,7 +61,7 @@ function update_schema(PDO $pdo): void
             apply_sql_file($pdo,'003_content_types.sql');
             $pdo->beginTransaction();
             try{
-                seed_content_types($pdo);
+                seed_content_types($pdo,'material');
                 $pdo->exec('INSERT INTO cms_schema_migrations(version) VALUES(3)');
                 $pdo->commit();
             }catch(Throwable $error){if($pdo->inTransaction()){$pdo->rollBack();}throw $error;}
@@ -146,6 +172,22 @@ function update_schema(PDO $pdo): void
                 $pdo->exec('INSERT INTO cms_schema_migrations(version) VALUES(20)');
                 $pdo->commit();
             }catch(Throwable $error){if($pdo->inTransaction()){$pdo->rollBack();}throw $error;}
+            $version=20;
+        }
+        if($version===20){
+            $pdo->beginTransaction();
+            try{
+                migrate_base_page_type($pdo);
+                $pdo->exec('INSERT INTO cms_schema_migrations(version) VALUES(21)');
+                $pdo->commit();
+            }catch(Throwable $error){if($pdo->inTransaction()){$pdo->rollBack();}throw $error;}
+            $version=21;
+        }
+        if($version===21){
+            if(!$pdo->query("SHOW COLUMNS FROM cms_materials LIKE 'summary'")->fetch()){
+                $pdo->exec('ALTER TABLE cms_materials ADD COLUMN summary TEXT DEFAULT NULL AFTER body');
+            }
+            $pdo->exec('INSERT INTO cms_schema_migrations(version) VALUES(22)');
         }
     }finally{
         $stmt=$pdo->prepare('SELECT RELEASE_LOCK(?)');

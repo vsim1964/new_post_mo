@@ -315,3 +315,8 @@ input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:1px s
 .taxonomy-map-columns ul{padding-inline-start:18px;list-style:disc}
 
 html.taxonomy-modal-open{overflow:hidden}
+
+/* Editorial controls are separate from all public page regions. */
+.material-editor-tools{margin-top:24px;margin-bottom:24px;border-top:1px solid #b7b7b7;padding-top:12px}
+.material-editor-heading{font-size:13px;font-weight:600;margin-bottom:8px}
+.material-editor-tools .material-page-actions{margin-bottom:0}

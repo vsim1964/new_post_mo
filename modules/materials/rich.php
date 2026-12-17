@@ -213,6 +213,7 @@ function material_excerpts(array $rows): array
     if(!$rows){return $rows;}
     $positions=[];
     foreach($rows as $i=>&$row){
+        if(trim((string)($row['summary']??''))!==''){$row['excerpt']=$row['summary'];continue;}
         $row['excerpt']=excerpt_text((string)$row['excerpt']);
         $positions[(int)$row['id']][]=$i;
     }

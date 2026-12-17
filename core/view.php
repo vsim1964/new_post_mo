@@ -11,6 +11,7 @@ function page_start(string $title,bool $admin=false,array $context=[]): void
     $candidates=$themed?page_presentation_public_candidates($context):[];
     foreach($candidates as $layout){
         $context['layout_mode']=$layout['mode'];
+        $context['layout_has_material_parts']=false;foreach($layout['rows'] as $r){if($r['kind']==='material_title'&&$r['enabled']&&$r['block_enabled']){$context['layout_has_material_parts']=true;break;}}
         $context['layout_has_alphabet']=false;foreach($layout['rows'] as $r){if($r['kind']==='alphabet'&&$r['enabled']&&$r['block_enabled']){$context['layout_has_alphabet']=true;break;}}
         $renderedKinds=[];$regionParts=[];
         $regions=prepare_public_regions($context,$layout['rows'],$renderedKinds,$regionParts);
@@ -18,7 +19,7 @@ function page_start(string $title,bool $admin=false,array $context=[]): void
         if($layout['mode']==='blocks'&&!layout_render_complete($context['scope'],$renderedKinds)){
             if(page_presentation_is_preview()){page_presentation_preview_error('Обязательный блок не вывел содержимое. Проверьте компоновку.');}
             error_log('CMS layout fallback: mandatory content unavailable');
-            unset($context['layout_mode'],$context['layout_has_alphabet']);
+            unset($context['layout_mode'],$context['layout_has_alphabet'],$context['layout_has_material_parts']);
             continue;
         }
         $columns=region_columns($regions);
@@ -33,7 +34,7 @@ function page_start(string $title,bool $admin=false,array $context=[]): void
     require theme_template('page-start');
 }
 
-function page_end(?callable $afterContent=null): void
+function page_end(?callable $afterContent=null,?callable $afterPage=null): void
 {
     $layout=$GLOBALS['cms_page_layout']??[];
     $regions=$layout['regions']??[];$state=$layout['state']??['site_name'=>CMS_NAME];$themed=$layout['themed']??false;

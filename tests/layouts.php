@@ -57,3 +57,11 @@ foreach(['material','section','vocabulary','term','view'] as $scope){
 $disabled=$library;$disabled[0]['enabled']=0;
 verify_layout(layout_candidates('material',$chain,[$base=>json_encode($d)],$disabled)===[],'disabled mandatory block rejected');
 verify_layout(layout_chain('material',7,3)[1]['id']===3,'changed material type updates parent');
+
+$homeLibrary=array_merge($library,[['id'=>4,'kind'=>'page_home_main','label'=>'Main','enabled'=>1]]);
+$home=$d;$home['items'][]=['block_id'=>4,'region'=>'content','weight'=>10,'enabled'=>true,'show_title'=>false];
+layout_validate_active('home',$home,$homeLibrary);
+verify_layout(layout_render_complete('home',['material_title'=>1,'material_text'=>1]),'home material source uses individual blocks');
+verify_layout(layout_render_complete('home',['page_home_main'=>1]),'home listing uses main block');
+verify_layout(!layout_render_complete('home',['material_title'=>1]),'incomplete home material falls back');
+verify_layout(!block_context_available('page_home_main',['scope'=>'home','layout_mode'=>'blocks','material_page'=>true,'layout_has_material_parts'=>true,'main_renderer'=>static function(){}]),'no duplicate main block on material home');

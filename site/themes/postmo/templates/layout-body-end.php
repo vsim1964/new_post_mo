@@ -11,3 +11,4 @@ if(($context['scope']??'')!=='material'||($context['layout_mode']??'')!=='blocks
 <?php if($afterContent!==null){$afterContent();} ?>
 </main>
 <?php render_page_region($regions,'page_bottom','wrap region-page-bottom'); ?>
+<?php if(($afterPage??null)!==null){$afterPage();} ?>
