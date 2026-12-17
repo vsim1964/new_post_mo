@@ -778,3 +778,7 @@ html.taxonomy-modal-open{overflow:hidden}
     .theme-postmo.composed-page .composed-header>[data-block-kind="taxonomy_map"]{margin-inline-start:0}
     .theme-postmo.composed-page .composed-header .block-site-title{font-size:1.55rem}
 }
+
+/* A page without an active composition uses the ordinary CMS fallback. */
+.theme-postmo:not(.composed-page) .topbar .brand .site-logo{width:100px;max-height:90px;max-width:30vw;height:auto;object-fit:contain}
+.theme-postmo:not(.composed-page) .topbar .brand{font-family:var(--cms-heading-font);font-size:clamp(1.3rem,3vw,2rem);font-weight:650}

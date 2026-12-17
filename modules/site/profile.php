@@ -164,3 +164,38 @@ function site_profile_publish(): array
         return $report;
     });
 }
+
+
+// Read-only retirement audit. Count even disabled/draft references so that
+// deleting an old extension or definition cannot invalidate a saved layout.
+function site_profile_audit(array $settings,array $library,array $placements,array $registry): array
+{
+    $byId=array_column($library,null,'id');$refs=[];$bad=[];$roots=[];
+    foreach(page_type_labels() as $scope=>$label){
+        $roots[$scope]=['label'=>$label,'ready'=>false];
+        try{
+            $json=$settings[layout_key($scope,'active')]??'';
+            if($json===''){continue;}
+            $layout=layout_decode($json);
+            layout_validate_active($scope,$layout,$library);
+            $roots[$scope]['ready']=$layout['mode']==='blocks';
+        }catch(Throwable $e){$roots[$scope]['ready']=false;}
+    }
+    foreach($settings as $key=>$value){
+        $target=layout_parse_key((string)$key);if(!$target||$value===''){continue;}
+        try{$layout=layout_decode($value);}catch(Throwable $e){$bad[]=(string)$key;continue;}
+        foreach($layout['items'] as $item){
+            $id=$item['block_id'];$stage=$target['stage'];$refs[$id][$stage]=($refs[$id][$stage]??0)+1;
+            if(!isset($byId[$id])){$bad[]=(string)$key;}
+        }
+    }
+    foreach($placements as $p){$id=(int)$p['id'];$refs[$id]['placement']=($refs[$id]['placement']??0)+1;}
+    $special=[];
+    foreach($library as $b){
+        $kind=$b['kind'];$def=$registry[$kind]??null;
+        if($def!==null&&!isset($def['extension'])){continue;}
+        $id=(int)$b['id'];$r=$refs[$id]??[];
+        $special[]=['id'=>$id,'label'=>$b['label'],'kind'=>$kind,'extension'=>$def['extension']??null,'active'=>$r['active']??0,'draft'=>$r['draft']??0,'placement'=>$r['placement']??0];
+    }
+    return ['roots'=>$roots,'special'=>$special,'invalid'=>array_values(array_unique($bad))];
+}

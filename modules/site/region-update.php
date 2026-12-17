@@ -81,26 +81,3 @@ function region_update_apply(array $patch,?string $updateKey=null): array
         return $report;
     });
 }
-
-
-// Explicitly opted-in installation updates on a local development server.
-// The trusted local profile, never request data, determines the change.
-function region_update_local_once(): void
-{
-    static $checked=false;
-    if($checked){return;}$checked=true;
-    if(!in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true)||($_SERVER['REQUEST_METHOD']??'GET')!=='GET'||isset($_GET['layout_preview'])){return;}
-    $path=CMS_ROOT.'/site/config/region-update.json';
-    if(!is_file($path)||is_link($path)){return;}
-    try{
-        if(!materials_ready()){return;}
-        $patch=region_update_read();
-        if(($patch['apply_on_local_update']??false)!==true){return;}
-        $key='site_region_update_'.substr(hash('sha256',json_encode($patch,JSON_THROW_ON_ERROR)),0,32);
-        if(isset(site_settings()[$key])){return;}
-        region_update_apply($patch,$key);
-    }catch(Throwable $e){
-        // Failed updates roll back; the existing public layout stays available.
-        error_log('CMS local configuration update: '.get_class($e).' '.$e->getMessage());
-    }
-}

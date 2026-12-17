@@ -20,11 +20,22 @@ try{
         }
     }catch(InvalidArgumentException|JsonException $e){$error=$e->getMessage();}
     $settings=site_settings();$prepared=site_profile_state($settings);
+    $audit=site_profile_audit($settings,block_library_list(),blocks_list(),block_registry());
 }catch(Throwable $e){unavailable($e);}
 page_start('Профиль компоновок сайта',true);
 ?>
 <p><a href="<?= e(url('admin/page-presentations.php')) ?>">Представления страниц</a></p>
 <h1>Профиль компоновок сайта</h1>
+<section class="panel"><h2>Проверка независимости компоновок</h2>
+<p>Проверка только читает базу. Для штатного вывода всех типов страниц нужны опубликованные компоновки в режиме блоков.</p>
+<p><strong><?= count(array_filter($audit['roots'],static fn($r)=>$r['ready'])) ?> из <?= count($audit['roots']) ?></strong> системных компоновок готовы.</p>
+<?php foreach($audit['roots'] as $scope=>$r):if(!$r['ready']): ?><p><a href="<?= e(url(layout_target_url($scope,'scope',0))) ?>"><?= e($r['label']) ?></a> — нет действующей штатной компоновки или нужна проверка.</p><?php endif;endforeach; ?>
+<?php if($audit['invalid']): ?><p class="notice error">Повреждённых компоновок или ссылок на отсутствующие блоки: <?= count($audit['invalid']) ?>. Не удаляйте блоки до исправления.</p><?php endif; ?>
+<?php if(!$audit['special']): ?><p>В библиотеке нет блоков расширений или неизвестных типов.</p><?php else: ?>
+<div class="table-wrap"><table><thead><tr><th>Блок</th><th>Тип</th><th>Опубликованные</th><th>Черновики</th><th>Размещения</th></tr></thead><tbody>
+<?php foreach($audit['special'] as $b): ?><tr><td><?= e($b['label']) ?></td><td><?= e($b['kind']) ?></td><td><?= $b['active'] ?></td><td><?= $b['draft'] ?></td><td><?= $b['placement'] ?></td></tr><?php endforeach; ?>
+</tbody></table></div><p>Расширения могут быть штатно установлены намеренно. Перед удалением конкретного устаревшего блока исключите его из компоновок и обычных размещений. Блоки без ссылок можно удалить через библиотеку блоков. Отчёт сам ничего не удаляет.</p><?php endif; ?>
+</section>
 <?php if($error!==''): ?><p class="notice error"><?= e($error) ?></p><?php endif; ?>
 <?php if($report!==null): ?><section class="panel"><h2>Результат</h2>
 <?php foreach(['menus'=>'Новых меню','views'=>'Новых включённых Views','blocks'=>'Новых блоков','drafts'=>'Сохранённых черновиков','published'=>'Опубликованных компоновок','skipped'=>'Пропущено','active'=>'Обновлено опубликованных компоновок','draft'=>'Обновлено черновиков','unchanged'=>'Уже обновлены'] as $key=>$label):if(isset($report[$key])): ?><p><?= e($label) ?>: <?= e((int)$report[$key]) ?></p><?php endif;endforeach; ?>
