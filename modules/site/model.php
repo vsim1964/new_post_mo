@@ -39,7 +39,7 @@ function valid_alias(string $slug): bool
 {
     if(strlen($slug)>160||!preg_match('/\A[a-z0-9]+(?:[-_][a-z0-9]+)*(?:\/[a-z0-9]+(?:[-_][a-z0-9]+)*)*\z/D',$slug)){return false;}
     $first=explode('/',$slug)[0];
-    return !in_array($first,['admin','install','assets','themes','uploads','config','core','modules','database','docs','tests','backup'],true);
+    return !in_array($first,['admin','install','assets','themes','uploads','config','core','modules','database','docs','tests','backup','site'],true);
 }
 // Transliterate Russian titles deterministically, independently of the server locale.
 function material_slug_base(string $title): string

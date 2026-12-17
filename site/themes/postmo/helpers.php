@@ -21,7 +21,7 @@ function postmo_featured_article(int $type,bool $popular): ?array
 {
     $where=["m.status='published'"];$args=[];
     if($type){$where[]='mt.type_id=?';$args[]=$type;}
-    else{$names=postmo_encyclopedia_types();if($names){$where[]='ct.machine_name IN ('.implode(',',array_fill(0,count($names),'?')).')';$args=$names;}}
+    else{$cfg=page_catalog_config(site_settings(),content_types());$names=$cfg['types'];if($cfg['scope']==='selected'){if(!$names){return null;}$where[]='ct.machine_name IN ('.implode(',',array_fill(0,count($names),'?')).')';$args=$names;}}
     if($popular){$where[]='COALESCE(v.view_count,0)>0';}
     $order=$popular?'v.view_count DESC,m.created_at DESC,m.id DESC':'m.created_at DESC,m.id DESC';
     $q=database()->prepare('SELECT m.id,m.title,m.image_name FROM cms_materials m JOIN cms_material_type_map mt ON mt.material_id=m.id JOIN cms_content_types ct ON ct.id=mt.type_id LEFT JOIN cms_material_views v ON v.material_id=m.id WHERE '.implode(' AND ',$where).' ORDER BY '.$order.' LIMIT 1');

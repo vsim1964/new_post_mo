@@ -18,6 +18,8 @@ function render_view_cell(string $key,array $field,array $row): void
     switch($key){
         case 'title': ?><a href="<?= e(url('material.php?id='.$row['id'])) ?>"><?= e($row['title']) ?></a><?php return;
         case 'date': echo e($row['material_date']);return;
+        case 'created_at': case 'updated_at': echo e($row[$key]??'');return;
+        case 'views': echo e((string)($row['view_count']??0));return;
         case 'type': echo e($row['type_label']);return;
         case 'body': echo e($row['excerpt']);return;
         case 'image': if($row['image_name']): ?><a href="<?= e(url('material.php?id='.$row['id'])) ?>"><img class="view-image" src="<?= e(url('image.php?id='.$row['id'])) ?>" alt=""></a><?php endif;return;

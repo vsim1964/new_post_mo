@@ -97,6 +97,13 @@ check($active===['title'=>'x%_'],'allowed public filters only');
 check(str_contains($sql,"m.status='published'")&&str_contains($sql,'CAST(fv.field_value AS DECIMAL(23,8))')&&str_contains($sql,'EXISTS')&&str_contains($sql,'LIMIT 3 OFFSET 2'),'view query structure');
 check($params===[1,'10',7,'x%_'],'view query bound values');
 check(!str_contains($sql,'x%_'),'view query no interpolated user values');
+$metricsCatalog=$catalog+['created_at'=>['label'=>'Created','kind'=>'datetime','expr'=>'m.created_at'],'updated_at'=>['label'=>'Updated','kind'=>'datetime','expr'=>'m.updated_at'],'views'=>['label'=>'Views','kind'=>'integer','expr'=>'COALESCE(mv.view_count,0)']];
+$metrics=view_normalize_config(array_replace(view_default_config(),['columns'=>['title','views'],'sort'=>'views','conditions'=>[['field'=>'views','op'=>'gt','value'=>'0']],'page_size'=>1]),$metricsCatalog,[['id'=>1]]);
+[$metricsSql,$metricsParams]=view_query_plan($metrics,$metricsCatalog,[],1);
+check(str_contains($metricsSql,'LEFT JOIN cms_material_views mv ON mv.material_id=m.id')&&str_contains($metricsSql,'COALESCE(mv.view_count,0)')&&$metricsParams===['0'],'view count filter and sort');
+$metrics=view_normalize_config(array_replace($metrics,['sort'=>'created_at','conditions'=>[]]),$metricsCatalog,[['id'=>1]]);
+[$metricsSql,$metricsParams]=view_query_plan($metrics,$metricsCatalog,[],1);
+check(str_contains($metricsSql,'m.created_at AS sort_value')&&$metricsParams===[],'latest creation time sort');
 try{view_normalize_config(array_replace($vc,['columns'=>['private_field']]),$catalog,[['id'=>1]]);check(false,'reject unavailable field');}catch(InvalidArgumentException $e){check(true,'reject unavailable field');}
 try{view_public_filters(array_replace($vc,['filters'=>['v_2']]),$catalog,['filter'=>['v_2'=>'999']]);check(false,'reject unknown term filter');}catch(InvalidArgumentException $e){check(true,'reject unknown term filter');}
 check(reference_ids(['2','3','2'],true,true,1)===[2,3],'reference ids deduplicated');

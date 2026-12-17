@@ -26,6 +26,9 @@ function view_catalog(): array
     $fields=[
         'title'=>['label'=>'Заголовок','kind'=>'text','expr'=>'m.title'],
         'date'=>['label'=>'Дата материала','kind'=>'date','expr'=>'m.material_date'],
+        'created_at'=>['label'=>'Время создания','kind'=>'datetime','expr'=>'m.created_at'],
+        'updated_at'=>['label'=>'Время изменения','kind'=>'datetime','expr'=>'m.updated_at'],
+        'views'=>['label'=>'Количество просмотров','kind'=>'integer','expr'=>'COALESCE(mv.view_count,0)'],
         'type'=>['label'=>'Тип материала','kind'=>'select','expr'=>'t.id','options'=>[]],
         'body'=>['label'=>'Текст (анонс)','kind'=>'textarea','expr'=>'m.body'],
         'image'=>['label'=>'Изображение','kind'=>'image'],
@@ -203,8 +206,8 @@ function view_query_plan(array $config,array $catalog,array $active,int $page): 
     $sort=$config['sort']==='type'?'t.label':view_value_expr($catalog[$config['sort']]);
     $dir=$config['direction']==='asc'?'ASC':'DESC';
     $size=(int)$config['page_size'];$offset=(max(1,min(100000,$page))-1)*$size;
-    $select='m.id,m.title,m.material_date,m.image_name,LEFT(m.body,360) AS excerpt,t.label AS type_label,'.$sort.' AS sort_value';
-    $sql='SELECT '.$select.' FROM cms_materials m JOIN cms_material_type_map mm ON mm.material_id=m.id JOIN cms_content_types t ON t.id=mm.type_id WHERE '.implode(' AND ',$conditions).' ORDER BY (sort_value IS NULL) ASC,sort_value '.$dir.',m.id DESC LIMIT '.($size+1).' OFFSET '.$offset;
+    $select='m.id,m.title,m.material_date,m.created_at,m.updated_at,COALESCE(mv.view_count,0) AS view_count,m.image_name,LEFT(m.body,360) AS excerpt,t.label AS type_label,'.$sort.' AS sort_value';
+    $sql='SELECT '.$select.' FROM cms_materials m JOIN cms_material_type_map mm ON mm.material_id=m.id JOIN cms_content_types t ON t.id=mm.type_id LEFT JOIN cms_material_views mv ON mv.material_id=m.id WHERE '.implode(' AND ',$conditions).' ORDER BY (sort_value IS NULL) ASC,sort_value '.$dir.',m.id DESC LIMIT '.($size+1).' OFFSET '.$offset;
     return [$sql,$params];
 }
 
