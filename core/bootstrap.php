@@ -25,6 +25,7 @@ require_once CMS_ROOT . '/modules/materials/svg.php';
 require_once CMS_ROOT . '/modules/materials/rich.php';
 require_once CMS_ROOT . '/modules/materials/editor.php';
 require_once CMS_ROOT . '/modules/types/model.php';
+require_once CMS_ROOT . '/modules/types/field-registry.php';
 require_once CMS_ROOT . '/modules/types/conversion.php';
 require_once CMS_ROOT . '/modules/types/view.php';
 require_once CMS_ROOT . '/modules/taxonomy/model.php';

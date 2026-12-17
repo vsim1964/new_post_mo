@@ -9,17 +9,16 @@ try{
 page_start('Поля типа',true);
 ?>
 <div class="admin-header"><div><p><a href="<?= e(url('admin/types.php')) ?>">Типы материалов</a></p><h1>Поля: <?= e($type['label']) ?></h1></div><a class="button" href="<?= e(url('admin/field-edit.php?type='.$id)) ?>">Добавить поле</a></div>
+<p><a href="<?= e(url('admin/fields.php')) ?>">Все поля сайта</a></p>
 <p><a href="<?= e(url('admin/type-taxonomy.php?id='.$id)) ?>">Настроить словари этого типа</a></p>
 <?php if(isset($_GET['saved'])): ?><p class="notice">Изменения сохранены.</p><?php endif; ?>
 <section class="panel"><h2>Стандартные поля</h2><p>Эти поля общие для всех типов материалов. Их размещение на сайте задаётся представлением страницы, а не структурой базы.</p>
 <div class="table-wrap"><table><thead><tr><th>Название</th><th>Системное имя</th><th>Источник</th><th>Блок</th></tr></thead><tbody>
-<?php foreach([
-['Заголовок','title','Обязательное','material_title'],['Анонс','summary','Необязательное','material_summary'],['Текст','body','Необязательное','material_text'],['Основное изображение','image_name','Необязательное','material_image'],['Дополнительное изображение','sidebar_image','Необязательное','material_sidebar_image'],['Автор','author_id','Учётная запись создателя','material_author'],['Дата публикации','material_date','Задаётся редактором','material_date'],['Дата изменения','updated_at','Автоматически','material_updated'],['Статус','status','Редакционный цикл','material_status']
-] as [$label,$name,$source,$kind]): ?><tr><td><?= e($label) ?></td><td><code><?= e($name) ?></code></td><td><?= e($source) ?></td><td><a href="<?= e(url('admin/block-edit.php?kind='.$kind)) ?>">Создать блок</a></td></tr><?php endforeach; ?>
+<?php foreach(standard_field_registry() as $f): ?><tr><td><a href="<?= e(url('admin/fields.php?field='.$f['key'].'#usage')) ?>"><?= e($f['label']) ?></a></td><td><code><?= e($f['machine_name']) ?></code></td><td><?= e($f['source']) ?></td><td><?php if(has_permission(current_user(),'manage_blocks')): ?><a href="<?= e(url('admin/block-edit.php?kind='.$f['block_kind'])) ?>">Создать блок</a><?php endif; ?></td></tr><?php endforeach; ?>
 </tbody></table></div><p><a href="<?= e(url(page_presentation_url('material','type',$id))) ?>">Настроить представление этого типа</a></p></section>
 <section class="panel"><h2>Дополнительные поля</h2>
 <?php if(!$fields): ?><p>Дополнительных полей пока нет.</p><?php else: ?>
 <?php $bulkForm=bulk_toolbar('fields',$id); ?><div class="table-wrap"><table><thead><tr><?php bulk_header($bulkForm); ?><th>Название</th><th>Системное имя</th><th>Вид</th><th>Обязательное</th><th>На сайте</th><th>Порядок</th><th>Действия</th></tr></thead><tbody>
-<?php foreach($fields as $field): ?><tr><?php bulk_checkbox($bulkForm,(int)$field['id'],$field['label'],true); ?><td><?= e($field['label']) ?></td><td><code><?= e($field['machine_name']) ?></code></td><td><?= e($kinds[$field['field_type']]??$field['field_type']) ?></td><td><?= $field['required_flag']?'Да':'Нет' ?></td><td><?= $field['public_flag']?'Да':'Нет' ?></td><td><?= e($field['weight']) ?></td><td class="actions"><a href="<?= e(url('admin/field-edit.php?type='.$id.'&id='.$field['id'])) ?>">Изменить</a><a href="<?= e(url('admin/field-delete.php?type='.$id.'&id='.$field['id'])) ?>">Удалить</a></td></tr><?php endforeach; ?>
+<?php foreach($fields as $field): ?><tr><?php bulk_checkbox($bulkForm,(int)$field['id'],$field['label'],true); ?><td><a href="<?= e(url('admin/fields.php?field=f_'.$field['id'].'#usage')) ?>"><?= e($field['label']) ?></a></td><td><code><?= e($field['machine_name']) ?></code></td><td><?= e($kinds[$field['field_type']]??$field['field_type']) ?></td><td><?= $field['required_flag']?'Да':'Нет' ?></td><td><?= $field['public_flag']?'Да':'Нет' ?></td><td><?= e($field['weight']) ?></td><td class="actions"><a href="<?= e(url('admin/field-edit.php?type='.$id.'&id='.$field['id'])) ?>">Изменить</a><a href="<?= e(url('admin/field-delete.php?type='.$id.'&id='.$field['id'])) ?>">Удалить</a></td></tr><?php endforeach; ?>
 </tbody></table></div><?php endif; ?></section>
 <?php page_end(); ?>

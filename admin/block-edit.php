@@ -8,6 +8,10 @@ try{
     $registry=block_registry();$views=views_list();$vocabs=vocabularies();$menus=menu_list();$publicFields=database()->query('SELECT f.id,f.label,t.label AS type_label FROM cms_content_fields f JOIN cms_content_types t ON t.id=f.type_id WHERE f.public_flag=1 ORDER BY t.label,f.weight,f.id')->fetchAll();
     $data=$row??block_definition_defaults();
     if(!$row){$kind=$_GET['kind']??'';if(is_string($kind)&&isset($registry[$kind])){$data['kind']=$kind;$data['label']=$registry[$kind]['label'];$data['show_title']=(in_array($registry[$kind]['category'],['Системные','Источники страниц','Расширения'],true)||block_context_kind($kind)!==null?0:1);}}
+    if(!$row&&$data['kind']==='material_field'){
+        $fieldId=material_id($_GET['field_id']??'');
+        foreach($publicFields as $f){if((int)$f['id']===$fieldId){$data['body']=(string)$fieldId;$data['label']=$f['label'];$data['show_title']=1;break;}}
+    }
     if(($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
         verify_csrf();
         $raw=[];foreach(array_keys(block_definition_defaults()) as $key){$raw[$key]=post_string($key);}

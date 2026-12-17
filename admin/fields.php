@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require __DIR__.'/../core/bootstrap.php';require_installation();
 try{
-    $user=require_permission('manage_types');if(!materials_ready()){redirect('admin/');}
+    require_permission('manage_types');$user=current_user();if(!materials_ready()){redirect('admin/');}
     $types=content_types();$kinds=field_registry_kind_labels();$rows=field_registry_rows();$context=field_registry_context();
     $type=is_string($_GET['type']??null)?$_GET['type']:'';
     $kind=is_string($_GET['kind']??null)?$_GET['kind']:'';
