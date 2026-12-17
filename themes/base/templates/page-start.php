@@ -22,6 +22,7 @@ declare(strict_types=1);
 <?php if(any_content_permission($navUser)): ?><a href="<?= e(url('admin/materials.php')) ?>">Материалы</a><?php endif; ?>
 <?php foreach(['manage_types'=>['Типы материалов','types.php'],'manage_taxonomy'=>['Таксономия','taxonomy.php'],'manage_views'=>['Views','views.php'],'manage_blocks'=>['Блоки','blocks.php'],'manage_themes'=>['Оформление','themes.php']] as $permission=>$item): if(has_permission($navUser,$permission)): ?><a href="<?= e(url('admin/'.$item[1])) ?>"><?= e($item[0]) ?></a><?php if($permission==='manage_types'): ?><a href="<?= e(url('admin/fields.php')) ?>">Поля</a><?php endif; ?><?php endif;endforeach; ?>
 <?php if(is_superadmin($navUser)): ?><a href="<?= e(url('admin/modules.php')) ?>">Модули</a><a href="<?= e(url('admin/users.php')) ?>">Пользователи</a><a href="<?= e(url('admin/roles.php')) ?>">Роли</a><a href="<?= e(url('admin/pages.php')) ?>">Страницы</a><a href="<?= e(url('admin/page-presentations.php')) ?>">Представления страниц</a><a href="<?= e(url('admin/site.php')) ?>">Сайт</a><a href="<?= e(url('admin/maintenance.php')) ?>">Обслуживание</a><?php endif; ?>
+<a href="<?= e(url('admin/glossary.php')) ?>">Словарик</a>
 <?php endif; ?></nav>
 </div></header>
 <?php render_page_region($regions,'header','wrap region-header'); ?>
