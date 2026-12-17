@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__.'/../core/bootstrap.php';require_installation();
-$errorMessage='';
+$errorMessage='';$newImage=null;
 try{
     require_permission('manage_blocks');if(!materials_ready()){redirect('admin/');}
     $id=material_id($_GET['id']??'');$row=$id?block_find($id):null;if(isset($_GET['id'])&&!$row){not_found();}
@@ -16,6 +16,10 @@ try{
         $data=array_replace($data,$raw);
         try{
             if(post_string('form_complete')!=='1'){throw new InvalidArgumentException('Форма передана не полностью.');}
+            if($raw['kind']==='image_block'){
+                $file=$_FILES['block_image']??[];$newImage=save_image(is_array($file)?$file:[],true);
+                $raw['body']=$newImage??(($row['kind']??'')==='image_block'?$row['body']:'');
+            }
             $normalized=block_definition_normalize($raw,$views,$vocabs);
             if($id&&$row['kind']!==$normalized['kind']){
                 foreach(blocks_list() as $placement){
@@ -26,7 +30,7 @@ try{
             }
             $saved=block_save($id,$normalized);
             redirect(post_string('action')==='place'?'admin/block-placement.php?block='.$saved:'admin/block-library.php?saved=1');
-        }catch(InvalidArgumentException $e){$errorMessage=$e->getMessage();}
+        }catch(InvalidArgumentException $e){if($newImage){remove_image($newImage);}$errorMessage=$e->getMessage();}catch(Throwable $e){if($newImage){remove_image($newImage);}throw $e;}
     }
     $placements=$id?array_filter(blocks_list(),static fn($p)=>(int)$p['id']===$id):[];
 }catch(Throwable $e){unavailable($e);}
@@ -34,12 +38,13 @@ page_start($id?'Настройка блока':'Новый блок',true);
 ?>
 <p><a href="<?= e(url('admin/block-library.php')) ?>">Библиотека блоков</a></p><h1><?= $id?'Настройка блока':'Новый блок' ?></h1>
 <?php if($errorMessage): ?><p class="notice error" role="alert"><?= e($errorMessage) ?></p><?php endif; ?>
-<form method="post" id="block-editor"><?= csrf_field() ?>
+<form method="post" enctype="multipart/form-data" id="block-editor"><?= csrf_field() ?>
 <section class="panel"><h2>Содержимое блока</h2>
 <label for="label">Название блока</label><input id="label" name="label" required maxlength="160" value="<?= e($data['label']) ?>">
 <label for="kind">Тип блока</label><select name="kind" id="kind"><?php foreach(block_categories() as $category): ?><optgroup label="<?= e($category) ?>"><?php foreach($registry as $key=>$def): if($def['category']!==$category){continue;} ?><option value="<?= e($key) ?>"<?= $data['kind']===$key?' selected':'' ?>><?= e($def['label']) ?></option><?php endforeach; ?></optgroup><?php endforeach; ?></select>
 <div data-block-kind="text"><label for="body">Текст</label><textarea id="body" name="body" rows="6"><?= e($data['kind']==='text'?$data['body']:'') ?></textarea><small>Обычный текст; HTML не исполняется.</small></div>
 <div data-block-kind="html"><label for="html_body">HTML</label><textarea id="html_body" name="html_body" rows="10"><?= e($data['kind']==='html'?$data['body']:'') ?></textarea><small>Разрешены безопасные элементы форматирования и ссылки. Скрипты и формы удаляются. До 60 000 байт.</small></div>
+<div data-block-kind="image_block"><label for="block_image">Изображение блока</label><?php if($id&&($row['kind']??'')==='image_block'): ?><img class="image-preview" src="<?= e(url('block-image.php?id='.$id)) ?>" alt="Текущее изображение"><?php endif; ?><input type="file" id="block_image" name="block_image" accept="image/png,image/jpeg,image/webp,image/gif"><small>Загруженное изображение доступно посетителям при включении блока. Старые файлы не удаляются автоматически.</small></div>
 <div data-block-kind="view"><label for="view_id">Представление</label><select id="view_id" name="view_id"><option value="">— Выберите —</option><?php foreach($views as $view): ?><option value="<?= e($view['id']) ?>"<?= (int)$data['view_id']===(int)$view['id']?' selected':'' ?>><?= e($view['label']) ?></option><?php endforeach; ?></select><label for="item_limit">Число материалов (1–20)</label><input id="item_limit" name="item_limit" type="number" min="1" max="20" value="<?= e($data['item_limit']) ?>"></div>
 <div data-block-kind="taxonomy"><label for="vocabulary_id">Словарь</label><select id="vocabulary_id" name="vocabulary_id"><option value="">— Выберите —</option><?php foreach($vocabs as $v): ?><option value="<?= e($v['id']) ?>"<?= (int)$data['vocabulary_id']===(int)$v['id']?' selected':'' ?>><?= e($v['label']) ?></option><?php endforeach; ?></select></div>
 <div data-block-kind="menu"><label for="menu_id">Меню</label><select id="menu_id" name="menu_id"><option value="">— Выберите —</option><?php foreach($menus as $m): ?><option value="<?= e($m['id']) ?>"<?= $data['kind']==='menu'&&(int)$data['body']===(int)$m['id']?' selected':'' ?>><?= e($m['label']) ?></option><?php endforeach; ?></select><small>Меню пока сохраняет своё прежнее размещение; при дополнительном размещении возможен повтор.</small></div>

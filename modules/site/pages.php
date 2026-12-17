@@ -195,6 +195,8 @@ function page_main_renderer(string $slot,array $vars): Closure
     if(!in_array($slot,['home','catalog','taxonomy','search','views','material'],true)){throw new InvalidArgumentException('Неизвестный источник представления.');}
     return static function(array $context) use($slot,$vars): void{
         extract($vars,EXTR_SKIP);
-        require theme_template($slot);
+        // Composed pages use the standard data renderer, not a legacy whole-page theme template.
+        if(($context['layout_mode']??'')==='blocks'&&$slot==='catalog'){require CMS_ROOT.'/themes/base/templates/catalog.php';}
+        else{require theme_template($slot);}
     };
 }

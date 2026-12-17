@@ -20,6 +20,9 @@ function prepare_public_regions(array $context,?array $placements=null,?array &$
                 ?><div class="block-text"><?= e($block['body']) ?></div><?php
             }elseif($block['kind']==='html'){
                 echo '<div class="block-html rich-content">'.rich_clean($block['body'],true).'</div>';
+            }elseif($block['kind']==='image_block'){
+                $path=image_path($block['body']);if(!$path||!is_file($path)||is_link($path)){ob_end_clean();continue;}
+                echo '<img class="block-image" src="'.e(url('block-image.php?id='.$block['id'])).'" alt="'.e($block['label']).'" loading="lazy">';
             }elseif($block['kind']==='taxonomy'){
                 $vocab=vocabulary((int)$block['vocabulary_id']);
                 if(!$vocab){ob_end_clean();continue;}

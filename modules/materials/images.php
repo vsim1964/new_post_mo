@@ -31,6 +31,15 @@ function save_image(array $file,bool $original=false): ?string
 function remove_image(?string $name): void
 {
     $path = $name === null ? null : image_path($name);
+    if($path&&is_file($path)&&function_exists('installed')&&installed()){
+        // Images adopted by a reusable block must not disappear when an old owner is edited.
+        try{
+            if(materials_ready()){
+                $q=database()->prepare("SELECT 1 FROM cms_blocks WHERE kind='image_block' AND body=? LIMIT 1");$q->execute([$name]);
+                if($q->fetchColumn()){return;}
+            }
+        }catch(Throwable $e){error_log('CMS: could not verify image references');return;}
+    }
     if ($path && is_file($path) && !@unlink($path)) {
         error_log('CMS: could not remove unused image');
     }

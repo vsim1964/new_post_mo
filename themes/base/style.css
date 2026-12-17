@@ -29,3 +29,5 @@
 .public-theme .site-layout.has-right{grid-template-columns:minmax(0,1fr) minmax(160px,var(--cms-sidebar-width))}
 .public-theme .site-layout.has-left.has-right{grid-template-columns:minmax(160px,var(--cms-sidebar-width)) minmax(0,1fr) minmax(160px,var(--cms-sidebar-width))}
 }
+
+.block-image{display:block;max-width:100%;height:auto;margin:0 auto}

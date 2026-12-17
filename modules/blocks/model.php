@@ -11,6 +11,7 @@ function block_registry(): array
     return [
         'text'=>['label'=>'Текст','category'=>'Пользовательские'],
         'html'=>['label'=>'Форматированный текст (HTML)','category'=>'Пользовательские'],
+        'image_block'=>['label'=>'Изображение','category'=>'Пользовательские'],
         'view'=>['label'=>'Представление (Views)','category'=>'Источники данных'],
         'taxonomy'=>['label'=>'Словарь (список терминов)','category'=>'Источники данных'],
         'site_title'=>['label'=>'Название сайта','category'=>'Системные'],
@@ -155,6 +156,8 @@ function block_normalize(array $raw,array $views,array $vocabs,array $types): ar
         if(!class_exists('DOMDocument')){throw new InvalidArgumentException('Для HTML-блока требуется расширение PHP DOM.');}
         $data['body']=rich_clean($data['body']);
         if(trim($data['body'])===''||strlen($data['body'])>60000){throw new InvalidArgumentException('HTML-блок пуст или превышает допустимый объём после очистки.');}
+    }elseif($data['kind']==='image_block'){
+        $path=image_path($data['body']);if(!$path||!is_file($path)||is_link($path)){throw new InvalidArgumentException('Выберите загруженное изображение.');}
     }elseif($data['kind']==='menu'){
         $menuId=material_id($data['body']);
         if(!$menuId||!menu_find($menuId)){throw new InvalidArgumentException('Выберите существующее меню.');}
