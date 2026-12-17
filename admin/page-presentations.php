@@ -34,6 +34,7 @@ page_start('Представления страниц',true);
 <?php if(isset($_GET['prepared'])): ?><p class="notice">Создано недостающих черновиков: <?= e(material_id($_GET['prepared'])) ?>. Публичный сайт не изменён.</p><?php endif; ?>
 <?php if($error): ?><p class="notice error"><?= e($error) ?></p><?php endif; ?>
 <?php if($scope===''): ?>
+<?php if(is_file(CMS_ROOT.'/site/config/presentations.json')): ?><section class="panel"><h2>Профиль сайта</h2><p>Создание обычных блоков, меню, Views и черновиков из пользовательской конфигурации.</p><a class="button" href="<?= e(url('admin/site-profile.php')) ?>">Применить профиль компоновок сайта</a></section><?php endif; ?>
 <section class="panel"><h2>Десять системных представлений</h2><p>Представление страницы определяет источник содержания, режим вывода и компоновку. Базовые представления существуют автоматически; опубликованная компоновка, черновик и переопределения используют единое хранилище.</p>
 <form method="post"><?= csrf_field() ?><button name="action" value="prepare">Создать недостающие стандартные черновики</button></form><p class="muted">Существующие черновики и публикации не перезаписываются.</p>
 <div class="table-wrap"><table><thead><tr><th>Представление</th><th>Источник</th><th>Код</th><th>Состояние</th><th>Действия</th></tr></thead><tbody>
