@@ -1,0 +1,19 @@
+{
+  "home": "alphabetical",
+  "scope": "selected",
+  "types": [
+    "concept",
+    "school_of_thought",
+    "person",
+    "work"
+  ],
+  "labels": {
+    "concept": "Понятия",
+    "school_of_thought": "Направления",
+    "person": "Персоналии",
+    "work": "Произведения",
+    "problem_article": "Проблемные статьи",
+    "interpretation": "Интерпретации",
+    "author_article": "Статьи Владимира Симиненко"
+  }
+}

@@ -326,6 +326,12 @@ check(page_system_path('search')==='search.php'&&page_system_path('search',3)===
 check(page_path_parts('catalog.php?letter=A&type=7&page=2')===['catalog.php?type=7','letter=A&page=2'],'catalog identity versus filters');
 check(page_path_parts('search.php?q=foo&type=2')===['search.php','q=foo&type=2'],'search parameters');
 check(page_path_parts('material.php?id=7&related_page=2')===['material.php?id=7','related_page=2'],'legacy material identity');
-check(page_catalog_profile([],array_map(fn($n)=>['machine_name'=>$n],['concept','school_of_thought','person','work']))==='postmo','profile independent of theme');
+$catalogTypes=[['machine_name'=>'article','label'=>'Статья'],['machine_name'=>'book','label'=>'Книга']];
+$catalogSettings=['catalog_config'=>json_encode(['home'=>'alphabetical','scope'=>'selected','types'=>['book'],'labels'=>['book'=>'Книги']])];
+check(page_catalog_profile($catalogSettings,$catalogTypes)==='alphabetical','explicit catalog home');
+check(page_catalog_default_types($catalogSettings,$catalogTypes)===['book'],'configurable catalog types');
+check(page_catalog_title($catalogTypes[1],$catalogSettings,$catalogTypes)==='Книги','configurable section title');
+check(page_catalog_normalize([], $catalogTypes)===['home'=>'latest','scope'=>'all','types'=>[],'labels'=>[]],'neutral clean defaults');
+try{page_catalog_normalize(['scope'=>'selected','types'=>[]],$catalogTypes,true);check(false,'empty selected catalog');}catch(InvalidArgumentException $e){check(true,'empty selected catalog rejected');}
 check(page_catalog_profile(['catalog_profile'=>'general'],[])==='general','explicit profile');
 check(block_matches(array_replace(block_defaults(),['page_scope'=>'section','page_key'=>'7']),page_target_context('section',7)),'section specific block');

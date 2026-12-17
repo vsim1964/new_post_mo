@@ -10,7 +10,7 @@ try {
         $kind=$settings['home_kind']??'';$target=material_id($settings['home_id']??'');
         $types=content_types();
         $profile=page_catalog_profile($settings,$types);
-        if(($_GET['catalog']??'')==='1'||isset($_GET['letter'])||($profile==='postmo'&&$page>1&&!in_array($kind,['material','view'],true))){
+        if(($_GET['catalog']??'')==='1'||isset($_GET['letter'])||($profile==='alphabetical'&&$page>1&&!in_array($kind,['material','view'],true))){
             require __DIR__.'/catalog.php';exit;
         }
         if(in_array($kind,['material','view'],true)&&$target){
@@ -23,7 +23,7 @@ try {
             }
         }
     }
-    if($ready&&$profile==='postmo'){
+    if($ready&&$profile==='alphabetical'){
         $letter='';$typeFilter=0;$selectedType=null;$sectionTitle='Алфавитный указатель';
         $items=page_catalog_rows('',0,1,$settings,$types);
         $title=$settings['site_name']??CMS_NAME;

@@ -8,13 +8,16 @@ try{
     $registry=page_registry();$settings=site_settings();$types=content_types();
     if(($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
         verify_csrf();
-        $profile=post_string('catalog_profile');
-        if(!in_array($profile,['general','postmo'],true)){$error='Неизвестный профиль каталога.';}
-        else{theme_setting_set(database(),'catalog_profile',$profile);redirect('admin/pages.php?saved=1');}
+        try{
+            if(post_string('catalog_complete')!=='1'){throw new InvalidArgumentException('Форма передана не полностью.');}
+            $config=page_catalog_normalize(['home'=>post_string('catalog_home'),'scope'=>post_string('catalog_scope'),'types'=>$_POST['catalog_types']??[],'labels'=>$_POST['catalog_labels']??[]],$types,true);
+            theme_setting_set(database(),'catalog_config',json_encode($config,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE));
+            redirect('admin/pages.php?saved=1');
+        }catch(InvalidArgumentException $e){$error=$e->getMessage();}
     }
     $kind=is_string($_GET['kind']??null)?$_GET['kind']:'home';
     if(!isset($registry[$kind])){$kind='home';}
-    $profile=page_catalog_profile($settings,$types);
+    $catalogConfig=page_catalog_config($settings,$types);
     $def=$registry[$kind];$options=site_target_options();
     $entries=$def['identity']===null?[['id'=>0,'label'=>$def['label']]]:($options[$kind]??[]);
     if($kind==='section'){
@@ -25,7 +28,7 @@ try{
     $homeKind=$settings['home_kind']??'default';
     $homeId=material_id($settings['home_id']??'');
     $homeSelected=in_array($homeKind,['material','view'],true)&&site_target_path($homeKind,$homeId)!==null;
-    $homeSource=$homeSelected?(page_type_labels()[$homeKind]??'').', №'.$homeId:($profile==='postmo'?'Алфавитная выборка':'Последние материалы');
+    $homeSource=$homeSelected?(page_type_labels()[$homeKind]??'').', №'.$homeId:($catalogConfig['home']==='alphabetical'?'Алфавитная выборка':'Последние материалы');
     $counts=[];foreach($registry as $k=>$d){$counts[$k]=$d['identity']===null?1:count($options[$k]??[]);}
     $total=count($entries);$last=max(1,(int)ceil($total/100));
     $page=max(1,min($last,material_id($_GET['page']??'1')));
@@ -50,9 +53,14 @@ page_start('Страницы',true);
 <div class="table-wrap"><table><thead><tr><th>Уровень</th><th>Тип страницы</th><th>Объект</th><th>Состояние</th><th>Действие</th></tr></thead><tbody>
 <?php foreach($special as $target):$name=layout_target_label($target['scope'],$target['level'],$target['id']); ?><tr><td><?= e(layout_level_label($target['level'])) ?></td><td><?= e(page_type_labels()[$target['scope']]) ?></td><td><?= e($name??('Удалённый объект №'.$target['id'])) ?></td><td><?= $target['has_active']?'Опубликована':'Не опубликована' ?><?= $target['has_draft']?' · черновик':'' ?></td><td><a href="<?= e(url(layout_target_url($target['scope'],$target['level'],$target['id']))) ?>"><?= $name===null?'Очистить':'Настроить' ?></a></td></tr><?php endforeach; ?>
 </tbody></table></div><?php endif; ?></section>
-<section class="panel"><h2>Профиль каталога и главной страницы</h2>
-<form method="post"><?= csrf_field() ?><label for="catalog_profile">Профиль содержания</label><select id="catalog_profile" name="catalog_profile"><option value="general"<?= $profile==='general'?' selected':'' ?>>Общий — все типы, главная: последние материалы</option><option value="postmo"<?= $profile==='postmo'?' selected':'' ?>>Энциклопедический Postmo — четыре типа, главная: алфавитный каталог</option></select><button>Сохранить профиль</button></form>
-<p class="muted">Профиль не зависит от темы оформления. Назначенный отдельно материал или представление сохраняет приоритет на главной.</p><p><a href="<?= e(url('admin/site.php')) ?>">Настроить источник главной страницы</a></p></section>
+<section class="panel"><h2>Настройки каталога и главной страницы</h2>
+<form method="post"><?= csrf_field() ?>
+<label for="catalog_home">Главная страница по умолчанию</label><select id="catalog_home" name="catalog_home"><option value="latest"<?= $catalogConfig['home']==='latest'?' selected':'' ?>>Последние материалы</option><option value="alphabetical"<?= $catalogConfig['home']==='alphabetical'?' selected':'' ?>>Алфавитный каталог</option></select>
+<label for="catalog_scope">Состав общего каталога</label><select id="catalog_scope" name="catalog_scope"><option value="all"<?= $catalogConfig['scope']==='all'?' selected':'' ?>>Все типы материалов</option><option value="selected"<?= $catalogConfig['scope']==='selected'?' selected':'' ?>>Только отмеченные типы</option></select>
+<div class="table-wrap"><table><thead><tr><th>Включить</th><th>Тип материала</th><th>Название раздела (необязательно)</th></tr></thead><tbody>
+<?php foreach($types as $type):$name=$type['machine_name']; ?><tr><td><input type="checkbox" aria-label="<?= e($type['label']) ?>" name="catalog_types[]" value="<?= e($name) ?>"<?= in_array($name,$catalogConfig['types'],true)?' checked':'' ?>></td><td><?= e($type['label']) ?></td><td><input name="catalog_labels[<?= e($name) ?>]" maxlength="160" value="<?= e($catalogConfig['labels'][$name]??'') ?>" placeholder="<?= e($type['label']) ?>"></td></tr><?php endforeach; ?>
+</tbody></table></div><input type="hidden" name="catalog_complete" value="1"><button>Сохранить настройки каталога</button></form>
+<p class="muted">Настройки не зависят от темы. Назначенный отдельно материал или представление сохраняет приоритет на главной. Отдельные разделы доступны независимо от состава общего каталога.</p><p><a href="<?= e(url('admin/site.php')) ?>">Настроить источник главной страницы</a></p></section>
 <section class="panel" id="page-list"><h2><?= e($def['label']) ?> — экземпляры (<?= e($total) ?>)</h2>
 <form method="get" class="filterbar"><label for="kind">Тип страницы</label><select id="kind" name="kind"><?php foreach(page_type_labels() as $k=>$label): ?><option value="<?= e($k) ?>"<?= $kind===$k?' selected':'' ?>><?= e($label) ?></option><?php endforeach; ?></select><button>Показать</button></form>
 <div class="table-wrap"><table><thead><tr><th>Название страницы</th><th>Тип материала</th><th>Источник содержания</th><th>Системный адрес</th><th>Публичный адрес</th><th>Компоновка</th><th>Действия</th></tr></thead><tbody>

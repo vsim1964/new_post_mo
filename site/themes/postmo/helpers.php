@@ -14,7 +14,7 @@ function postmo_default_intro(): string
 TEXT;
 }
 function postmo_letters(): array{return page_catalog_letters();}
-function postmo_sections(): array{return page_catalog_sections();}
+function postmo_sections(): array{return page_catalog_sections(site_settings(),content_types());}
 function postmo_encyclopedia_types(): array{return page_catalog_default_types(site_settings(),content_types());}
 function postmo_catalog_url(string $letter='',int $type=0,int $page=1): string{return page_catalog_url($letter,$type,$page);}
 function postmo_featured_article(int $type,bool $popular): ?array

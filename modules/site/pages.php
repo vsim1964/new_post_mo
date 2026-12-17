@@ -73,22 +73,65 @@ function page_target_context(string $kind,int $id=0,string $name=''): array
     return $context;
 }
 
-// The Postmo content profile is independent of the current visual theme.
-// Existing encyclopedia installations are detected from their content types.
+// Optional instance defaults are data, not an executable profile. Database settings take precedence.
+function page_catalog_site_defaults(): array
+{
+    static $defaults=null;
+    if($defaults!==null){return $defaults;}
+    $path=CMS_ROOT.'/site/config/catalog.json';
+    $defaults=[];
+    if(is_file($path)&&!is_link($path)&&filesize($path)<=65536){
+        try{$raw=json_decode((string)file_get_contents($path),true,32,JSON_THROW_ON_ERROR);if(is_array($raw)){$defaults=$raw;}}
+        catch(Throwable $error){error_log('CMS catalog configuration: invalid instance defaults');}
+    }
+    return $defaults;
+}
+function page_catalog_normalize(array $raw,array $types,bool $strict=false): array
+{
+    $known=array_column($types,null,'machine_name');
+    $mode=$raw['home']??'latest';$scope=$raw['scope']??'all';
+    if(!in_array($mode,['latest','alphabetical'],true)||!in_array($scope,['all','selected'],true)){
+        if($strict){throw new InvalidArgumentException('Недопустимый режим каталога.');}
+        $mode='latest';$scope='all';
+    }
+    $names=[];$labels=[];
+    foreach(is_array($raw['types']??null)?$raw['types']:[] as $name){
+        if(is_string($name)&&isset($known[$name])){$names[$name]=$name;}
+        elseif($strict){throw new InvalidArgumentException('Неизвестный тип материала.');}
+    }
+    if($strict&&$scope==='selected'&&!$names){throw new InvalidArgumentException('Выберите хотя бы один тип материала.');}
+    foreach(is_array($raw['labels']??null)?$raw['labels']:[] as $name=>$label){
+        if(!isset($known[$name])){if($strict){throw new InvalidArgumentException('Неизвестный раздел.');}continue;}
+        if(!is_string($label)){if($strict){throw new InvalidArgumentException('Некорректное название раздела.');}continue;}
+        $label=trim($label);if($label===''){continue;}
+        if(!valid_label($label)){if($strict){throw new InvalidArgumentException('Название раздела: до 160 символов.');}continue;}
+        $labels[$name]=$label;
+    }
+    return ['home'=>$mode,'scope'=>$scope,'types'=>array_values($names),'labels'=>$labels];
+}
+function page_catalog_config(array $settings,array $types): array
+{
+    $raw=page_catalog_site_defaults();
+    // Old explicit "general" choice takes precedence over instance defaults until saved in the new format.
+    if(($settings['catalog_profile']??'')==='general'){$raw=[];}
+    if(isset($settings['catalog_config'])){
+        try{$saved=json_decode($settings['catalog_config'],true,32,JSON_THROW_ON_ERROR);if(is_array($saved)){$raw=$saved;}}
+        catch(Throwable $error){error_log('CMS catalog configuration: invalid saved settings');}
+    }
+    return page_catalog_normalize($raw,$types);
+}
 function page_catalog_profile(array $settings,array $types): string
 {
-    $profile=$settings['catalog_profile']??'';
-    if(in_array($profile,['general','postmo'],true)){return $profile;}
-    $names=array_column($types,'machine_name');
-    return !array_diff(['concept','school_of_thought','person','work'],$names)?'postmo':'general';
+    return page_catalog_config($settings,$types)['home']==='alphabetical'?'alphabetical':'general';
 }
-function page_catalog_sections(): array
+function page_catalog_sections(array $settings,array $types): array
 {
-    return ['concept'=>'Понятия','school_of_thought'=>'Направления','person'=>'Персоналии','work'=>'Произведения','problem_article'=>'Проблемные статьи','interpretation'=>'Интерпретации','author_article'=>'Статьи Владимира Симиненко'];
+    return page_catalog_config($settings,$types)['labels'];
 }
 function page_catalog_default_types(array $settings,array $types): array
 {
-    return page_catalog_profile($settings,$types)==='postmo'?['concept','school_of_thought','person','work']:[];
+    $config=page_catalog_config($settings,$types);
+    return $config['scope']==='selected'?$config['types']:[];
 }
 function page_catalog_letters(): array
 {
@@ -111,8 +154,9 @@ function page_catalog_rows(string $letter,int $type,int $page,array $settings,ar
     $conditions=["m.status='published'"];$args=[];
     if($type){$conditions[]='mt.type_id=?';$args[]=$type;}
     else{
-        $names=page_catalog_default_types($settings,$types);
-        if($names){$conditions[]='ct.machine_name IN ('.implode(',',array_fill(0,count($names),'?')).')';$args=array_merge($args,$names);}
+        $config=page_catalog_config($settings,$types);$names=$config['types'];
+        if($config['scope']==='selected'&&!$names){$conditions[]='1=0';}
+        elseif($config['scope']==='selected'&&$names){$conditions[]='ct.machine_name IN ('.implode(',',array_fill(0,count($names),'?')).')';$args=array_merge($args,$names);}
     }
     $initial='UPPER(LEFT(LTRIM(m.title),1))';
     if($letter==='latin'){$conditions[]="$initial REGEXP '^[A-Z]$'";}
@@ -125,7 +169,7 @@ function page_catalog_rows(string $letter,int $type,int $page,array $settings,ar
 function page_catalog_title(?array $type,array $settings,array $types): string
 {
     if(!$type){return 'Алфавитный указатель';}
-    return page_catalog_profile($settings,$types)==='postmo'?(page_catalog_sections()[$type['machine_name']]??$type['label']):$type['label'];
+    return page_catalog_sections($settings,$types)[$type['machine_name']]??$type['label'];
 }
 
 
