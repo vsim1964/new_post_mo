@@ -169,6 +169,14 @@ function theme_stylesheet_path(string $key): string
     return $theme?$theme['asset_path'].'/style.css':'themes/modern/style.css';
 }
 
+// Cache the stylesheet by its actual content, independently of the engine release.
+function theme_stylesheet_versioned_path(string $key): string
+{
+    $path=theme_stylesheet_path($key);
+    $hash=@hash_file('sha256',CMS_ROOT.'/'.$path);
+    return $path.'?v='.($hash===false?CMS_VERSION:substr($hash,0,16));
+}
+
 function theme_template(string $slot): string
 {
     if(!in_array($slot,['page-start','page-end','material','block','view-results','home','catalog','search','taxonomy','views','term','vocabulary'],true)){throw new InvalidArgumentException('Неизвестный шаблон.');}

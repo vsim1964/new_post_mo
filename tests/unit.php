@@ -138,6 +138,7 @@ foreach([['background'=>'red;display:none'],['font'=>'bad'],['site_width'=>9000]
 }
 check(isset(theme_registry()['modern'],theme_registry()['classic'],theme_registry()['dark']),'built-in themes');
 check(theme_stylesheet_path('modern')==='themes/modern/style.css','built-in theme asset path');
+check((bool)preg_match('~^themes/modern/style\\.css\\?v=[0-9a-f]{16}$~D',theme_stylesheet_versioned_path('modern')),'theme CSS content fingerprint');
 if(is_file(CMS_ROOT.'/site/themes/postmo/theme.json')){
     check(theme_stylesheet_path('postmo')==='site/themes/postmo/style.css','site theme asset path');
     $GLOBALS['cms_render_theme']='postmo';
