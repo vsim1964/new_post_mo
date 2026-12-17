@@ -4,18 +4,18 @@ if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
 require __DIR__.'/../modules/types/model.php';
 require __DIR__.'/../modules/types/exchange.php';
 function check(bool $ok,string $label): void {if(!$ok){fwrite(STDERR,"FAIL: $label\n");exit(1);}echo "OK: $label\n";}
-$input=type_json_decode(file_get_contents(__DIR__.'/../docs/postmo-content-types.json'));
-check(count($input)===5,'five types');
-check(array_sum(array_map(fn($t)=>count($t['fields']),$input))===65,'65 fields');
+$input=type_json_decode(file_get_contents(__DIR__.'/fixtures/content-types.json'));
+check(count($input)===2,'two types');
+check(array_sum(array_map(fn($t)=>count($t['fields']),$input))===3,'three fields');
 $s=['types'=>[],'vocabs'=>[],'fields'=>[],'refs'=>[],'bindings'=>[],'settings'=>[]];
-foreach($input['concept']['vocabularies'] as $i=>$v){$s['vocabs'][]=['id'=>$i+1,'machine_name'=>$v];}
+foreach($input['test_book']['vocabularies'] as $i=>$v){$s['vocabs'][]=['id'=>$i+1,'machine_name'=>$v];}
 $p=type_json_plan($input,$s);
-check($p['counts']['types_new']===5&&$p['counts']['fields_new']===65&&$p['counts']['bindings_new']===25,'new configuration');
-check($input['concept']['fields']['term_author']['multiple']===false&&$input['work']['fields']['authors']['multiple']===true,'reference cardinality');
-$s['types'][]=['id'=>1,'machine_name'=>'concept','label'=>'Понятие','description'=>''];
-$s['fields'][]=['id'=>1,'type_id'=>1,'machine_name'=>'definition','label'=>'Краткое определение','field_type'=>'textarea','required_flag'=>0,'public_flag'=>1,'weight'=>30,'options_json'=>'[]','help_text'=>''];
+check($p['counts']['types_new']===2&&$p['counts']['fields_new']===3&&$p['counts']['bindings_new']===2,'new configuration');
+check($input['test_book']['fields']['editor']['multiple']===false&&$input['test_book']['fields']['authors']['multiple']===true,'reference cardinality');
+$s['types'][]=['id'=>1,'machine_name'=>'test_book','label'=>'Книга','description'=>''];
+$s['fields'][]=['id'=>1,'type_id'=>1,'machine_name'=>'summary','label'=>'Аннотация','field_type'=>'textarea','required_flag'=>0,'public_flag'=>1,'weight'=>30,'options_json'=>'[]','help_text'=>''];
 $p=type_json_plan($input,$s);
-check($p['counts']['types_kept']===1&&$p['counts']['fields_kept']===1&&$p['counts']['fields_new']===64,'add only');
+check($p['counts']['types_kept']===1&&$p['counts']['fields_kept']===1&&$p['counts']['fields_new']===2,'add only');
 $s['fields'][0]['field_type']='text';
 try{type_json_plan($input,$s);check(false,'incompatible field');}catch(InvalidArgumentException $e){check(true,'incompatible field rejected');}
 $s['fields']=[];$s['vocabs']=[];
