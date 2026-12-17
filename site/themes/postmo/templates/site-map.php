@@ -34,4 +34,4 @@ try{
     </div>
     <?php endif; ?>
 </dialog>
-<script src="<?= e(url('assets/js/postmo-site-map.js?v='.CMS_VERSION)) ?>" defer></script>
+<script src="<?= e(url('site/themes/postmo/site-map.js?v='.CMS_VERSION)) ?>" defer></script>

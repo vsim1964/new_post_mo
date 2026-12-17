@@ -10,7 +10,7 @@ try{
  if(!is_string($key)||!isset($themes[$key])){not_found();}
  $data=theme_config($key);$siteName=$state['site_name'];$logo=$state['logo'];
  $cover='';$intro='';
- if($key==='postmo'){require_once CMS_ROOT.'/themes/postmo/helpers.php';$settings=site_settings();$cover=$settings['postmo_cover']??'';$intro=$settings['postmo_intro']??postmo_default_intro();}
+ if($key==='postmo'){require_once $themes[$key]['directory'].'/helpers.php';$settings=site_settings();$cover=$settings['postmo_cover']??'';$intro=$settings['postmo_intro']??postmo_default_intro();}
  if($_SERVER['REQUEST_METHOD']==='POST'){
   verify_csrf();
   $action=post_string('action');

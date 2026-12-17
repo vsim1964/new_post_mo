@@ -14,9 +14,9 @@ function extension_registry(): array
     static $registry=null;
     if($registry!==null){return $registry;}
     $registry=[];
-    foreach(glob(CMS_ROOT.'/extensions/*',GLOB_ONLYDIR)?:[] as $dir){
+    foreach(array_merge(glob(CMS_ROOT.'/site/extensions/*',GLOB_ONLYDIR)?:[],glob(CMS_ROOT.'/extensions/*',GLOB_ONLYDIR)?:[]) as $dir){
         $id=basename($dir);$manifest=$dir.'/module.json';$entry=$dir.'/module.php';
-        if(!extension_valid_id($id)||is_link($dir)||is_link($manifest)||is_link($entry)||!is_file($manifest)||!is_file($entry)){continue;}
+        if(!extension_valid_id($id)||isset($registry[$id])||is_link($dir)||is_link($manifest)||is_link($entry)||!is_file($manifest)||!is_file($entry)){continue;}
         try{
             if(filesize($manifest)>16384){continue;}
             $m=json_decode((string)file_get_contents($manifest),true,32,JSON_THROW_ON_ERROR);

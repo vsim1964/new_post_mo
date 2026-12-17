@@ -34,7 +34,7 @@ page_start('Модули',true);
 <div class="admin-header"><div><p><a href="<?= e(url('admin/')) ?>">Управление</a></p><h1>Модули</h1></div></div>
 <?php if(isset($_GET['saved'])): ?><p class="notice">Изменения сохранены.</p><?php endif; ?>
 <?php if($errorMessage!==''): ?><p class="notice error" role="alert"><?= e($errorMessage) ?></p><?php endif; ?>
-<p>Дополнительный модуль устанавливается копированием его папки в <code>extensions/</code>. Используйте только доверенные пакеты. Модуль не активируется автоматически.</p>
+<p>Дополнительный модуль устанавливается копированием его папки в <code>site/extensions/</code> (старый каталог <code>extensions/</code> также поддерживается). Используйте только доверенные пакеты. Модуль не активируется автоматически.</p>
 <?php if(!$registry): ?><section class="panel"><h2>Нет установленных модулей</h2><p>После установки файлов расширения обновите эту страницу.</p></section><?php endif; ?>
 <div class="admin-grid">
 <?php foreach($registry as $id=>$module): $state=extension_state($id,$settings); ?>

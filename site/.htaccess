@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "(?i)^(?!.*\.(?:css|js|png|jpe?g|webp|gif|svg|woff2?)$).*$">
+    Require all denied
+</FilesMatch>

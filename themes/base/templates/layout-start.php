@@ -6,7 +6,7 @@ declare(strict_types=1);
 <?php render_site_favicon($state['logo']); ?>
 <link rel="stylesheet" href="<?= e(url('assets/css/main.css?v='.CMS_VERSION)) ?>">
 <link rel="stylesheet" href="<?= e(url('themes/base/style.css?v='.CMS_VERSION)) ?>">
-<link rel="stylesheet" href="<?= e(url('themes/'.$state['key'].'/style.css')) ?>">
+<link rel="stylesheet" href="<?= e(url(theme_stylesheet_path($state['key']))) ?>">
 <link rel="stylesheet" href="<?= e(url('theme-css.php')) ?>">
 <link rel="stylesheet" href="<?= e(url('assets/css/rich-editor.css?v='.CMS_VERSION)) ?>">
 <?php render_extension_assets(); ?>

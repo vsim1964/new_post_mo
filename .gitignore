@@ -11,3 +11,14 @@
 
 /config/local.php
 /uploads/
+
+# Instance-local files, never commit credentials, uploads, dumps or backups
+/site/config/local.php
+/site/config/local.php.*
+/site/uploads/*
+!/site/uploads/.htaccess
+/site/extensions/*
+!/site/extensions/.htaccess
+/site/backups/
+/site/logs/
+*.sql.gz

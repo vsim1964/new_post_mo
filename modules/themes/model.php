@@ -40,14 +40,14 @@ function theme_registry(): array
     static $themes=null;
     if($themes!==null){return $themes;}
     $themes=[];
-    foreach(glob(CMS_ROOT.'/themes/*',GLOB_ONLYDIR)?:[] as $dir){
+    foreach(array_merge(glob(CMS_ROOT.'/themes/*',GLOB_ONLYDIR)?:[],glob(CMS_ROOT.'/site/themes/*',GLOB_ONLYDIR)?:[]) as $dir){
         $key=basename($dir);
-        if(!valid_machine_name($key)||$key==='base'||is_link($dir)||!is_file($dir.'/theme.json')){continue;}
+        if(!valid_machine_name($key)||$key==='base'||isset($themes[$key])||is_link($dir)||is_link($dir.'/theme.json')||is_link($dir.'/style.css')||!is_file($dir.'/theme.json')){continue;}
         try{
             $manifest=json_decode((string)file_get_contents($dir.'/theme.json'),true,512,JSON_THROW_ON_ERROR);
             if(!is_array($manifest)||!is_string($manifest['label']??null)||!valid_label($manifest['label'])||!is_file($dir.'/style.css')){continue;}
             $defaults=theme_normalize(array_replace(theme_defaults(),is_array($manifest['defaults']??null)?$manifest['defaults']:[]));
-            $themes[$key]=['key'=>$key,'label'=>$manifest['label'],'description'=>is_string($manifest['description']??null)?$manifest['description']:'','defaults'=>$defaults];
+            $themes[$key]=['key'=>$key,'label'=>$manifest['label'],'description'=>is_string($manifest['description']??null)?$manifest['description']:'','defaults'=>$defaults,'directory'=>$dir,'asset_path'=>(str_starts_with($dir,CMS_ROOT.'/site/themes/')?'site/themes/':'themes/').$key];
         }catch(Throwable $error){error_log('CMS theme manifest: '.$key);}
     }
     return $themes;
@@ -163,12 +163,18 @@ function theme_css(array $config): string
 }
 
 // Only named template slots are allowed; local PHP templates are trusted.
+function theme_stylesheet_path(string $key): string
+{
+    $theme=theme_registry()[$key]??null;
+    return $theme?$theme['asset_path'].'/style.css':'themes/modern/style.css';
+}
+
 function theme_template(string $slot): string
 {
     if(!in_array($slot,['page-start','page-end','material','block','view-results','home','catalog','search','taxonomy','views','term','vocabulary'],true)){throw new InvalidArgumentException('Неизвестный шаблон.');}
     $key=$GLOBALS['cms_render_theme']??'';
     if(isset(theme_registry()[$key])){
-        $file=CMS_ROOT.'/themes/'.$key.'/templates/'.$slot.'.php';
+        $file=theme_registry()[$key]['directory'].'/templates/'.$slot.'.php';
         if(is_file($file)){return $file;}
     }
     return CMS_ROOT.'/themes/base/templates/'.$slot.'.php';
