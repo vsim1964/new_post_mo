@@ -11,7 +11,12 @@ page_start('Поля типа',true);
 <div class="admin-header"><div><p><a href="<?= e(url('admin/types.php')) ?>">Типы материалов</a></p><h1>Поля: <?= e($type['label']) ?></h1></div><a class="button" href="<?= e(url('admin/field-edit.php?type='.$id)) ?>">Добавить поле</a></div>
 <p><a href="<?= e(url('admin/type-taxonomy.php?id='.$id)) ?>">Настроить словари этого типа</a></p>
 <?php if(isset($_GET['saved'])): ?><p class="notice">Изменения сохранены.</p><?php endif; ?>
-<section class="panel"><h2>Основные поля</h2><p>Заголовок, текст, дата, основное изображение, изображение правой колонки и статус. Заголовок и дата обязательны; текст можно оставить пустым. Основные поля общие для всех типов. Дата и название типа на странице материала по умолчанию скрыты.</p><p><a href="<?= e(url('admin/type-edit.php?id='.$id)) ?>">Настроить отображение страницы материала</a></p></section>
+<section class="panel"><h2>Стандартные поля</h2><p>Эти поля общие для всех типов материалов. Их размещение на сайте задаётся представлением страницы, а не структурой базы.</p>
+<div class="table-wrap"><table><thead><tr><th>Название</th><th>Системное имя</th><th>Источник</th><th>Блок</th></tr></thead><tbody>
+<?php foreach([
+['Заголовок','title','Обязательное','material_title'],['Анонс','summary','Необязательное','material_summary'],['Текст','body','Необязательное','material_text'],['Основное изображение','image_name','Необязательное','material_image'],['Дополнительное изображение','sidebar_image','Необязательное','material_sidebar_image'],['Автор','author_id','Учётная запись создателя','material_author'],['Дата публикации','material_date','Задаётся редактором','material_date'],['Дата изменения','updated_at','Автоматически','material_updated'],['Статус','status','Редакционный цикл','material_status']
+] as [$label,$name,$source,$kind]): ?><tr><td><?= e($label) ?></td><td><code><?= e($name) ?></code></td><td><?= e($source) ?></td><td><a href="<?= e(url('admin/block-edit.php?kind='.$kind)) ?>">Создать блок</a></td></tr><?php endforeach; ?>
+</tbody></table></div><p><a href="<?= e(url(page_presentation_url('material','type',$id))) ?>">Настроить представление этого типа</a></p></section>
 <section class="panel"><h2>Дополнительные поля</h2>
 <?php if(!$fields): ?><p>Дополнительных полей пока нет.</p><?php else: ?>
 <?php $bulkForm=bulk_toolbar('fields',$id); ?><div class="table-wrap"><table><thead><tr><?php bulk_header($bulkForm); ?><th>Название</th><th>Системное имя</th><th>Вид</th><th>Обязательное</th><th>На сайте</th><th>Порядок</th><th>Действия</th></tr></thead><tbody>

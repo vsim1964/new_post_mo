@@ -124,7 +124,7 @@ function layout_required(string $scope): array
 }
 function layout_required_for_counts(string $scope,array $counts): array
 {
-    if($scope==='home'&&empty($counts['page_home_main'])&&(!empty($counts['material_title'])||!empty($counts['material_text']))){return ['material_title','material_text'];}
+    if($scope==='home'&&(!empty($counts['material_title'])||!empty($counts['material_text']))){return empty($counts['page_home_main'])?['material_title','material_text']:['page_home_main','material_title','material_text'];}
     return layout_required($scope);
 }
 function layout_validate_active(string $scope,array $layout,array $library): void

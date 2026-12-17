@@ -68,6 +68,7 @@ function block_context_scope_compatible(string $kind,string $scope): bool
 function block_context_available(string $kind,array $context): bool
 {
     if(isset(page_main_block_types()[$kind])){
+        if($kind==='page_home_main'&&!empty($context['material_page'])&&!empty($context['layout_has_material_parts'])){return false;}
         return ($context['layout_mode']??'')==='blocks'&&page_main_block_kind($context['scope']??'')===$kind&&is_callable($context['main_renderer']??null);
     }
     $required=block_context_kind($kind);

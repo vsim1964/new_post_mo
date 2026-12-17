@@ -17,6 +17,8 @@ function render_view_cell(string $key,array $field,array $row): void
 {
     switch($key){
         case 'title': ?><a href="<?= e(url('material.php?id='.$row['id'])) ?>"><?= e($row['title']) ?></a><?php return;
+        case 'author': echo e($row['author_name']??'');return;
+        case 'status': echo e(material_statuses()[$row['status']]??'');return;
         case 'date': echo e($row['material_date']);return;
         case 'created_at': case 'updated_at': echo e($row[$key]??'');return;
         case 'views': echo e((string)($row['view_count']??0));return;

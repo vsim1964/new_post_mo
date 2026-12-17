@@ -33,7 +33,7 @@ function seed_starter_site(PDO $pdo): void
     $material=[['material_title','page_header',10,false],['material_date','page_header',20,false],['material_summary','content',10,false],['material_image','content',20,false],['material_text','content',30,false],['material_sidebar_image','after_content',10,false],['material_fields','after_content',20,false],['material_terms','after_content',30,false],['material_incoming','after_content',40,false]];
     foreach(page_registry() as $scope=>$def){
         $spec=$common;
-        if($scope==='home'||$scope==='material'){$spec=array_merge($spec,$material);}
+        if($scope==='home'||$scope==='material'){$spec=array_merge($spec,$material);if($scope==='home'){$spec[]=['page_home_main','content',10,false];}}
         elseif($scope==='vocabulary'){$spec=array_merge($spec,[['vocabulary_title','page_header',10,false],['vocabulary_description','content',10,false],['vocabulary_terms','content',20,false]]);}
         elseif($scope==='term'){$spec=array_merge($spec,[['term_path','page_header',10,false],['term_title','page_header',20,false],['term_description','content',10,false],['term_children','content',20,false],['term_materials','content',30,false]]);}
         elseif(($main=page_main_block_kind($scope))!==null){$spec[]=[$main,'content',10,false];}
