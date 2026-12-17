@@ -323,11 +323,11 @@ html.postmo-map-open{overflow:hidden}
     font-size:.75rem;font-weight:500;color:var(--postmo-muted)
 }
 .theme-postmo.composed-page .composed-header [data-block-kind="taxonomy_map"]{margin-inline-start:auto}
-.public-theme.theme-postmo.composed-page .composed-header :is([data-block-kind="login"],[data-block-kind="taxonomy_map"],[data-block-kind="site_map"]) a:not(.button){
+.public-theme.theme-postmo.composed-page .composed-header :is([data-block-kind="login"] a,[data-block-kind="site_map"] a,[data-taxonomy-map-open]):not(.button){
     display:inline-block;padding:7px 13px;border:1px solid var(--postmo-line);
     border-radius:999px;color:var(--cms-header-text);font-size:.8rem;white-space:nowrap
 }
-.public-theme.theme-postmo.composed-page .composed-header :is([data-block-kind="login"],[data-block-kind="taxonomy_map"],[data-block-kind="site_map"]) a:not(.button):hover{
+.public-theme.theme-postmo.composed-page .composed-header :is([data-block-kind="login"] a,[data-block-kind="site_map"] a,[data-taxonomy-map-open]):not(.button):hover{
     background:var(--postmo-tint);color:var(--cms-link-color)
 }
 .theme-postmo.composed-page .composed-navigation{padding-block:9px 10px;border-top:1px solid var(--postmo-line);font-size:.84rem;font-weight:550}
