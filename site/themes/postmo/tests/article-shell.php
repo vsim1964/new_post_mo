@@ -14,6 +14,7 @@ foreach([false,true] as $sidebar){
     $regions=['page_header'=>implode('',array_column($regionParts['page_header'],'html')),'content'=>'<p id="text">Text</p>','after_content'=>'<p id="terms">Terms</p>','page_bottom'=>'<p id="bottom">Bottom</p>'];
     if($sidebar){$regions['right']='<p id="fields">Fields</p>';}
     $afterContent=static function():void{echo '<div id="actions">Actions</div>';};
+    $afterPage=static function():void{echo '<div id="page-actions">Page actions</div>';};
     ob_start();
     require CMS_ROOT.'/site/themes/postmo/templates/layout-body-start.php';
     require CMS_ROOT.'/site/themes/postmo/templates/layout-body-end.php';
@@ -26,5 +27,6 @@ foreach([false,true] as $sidebar){
     verify_article_shell(!str_contains($inside,'id="actions"')&&strpos($html,'id="actions"')>$b,'actions outside article');
     verify_article_shell(strpos($html,'id="alphabet"')<$a&&substr_count($html,'id="alphabet"')===1,'alphabet outside article');
     verify_article_shell(substr_count($html,'id="title"')===1,'one title');
+    verify_article_shell(substr_count($html,'id="page-actions"')===1&&strpos($html,'id="page-actions"')>strpos($html,'id="bottom"'),'after-page callback after page bottom');
 }
 echo "PASS: original article shell with and without sidebar\n";
