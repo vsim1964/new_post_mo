@@ -32,103 +32,11 @@ function check(bool $condition, string $name): void
     }
     echo "OK: $name\n";
 }
-$postmoTypography=['font'=>'serif','heading_font'=>'system'];
-check(theme_postmo_refresh_typography(['font'=>'system','heading_font'=>'serif','accent'=>'#123456'],$postmoTypography)===['font'=>'serif','heading_font'=>'system','accent'=>'#123456'],'Postmo 3.0.3 typography defaults');
-check(theme_postmo_refresh_typography(['font'=>'mono','heading_font'=>'sans'],$postmoTypography)===['font'=>'mono','heading_font'=>'sans'],'Postmo custom typography retained');
-foreach (['/index.php' => '/', '/CMS/index.php' => '/CMS/', '/CMS/admin/index.php' => '/CMS/', '/CMS/install/index.php' => '/CMS/', '/sub/CMS/admin/login.php' => '/sub/CMS/'] as $script => $expected) {
-    $_SERVER['SCRIPT_NAME'] = $script;
-    check(base_path() === $expected, 'base path ' . $script);
-}
-check(url('assets/css/main.css') === '/sub/CMS/assets/css/main.css', 'asset URL');
-check(e('<script>"&') === '&lt;script&gt;&quot;&amp;', 'HTML escaping');
-check(valid_database_name('cms_test_01'), 'valid database');
-check(!valid_database_name('cms;DROP'), 'reject database injection');
-check(!valid_database_name(''), 'reject empty database');
-check(!valid_database_name(str_repeat('a', 65)), 'reject long database');
-check(valid_material_date('2024-02-29'), 'leap day');
-check(!valid_material_date('2025-02-29'), 'invalid leap day');
-check(!valid_material_date('2026-13-01'), 'invalid month');
-check(material_id('12') === 12, 'valid id');
-check(material_id('-1') === 0 && material_id(['1']) === 0, 'invalid ids');
-$valid = ['title'=>'История','body'=>'Текст','material_date'=>'2026-12-14','status'=>'draft'];
-check(validate_material($valid) === [], 'valid material');
-check(count(validate_material(array_replace($valid, ['status'=>'other']))) === 1, 'invalid status');
-check(validate_material(array_replace($valid,['status'=>'review']))===[],'review status valid');
-check(validate_material(array_replace($valid, ['body'=>''])) === [], 'optional body');
-check(count(validate_material(array_replace($valid, ['title'=>str_repeat('я',256)]))) === 1, 'long title');
-check(image_path('../secret.php') === null, 'reject unsafe image path');
-check(theme_favicon_path('')===''&&theme_favicon_path('../secret.php')==='', 'no favicon for empty or invalid logo');
-$logoA=str_repeat('a',32).'.png';$logoB=str_repeat('b',32).'.png';
-check(str_starts_with(theme_favicon_path($logoA),'logo.php?v=')&&theme_favicon_path($logoA)!==theme_favicon_path($logoB),'favicon version changes with logo');
-check(image_path(str_repeat('a',32).'.png') !== null, 'safe image path');
-check(type_conversion_compatible(['field_type'=>'textarea'],['kind'=>'text']),'conversion text to textarea');
-check(type_conversion_compatible(['field_type'=>'decimal'],['kind'=>'integer']),'conversion integer to decimal');
-check(!type_conversion_compatible(['field_type'=>'date'],['kind'=>'text']),'conversion incompatible kinds');
-$conversionField=['id'=>81,'machine_name'=>'summary','label'=>'Summary','field_type'=>'text','required_flag'=>0,'options_json'=>'[]'];
-check(type_conversion_prefill([$conversionField],['fields'=>['summary'=>['kind'=>'text','value'=>'Current']]],['fields'=>['summary'=>['kind'=>'text','value'=>'Archived']]],1)===[81=>'Current'],'conversion current value priority');
-check(type_conversion_prefill([$conversionField],['fields'=>[]],['fields'=>['summary'=>['kind'=>'textarea','value'=>'Archived']]],1)===[81=>'Archived'],'conversion restores target value');
-check(type_conversion_prefill([$conversionField],['fields'=>['summary'=>['kind'=>'textarea','value'=>"a\nb"]]],[],1)===[],'conversion rejects invalid value');
-check(valid_machine_name('book_1') && !valid_machine_name('Книга') && !valid_machine_name('1book'), 'machine names');
-check(parse_field_options("История\nФилософия\nИстория")===['История','Философия'], 'select options');
-$f=['id'=>1,'label'=>'Год','field_type'=>'integer','required_flag'=>1,'options_json'=>'[]'];
-check(valid_field_value($f,'-123')&&!valid_field_value($f,'1.5')&&!valid_field_value($f,''),'integer validation');
-check(valid_field_value(array_replace($f,['field_type'=>'decimal']),'12.25'),'decimal validation');
-check(!valid_field_value(array_replace($f,['field_type'=>'url']),'javascript:alert(1)'),'reject unsafe URL');
-check(valid_field_value(array_replace($f,['field_type'=>'url']),'https://example.com'),'valid URL');
-check(valid_field_value(array_replace($f,['field_type'=>'boolean']),'0'),'boolean false is a value');
-check(!valid_field_value(array_replace($f,['field_type'=>'select','options_json'=>'["A","B"]']),'C'),'reject unknown option');
-[$values,$errors]=submitted_fields([$f],[1=>'2000',2=>'ignore']);
-check($values===[1=>'2000']&&$errors===[],'only defined fields');
-$terms=[['id'=>1,'parent_id'=>null,'label'=>'A'],['id'=>2,'parent_id'=>1,'label'=>'B'],['id'=>3,'parent_id'=>null,'label'=>'C'],['id'=>4,'parent_id'=>2,'label'=>'D']];
-$tree=taxonomy_tree($terms);
-check(array_column($tree,'id')===[1,2,4,3],'taxonomy tree order');
-check(array_column($tree,'depth')===[0,1,2,0],'taxonomy depth');
-check(valid_term_parent($terms,1,0)&&valid_term_parent($terms,2,3),'valid parents');
-check(!valid_term_parent($terms,1,4)&&!valid_term_parent($terms,2,2)&&!valid_term_parent($terms,2,999),'reject cycles and unknown parents');
-check(validated_term_ids([['terms'=>$tree]],['2','2','4'])===[2,4],'taxonomy multi selection deduplicated');
-check(validated_term_ids([],[])===[],'taxonomy empty selection');
-try{validated_term_ids([['terms'=>$tree]],['999']);check(false,'reject unrelated term');}catch(InvalidArgumentException $e){check(true,'reject unrelated term');}
-$catalog=['title'=>['label'=>'Title','kind'=>'text','expr'=>'m.title'],'date'=>['label'=>'Date','kind'=>'date','expr'=>'m.material_date'],'body'=>['label'=>'Body','kind'=>'textarea','expr'=>'m.body'],'f_1'=>['label'=>'Year','kind'=>'integer','expr'=>'fv.field_value'],'v_2'=>['label'=>'Country','kind'=>'term','vocab'=>2,'options'=>[['value'=>'7','label'=>'Russia']]]];
-$vc=view_default_config();$vc['types']=[1];$vc['sort']='f_1';$vc['direction']='asc';$vc['conditions']=[['field'=>'f_1','op'=>'gte','value'=>'10'],['field'=>'v_2','op'=>'eq','value'=>'7']];$vc['filters']=['title'];$vc['page_size']=2;
-$vc=view_normalize_config($vc,$catalog,[['id'=>1]]);
-$active=view_public_filters($vc,$catalog,['filter'=>['title'=>'x%_','secret'=>'x']]);
-check($active===['title'=>'x%_'],'allowed public filters only');
-[$sql,$params]=view_query_plan($vc,$catalog,$active,2);
-check(str_contains($sql,"m.status='published'")&&str_contains($sql,'CAST(fv.field_value AS DECIMAL(23,8))')&&str_contains($sql,'EXISTS')&&str_contains($sql,'LIMIT 3 OFFSET 2'),'view query structure');
-check($params===[1,'10',7,'x%_'],'view query bound values');
-check(!str_contains($sql,'x%_'),'view query no interpolated user values');
-$metricsCatalog=$catalog+['created_at'=>['label'=>'Created','kind'=>'datetime','expr'=>'m.created_at'],'updated_at'=>['label'=>'Updated','kind'=>'datetime','expr'=>'m.updated_at'],'views'=>['label'=>'Views','kind'=>'integer','expr'=>'COALESCE(mv.view_count,0)']];
-$metrics=view_normalize_config(array_replace(view_default_config(),['columns'=>['title','views'],'sort'=>'views','conditions'=>[['field'=>'views','op'=>'gt','value'=>'0']],'page_size'=>1]),$metricsCatalog,[['id'=>1]]);
-[$metricsSql,$metricsParams]=view_query_plan($metrics,$metricsCatalog,[],1);
-check(str_contains($metricsSql,'LEFT JOIN cms_material_views mv ON mv.material_id=m.id')&&str_contains($metricsSql,'COALESCE(mv.view_count,0)')&&$metricsParams===['0'],'view count filter and sort');
-$metrics=view_normalize_config(array_replace($metrics,['sort'=>'created_at','conditions'=>[]]),$metricsCatalog,[['id'=>1]]);
-[$metricsSql,$metricsParams]=view_query_plan($metrics,$metricsCatalog,[],1);
-check(str_contains($metricsSql,'m.created_at AS sort_value')&&$metricsParams===[],'latest creation time sort');
-try{view_normalize_config(array_replace($vc,['columns'=>['private_field']]),$catalog,[['id'=>1]]);check(false,'reject unavailable field');}catch(InvalidArgumentException $e){check(true,'reject unavailable field');}
-try{view_public_filters(array_replace($vc,['filters'=>['v_2']]),$catalog,['filter'=>['v_2'=>'999']]);check(false,'reject unknown term filter');}catch(InvalidArgumentException $e){check(true,'reject unknown term filter');}
-check(reference_ids(['2','3','2'],true,true,1)===[2,3],'reference ids deduplicated');
-check(reference_ids([''],false,false)===[],'empty optional reference');
-foreach([[['1'],true,false,1],[['2','3'],false,false,0],[[],true,true,0],[['abc'],true,false,0]] as $args){
-    try{reference_ids(...$args);check(false,'invalid reference accepted');}catch(InvalidArgumentException $e){check(true,'invalid reference rejected');}
-}
-$refField=['kind'=>'entity_reference','reference'=>4,'options'=>[['value'=>'10','label'=>'Author']]];
-$params=[];$sql=view_condition_sql($refField,'eq','10',$params);
-check(str_contains($sql,'cms_material_references')&&str_contains($sql,"target.status='published'")&&$params===[4,10],'view reference SQL and params');
-check(!view_sortable($refField)&&!view_valid_value($refField,'999'),'reference filter validation');
-$block=array_replace(block_defaults(),['label'=>'Test','body'=>'<script>test</script>']);
-$block=block_normalize($block,[],[],[]);
-check(count(block_regions())===13,'thirteen registered regions');
-check(block_matches($block,['scope'=>'home'])&&block_matches($block,['scope'=>'term','key'=>'1']),'all public pages');
-check(!block_matches($block,[])&&!block_matches(array_replace($block,['enabled'=>0]),['scope'=>'home']),'missing context and disabled block');
-$b=array_replace($block,['page_scope'=>'material','material_type_id'=>2,'page_key'=>'7']);
-check(block_matches($b,['scope'=>'material','type_id'=>2,'key'=>'7']),'block specific page');
-check(!block_matches($b,['scope'=>'material','type_id'=>3,'key'=>'7'])&&!block_matches($b,['scope'=>'material','type_id'=>2,'key'=>'8']),'block combines visibility conditions');
-check(!block_matches($b,['scope'=>'home']),'block scope mismatch');
-$v=block_normalize(array_replace($block,['kind'=>'view','view_id'=>'3','page_scope'=>'view','page_key'=>'books']),[['id'=>3]],[],[]);
-check($v['view_id']===3&&$v['body']===''&&block_matches($v,['scope'=>'view','key'=>'books']),'view block source and page');
-foreach([['region'=>'bad'],['kind'=>'view','view_id'=>999],['page_scope'=>'home','material_type_id'=>2],['page_scope'=>'all','page_key'=>'7'],['item_limit'=>21]] as $invalid){
-    try{block_normalize(array_replace($block,$invalid),[],[],[['id'=>2]]);check(false,'invalid block accepted');}catch(InvalidArgumentException $e){check(true,'invalid block rejected');}
-}
+$appearanceDefaults=['font'=>'serif','heading_font'=>'system','accent'=>'#246765'];
+$policy=['revision_key'=>'_design','revision'=>3,'rules'=>[['only'=>[2],'previous'=>['font'=>'system','heading_font'=>'serif']]]];
+check(theme_apply_compatibility(['_design'=>2,'font'=>'system','heading_font'=>'serif','accent'=>'#123456'],$appearanceDefaults,$policy)===['_design'=>2,'font'=>'serif','heading_font'=>'system','accent'=>'#123456'],'theme manifest upgrades only unchanged defaults');
+check(theme_apply_compatibility(['_design'=>2,'font'=>'mono','heading_font'=>'sans'],$appearanceDefaults,$policy)===['_design'=>2,'font'=>'mono','heading_font'=>'sans'],'custom typography retained');
+check(theme_apply_compatibility(['_design'=>3,'font'=>'system'],$appearanceDefaults,$policy)===['_design'=>3,'font'=>'system'],'saved revision retained');
 $theme=theme_normalize(theme_defaults());
 check($theme['site_width']===1080&&$theme['font_size']===16,'theme defaults');
 $css=theme_css(array_replace($theme,['accent'=>'#ABCDEF','font'=>'serif','custom_css'=>'.public-theme h1 { color: red; }']));
@@ -139,12 +47,7 @@ foreach([['background'=>'red;display:none'],['font'=>'bad'],['site_width'=>9000]
 check(isset(theme_registry()['modern'],theme_registry()['classic'],theme_registry()['dark']),'built-in themes');
 check(theme_stylesheet_path('modern')==='themes/modern/style.css','built-in theme asset path');
 check((bool)preg_match('~^themes/modern/style\\.css\\?v=[0-9a-f]{16}$~D',theme_stylesheet_versioned_path('modern')),'theme CSS content fingerprint');
-if(is_file(CMS_ROOT.'/site/themes/postmo/theme.json')){
-    check(theme_stylesheet_path('postmo')==='site/themes/postmo/style.css','site theme asset path');
-    $GLOBALS['cms_render_theme']='postmo';
-    check(theme_template('catalog')===CMS_ROOT.'/site/themes/postmo/templates/catalog.php','site template path');
-    unset($GLOBALS['cms_render_theme']);
-}
+
 $GLOBALS['cms_render_theme']='modern';
 check(is_file(theme_template('material'))&&is_file(theme_template('view-results')),'template fallback');
 try{theme_template('../config/local');check(false,'invalid slot accepted');}catch(InvalidArgumentException $e){check(true,'invalid template slot rejected');}

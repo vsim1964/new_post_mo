@@ -47,31 +47,44 @@ function theme_registry(): array
             $manifest=json_decode((string)file_get_contents($dir.'/theme.json'),true,512,JSON_THROW_ON_ERROR);
             if(!is_array($manifest)||!is_string($manifest['label']??null)||!valid_label($manifest['label'])||!is_file($dir.'/style.css')){continue;}
             $defaults=theme_normalize(array_replace(theme_defaults(),is_array($manifest['defaults']??null)?$manifest['defaults']:[]));
-            $themes[$key]=['key'=>$key,'label'=>$manifest['label'],'description'=>is_string($manifest['description']??null)?$manifest['description']:'','defaults'=>$defaults,'directory'=>$dir,'asset_path'=>(str_starts_with($dir,CMS_ROOT.'/site/themes/')?'site/themes/':'themes/').$key];
+            $themes[$key]=['key'=>$key,'label'=>$manifest['label'],'description'=>is_string($manifest['description']??null)?$manifest['description']:'','defaults'=>$defaults,'render_options'=>is_array($manifest['render_options']??null)?$manifest['render_options']:[],'compatibility'=>is_array($manifest['compatibility']??null)?$manifest['compatibility']:[],'legacy_image_slots'=>is_array($manifest['legacy_image_slots']??null)?$manifest['legacy_image_slots']:[],'directory'=>$dir,'asset_path'=>(str_starts_with($dir,CMS_ROOT.'/site/themes/')?'site/themes/':'themes/').$key];
         }catch(Throwable $error){error_log('CMS theme manifest: '.$key);}
     }
     return $themes;
 }
 
-// Adopt the new Postmo defaults for settings which still equal the 3.0.1 defaults.
- // Explicitly different values and custom CSS remain intact. No database rewrite.
-function theme_postmo_refresh_defaults(array $saved,array $defaults): array
+// Optional declarative compatibility rules belong to the installed theme.
+// Only known appearance settings are affected; explicit custom values survive.
+function theme_apply_compatibility(array $saved,array $defaults,array $policy): array
 {
-    $legacy=['background'=>'#f5f6f7','surface'=>'#ffffff','text'=>'#25313b','accent'=>'#c92e42','header'=>'#f5f6f7','header_text'=>'#263746','font'=>'sans','heading_font'=>'sans','font_size'=>16,'site_width'=>1210,'sidebar_width'=>360,'radius'=>4];
-    foreach($legacy as $key=>$value){
-        if(array_key_exists($key,$saved)&&$saved[$key]===$value&&isset($defaults[$key])){$saved[$key]=$defaults[$key];}
+    $key=$policy['revision_key']??'';
+    if(!is_string($key)||!preg_match('/\A_[a-z0-9_]{1,63}\z/D',$key)){return $saved;}
+    $revision=$saved[$key]??null;
+    foreach($policy['rules']??[] as $rule){
+        if(!is_array($rule)){continue;}
+        if(isset($rule['only'])&&(!is_array($rule['only'])||!in_array($revision,$rule['only'],true))){continue;}
+        if(isset($rule['except'])&&is_array($rule['except'])&&in_array($revision,$rule['except'],true)){continue;}
+        foreach($rule['previous']??[] as $field=>$value){
+            if(array_key_exists($field,$defaults)&&array_key_exists($field,$saved)&&$field!=='custom_css'&&$saved[$field]===$value){$saved[$field]=$defaults[$field];}
+        }
     }
     return $saved;
 }
 
-// Upgrade the 3.0.2 typography without touching custom colours or other settings.
-function theme_postmo_refresh_typography(array $saved,array $defaults): array
+function theme_render_option(string $name,bool $default=false): bool
 {
-    $previous=['font'=>'system','heading_font'=>'serif'];
-    foreach($previous as $key=>$value){
-        if(($saved[$key]??null)===$value&&isset($defaults[$key])){$saved[$key]=$defaults[$key];}
-    }
-    return $saved;
+    $key=$GLOBALS['cms_render_theme']??'';
+    $value=theme_registry()[$key]['render_options'][$name]??null;
+    return is_bool($value)?$value:$default;
+}
+
+// Explicit local manifest mappings retain old public image URLs. No arbitrary
+// setting name can be requested through the URL.
+function theme_image_slot(string $slot,array $state,array $settings): ?string
+{
+    if($slot==='logo'){return $state['logo'];}
+    $setting=theme_registry()[$state['key']]['legacy_image_slots'][$slot]??null;
+    return is_string($setting)&&is_string($settings[$setting]??null)?$settings[$setting]:null;
 }
 
 function theme_config(string $key): array
@@ -85,11 +98,7 @@ function theme_config(string $key): array
     try{
         $data=json_decode($raw,true,512,JSON_THROW_ON_ERROR);
         $data=is_array($data)?$data:[];
-        if($key==='postmo'){
-            $design=$data['_postmo_design']??null;
-            if($design!==2&&$design!==3){$data=theme_postmo_refresh_defaults($data,$defaults);}
-            if($design===2){$data=theme_postmo_refresh_typography($data,$defaults);}
-        }
+        $data=theme_apply_compatibility($data,$defaults,$registry[$key]['compatibility']??[]);
         return theme_normalize(array_replace($defaults,$data));
     }
     catch(Throwable $error){error_log('CMS theme settings: '.$key);return $defaults;}
@@ -134,19 +143,17 @@ function theme_setting_set(PDO $pdo,string $key,string $value): void
     $pdo->prepare('INSERT INTO cms_settings(name,value) VALUES(?,?) ON DUPLICATE KEY UPDATE value=VALUES(value)')->execute([$key,$value]);
 }
 
-function theme_save(string $key,array $data,string $siteName,string $logo,bool $activate,array $extras=[]): void
+function theme_save(string $key,array $data,string $siteName,string $logo,bool $activate): void
 {
     if(!isset(theme_registry()[$key])||!valid_label($siteName)){throw new InvalidArgumentException('Проверьте тему и название сайта (до 160 символов).');}
     $data=theme_normalize($data);
-    if($key==='postmo'){$data['_postmo_design']=3;}
+    $policy=theme_registry()[$key]['compatibility'];$revisionKey=$policy['revision_key']??'';
+    if(is_string($revisionKey)&&preg_match('/\A_[a-z0-9_]{1,63}\z/D',$revisionKey)&&is_int($policy['revision']??null)){$data[$revisionKey]=$policy['revision'];}
     $pdo=database();$pdo->beginTransaction();
     try{
         $pdo->prepare('INSERT INTO cms_theme_settings(theme_key,config_json) VALUES(?,?) ON DUPLICATE KEY UPDATE config_json=VALUES(config_json)')->execute([$key,json_encode($data,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)]);
         theme_setting_set($pdo,'site_name',$siteName);
         theme_setting_set($pdo,'site_logo',$logo);
-        if($key==='postmo'){
-            foreach(['postmo_intro','postmo_cover'] as $name){if(isset($extras[$name])){theme_setting_set($pdo,$name,$extras[$name]);}}
-        }
         if($activate){theme_setting_set($pdo,'active_theme',$key);}
         $pdo->commit();
     }catch(Throwable $error){if($pdo->inTransaction()){$pdo->rollBack();}throw $error;}

@@ -14,5 +14,47 @@
     "site_width": 1280,
     "sidebar_width": 320,
     "radius": 14
+  },
+  "render_options": {
+    "field_paragraphs": true,
+    "material_catalog_link": false
+  },
+  "compatibility": {
+    "revision_key": "_postmo_design",
+    "revision": 3,
+    "rules": [
+      {
+        "except": [
+          2,
+          3
+        ],
+        "previous": {
+          "background": "#f5f6f7",
+          "surface": "#ffffff",
+          "text": "#25313b",
+          "accent": "#c92e42",
+          "header": "#f5f6f7",
+          "header_text": "#263746",
+          "font": "sans",
+          "heading_font": "sans",
+          "font_size": 16,
+          "site_width": 1210,
+          "sidebar_width": 360,
+          "radius": 4
+        }
+      },
+      {
+        "only": [
+          2
+        ],
+        "previous": {
+          "font": "system",
+          "heading_font": "serif"
+        }
+      }
+    ]
+  },
+  "legacy_image_slots": {
+    "postmo_cover": "postmo_cover"
   }
 }

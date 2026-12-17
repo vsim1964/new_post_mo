@@ -9,12 +9,10 @@ try{
  $key=$_GET['theme']??$state['key'];
  if(!is_string($key)||!isset($themes[$key])){not_found();}
  $data=theme_config($key);$siteName=$state['site_name'];$logo=$state['logo'];
- $cover='';$intro='';
- if($key==='postmo'){require_once $themes[$key]['directory'].'/helpers.php';$settings=site_settings();$cover=$settings['postmo_cover']??'';$intro=$settings['postmo_intro']??postmo_default_intro();}
  if($_SERVER['REQUEST_METHOD']==='POST'){
   verify_csrf();
   $action=post_string('action');
-  $newLogo=null;$newCover=null;
+  $newLogo=null;
   try{
    if(post_string('form_complete')!=='1'){throw new InvalidArgumentException('Форма передана не полностью. Проверьте ограничения PHP.');}
    if($action==='reset'){
@@ -30,21 +28,11 @@ try{
    $file=$_FILES['logo']??[];
    $newLogo=save_image(is_array($file)?$file:[],true);
    $nextLogo=$newLogo??(post_string('remove_logo')==='1'?'':$logo);
-   $extras=[];
-   if($key==='postmo'){
-    $intro=post_string('postmo_intro');
-    if(strlen($intro)>20000||preg_match('//u',$intro)!==1||str_contains($intro,"\0")){throw new InvalidArgumentException('Вступление должно быть корректным текстом до 20 КБ.');}
-    $coverFile=$_FILES['postmo_cover']??[];
-    $newCover=save_image(is_array($coverFile)?$coverFile:[],true);
-    $nextCover=$newCover??(post_string('remove_postmo_cover')==='1'?'':$cover);
-    $extras=['postmo_intro'=>$intro,'postmo_cover'=>$nextCover];
-   }
-   theme_save($key,$data,$siteName,$nextLogo,$action==='activate',$extras);
-   if(isset($nextCover)&&$cover!==$nextCover&&$cover!==''){remove_image($cover);}
+   theme_save($key,$data,$siteName,$nextLogo,$action==='activate');
    if($logo!==$nextLogo&&$logo!==''){remove_image($logo);}
    redirect('admin/themes.php?theme='.$key.'&saved=1');
-  }catch(InvalidArgumentException $error){if($newLogo){remove_image($newLogo);}if($newCover){remove_image($newCover);}$errorMessage=$error->getMessage();}
-  catch(Throwable $error){if($newLogo){remove_image($newLogo);}if($newCover){remove_image($newCover);}throw $error;}
+  }catch(InvalidArgumentException $error){if($newLogo){remove_image($newLogo);}$errorMessage=$error->getMessage();}
+  catch(Throwable $error){if($newLogo){remove_image($newLogo);}throw $error;}
  }
 }catch(Throwable $error){unavailable($error);}
 page_start('Оформление',true);
@@ -61,11 +49,7 @@ $fonts=['system'=>'Системный','serif'=>'Georgia / Times New Roman','san
 <label for="site_name">Название</label><input id="site_name" name="site_name" maxlength="160" required value="<?= e($siteName) ?>">
 <?php if($logo!==''): ?><img class="image-preview" src="<?= e(url('logo.php')) ?>" alt="Текущий логотип"><label class="checkbox-label"><input type="checkbox" name="remove_logo" value="1"> Удалить логотип</label><?php endif; ?>
 <label for="logo">Загрузить логотип</label><input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small>PNG, JPEG, WebP, GIF до 5 МБ. Новое изображение заменяет прежнее.</small></section>
-<?php if($key==='postmo'): ?><section class="panel"><h2>Главная страница Postmo</h2>
-<label for="postmo_intro">Вступление</label><textarea id="postmo_intro" name="postmo_intro" rows="12"><?= e($intro) ?></textarea><small>Обычный текст. Абзацы отделяются пустой строкой. Пустое поле скрывает вступление.</small>
-<?php if($cover!==''): ?><img class="image-preview" src="<?= e(url('logo.php?slot=postmo_cover')) ?>" alt="Текущая обложка"><label class="checkbox-label"><input type="checkbox" name="remove_postmo_cover" value="1"> Удалить обложку</label><?php endif; ?>
-<label for="postmo_cover">Обложка правой колонки</label><input type="file" id="postmo_cover" name="postmo_cover" accept="image/png,image/jpeg,image/webp,image/gif"><small>JPEG, PNG, WebP, GIF до 5 МБ. Независимо от логотипа и изображений материалов.</small>
-</section><?php endif; ?>
+<p class="muted">Содержимое страниц, вступительные тексты и изображения настраиваются в <a href="<?= e(url('admin/block-library.php')) ?>">библиотеке блоков</a> и <a href="<?= e(url('admin/page-presentations.php')) ?>">представлениях страниц</a>.</p>
 <section class="panel"><h2>Цветовая гамма</h2><div class="theme-color-grid"><?php foreach($colors as $field=>$label): ?><div><label for="<?= e($field) ?>"><?= e($label) ?></label><input type="color" name="<?= e($field) ?>" id="<?= e($field) ?>" value="<?= e(preg_match('/^#[0-9a-fA-F]{6}$/D',(string)$data[$field])?$data[$field]:theme_defaults()[$field]) ?>"></div><?php endforeach; ?></div></section>
 <section class="panel"><h2>Типографика и макет</h2>
 <?php foreach(['font'=>'Основной шрифт','heading_font'=>'Шрифт заголовков'] as $field=>$label): ?><label for="<?= e($field) ?>"><?= e($label) ?></label><select id="<?= e($field) ?>" name="<?= e($field) ?>"><?php foreach($fonts as $f=>$name): ?><option value="<?= e($f) ?>" <?= $data[$field]===$f?'selected':'' ?>><?= e($name) ?></option><?php endforeach; ?></select><?php endforeach; ?>
