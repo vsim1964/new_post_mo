@@ -34,7 +34,7 @@ function page_start(string $title,bool $admin=false,array $context=[]): void
     require theme_template('page-start');
 }
 
-function page_end(?callable $afterContent=null): void
+function page_end(?callable $afterContent=null,?callable $afterPage=null): void
 {
     $layout=$GLOBALS['cms_page_layout']??[];
     $regions=$layout['regions']??[];$state=$layout['state']??['site_name'=>CMS_NAME];$themed=$layout['themed']??false;
