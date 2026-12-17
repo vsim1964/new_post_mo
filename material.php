@@ -22,6 +22,7 @@ if($context['scope']==='home'){$context['main_renderer']=page_main_renderer('mat
 page_start($row['title'],false,$context);
 if(($_SERVER['REQUEST_METHOD']??'GET')==='GET'&&!page_presentation_is_preview()){material_record_view((int)$row['id']);}
 if(!layout_replaces_content()){require theme_template('material');}
-render_material_actions($pageUser,$row,(int)($type['id']??0));
-echo '<script src="'.e(url('assets/js/image-viewer.js?v='.CMS_VERSION)).'" defer></script>';
-page_end();
+page_end(static function() use($pageUser,$row,$type): void{
+    render_material_actions($pageUser,$row,(int)($type['id']??0));
+    echo '<script src="'.e(url('assets/js/image-viewer.js?v='.CMS_VERSION)).'" defer></script>';
+});

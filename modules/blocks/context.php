@@ -36,7 +36,7 @@ function render_context_block(array $block,array $context): void
             render_material_terms($source['terms']??[]);break;
         case 'material_outgoing':
             $parts=context_material_fields($source['fields']??[]);
-            if($parts['links']){render_material_link_fields($parts['links']);}break;
+            if($parts['links']){if(empty($block['show_title'])){echo '<h2>Связи и дополнительные материалы</h2>';}render_material_link_fields($parts['links']);}break;
         case 'material_incoming':
             render_reverse_references($source['related']??[],$id,(int)($source['related_page']??1));break;
         case 'material_metadata':

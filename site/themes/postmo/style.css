@@ -620,3 +620,56 @@ html.postmo-map-open{overflow:hidden}
     }
     .theme-postmo.composed-page .composed-footer-shell>.composed-footer>[data-block-kind="site_footer"]{margin-top:0}
 }
+
+/* Article shell: reuse the original material-article, material-region-header,
+   material-layout and material-region-sidebar rules above. Only neutral block
+   wrappers need adapting to the original visual structure. */
+.theme-postmo.composed-page .postmo-material-main{
+    width:100%;flex:1 0 auto;min-width:0;padding-top:30px;padding-bottom:48px;
+}
+.theme-postmo.composed-page .postmo-composed-article{margin-bottom:20px}
+.theme-postmo.composed-page .postmo-composed-alphabet{width:100%}
+.theme-postmo.composed-page .postmo-composed-alphabet>.site-block{
+    margin:0;padding:9px 0;border:0;border-radius:0;box-shadow:none;background:transparent
+}
+.theme-postmo.composed-page .postmo-composed-alphabet .library-alphabet{font-family:var(--cms-heading-font)}
+.theme-postmo.composed-page .postmo-composed-article .material-region-header>.site-block,
+.theme-postmo.composed-page .postmo-composed-article .material-region-body>.site-block,
+.theme-postmo.composed-page .postmo-composed-article .material-region-sidebar>.site-block,
+.theme-postmo.composed-page .postmo-material-after>.site-block{
+    margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none
+}
+.theme-postmo.composed-page .postmo-composed-article .material-region-header .context-object-title{
+    font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.13;max-width:27ch;margin:0 0 16px;
+}
+.theme-postmo.composed-page .postmo-composed-article .material-region-header .muted{
+    font-family:var(--cms-heading-font);font-size:.95rem;margin:0 0 16px;
+}
+.theme-postmo.composed-page .postmo-composed-article .material-region-header .material-subtitle{margin:0 0 16px}
+.theme-postmo.composed-page .postmo-composed-article .material-region-body [data-block-kind="material_image"]{margin-bottom:20px}
+.theme-postmo.composed-page .postmo-composed-article .material-region-body .article-body{font-size:1.12rem;line-height:1.3}
+.theme-postmo.composed-page .postmo-composed-article .material-region-body .rich-content{line-height:1.3}
+.theme-postmo.composed-page .postmo-composed-article .material-region-body .rich-content h2{font-size:1.65rem;line-height:1.3;margin:1.5em 0 .6em}
+.theme-postmo.composed-page .postmo-composed-article .material-region-body .rich-content h3{font-size:1.3rem;line-height:1.3;margin:1.4em 0 .5em}
+.theme-postmo.composed-page .postmo-composed-article .material-region-sidebar>[data-block-kind="search"]{margin-bottom:16px}
+.theme-postmo.composed-page .postmo-composed-article .material-region-sidebar>[data-block-kind="material_sidebar_image"]{margin-bottom:16px}
+.theme-postmo.composed-page .postmo-composed-article .material-region-sidebar .custom-values{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:0;margin:0;border:0}
+.theme-postmo.composed-page .postmo-composed-article .material-region-sidebar .custom-values dt:first-child{margin-top:0}
+.theme-postmo.composed-page .postmo-composed-article .material-region-sidebar .custom-values dd{padding-bottom:10px;margin:0;line-height:1.3}
+.theme-postmo.composed-page .postmo-composed-article .material-region-sidebar .custom-values dd:last-child{padding-bottom:0}
+.theme-postmo.composed-page .postmo-composed-article .material-region-sidebar>[data-block-kind="menu"]{margin-top:18px;padding:15px;text-align:center;background:var(--postmo-tint);border-radius:var(--cms-radius);font-family:var(--cms-heading-font);font-weight:650}
+.theme-postmo.composed-page .postmo-material-after>.site-block{border-top:1px solid var(--postmo-line);padding-top:20px;margin-top:28px}
+.theme-postmo.composed-page .postmo-material-after .taxonomy-links{border:0;padding:0;margin:0}
+.theme-postmo.composed-page .postmo-material-after h2{font-size:1.25rem;margin:0 0 12px}
+.theme-postmo.composed-page .postmo-material-after .material-link-line{font-size:1rem;line-height:1.65;margin:0 0 8px}
+.theme-postmo.composed-page .postmo-material-after .material-link-line:last-child{margin-bottom:0}
+.theme-postmo.composed-page .postmo-material-main>.material-page-actions{width:100%;margin:0 0 20px;padding:28px}
+.theme-postmo.composed-page .postmo-composed-article .material-layout.has-material-left{grid-template-columns:minmax(160px,20%) minmax(0,1fr)}
+.theme-postmo.composed-page .postmo-composed-article .material-layout.has-material-left.has-material-sidebar{grid-template-columns:minmax(160px,20%) minmax(0,1fr) minmax(200px,31%)}
+@container(max-width:640px){.theme-postmo.composed-page .postmo-composed-article .material-layout.has-material-left,.theme-postmo.composed-page .postmo-composed-article .material-layout.has-material-left.has-material-sidebar{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.theme-postmo.composed-page .postmo-composed-article .material-layout.has-material-left,.theme-postmo.composed-page .postmo-composed-article .material-layout.has-material-left.has-material-sidebar{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+    .theme-postmo.composed-page .postmo-material-main{padding-top:21px;padding-bottom:32px}
+    .theme-postmo.composed-page .postmo-composed-article .material-region-body .article-body{font-size:1.04rem}
+    .theme-postmo.composed-page .postmo-material-main>.material-page-actions{padding:18px}
+}
