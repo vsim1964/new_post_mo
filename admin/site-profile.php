@@ -28,7 +28,7 @@ page_start('Профиль компоновок сайта',true);
 <?php foreach($report['warnings'] as $warning): ?><p class="notice"><?= e($warning) ?></p><?php endforeach; ?></section><?php endif; ?>
 <?php if($profile!==null): ?>
 <section class="panel"><h2><?= e($profile['label']) ?></h2><p>Источник: <code>site/config/presentations.json</code>. Данные записываются в штатные таблицы CMS; готовые объекты можно редактировать в административной панели. Материалы и адреса не изменяются.</p>
-<p>Профиль: <?= count($profile['layouts']) ?> компоновок, <?= count($profile['views']) ?> Views, <?= count($profile['menus']) ?> меню. Перед применением сделайте резервную копию базы данных.</p>
+<p>Профиль: <?= count($profile['layouts']) ?> компоновок, <?= count($profile['views']) ?> Views, <?= count($profile['menus']) ?> меню. Перед применением сделайте резервную копию базы данных. Не редактируйте настройки сайта параллельно с этой операцией.</p>
 <form method="post"><?= csrf_field() ?><label class="checkbox-label"><input type="checkbox" name="replace_drafts" value="1"> Заменить существующие неопубликованные черновики перечисленных компоновок</label>
 <label class="checkbox-label"><input type="checkbox" name="confirm" value="1" required> Подтверждаю создание объектов и включение новых Views. Существующие опубликованные компоновки не изменяются.</label>
 <button name="action" value="prepare">Подготовить штатные компоновки</button></form></section>

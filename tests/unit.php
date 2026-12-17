@@ -342,6 +342,7 @@ check(page_catalog_normalize([], $catalogTypes)===['home'=>'latest','scope'=>'al
 try{page_catalog_normalize(['scope'=>'selected','types'=>[]],$catalogTypes,true);check(false,'empty selected catalog');}catch(InvalidArgumentException $e){check(true,'empty selected catalog rejected');}
 check(page_catalog_profile(['catalog_profile'=>'general'],[])==='general','explicit profile');
 check(block_matches(array_replace(block_defaults(),['page_scope'=>'section','page_key'=>'7']),page_target_context('section',7)),'section specific block');
+require_once CMS_ROOT.'/modules/blocks/layout.php';
 require_once CMS_ROOT.'/modules/site/profile.php';
 if(is_file(CMS_ROOT.'/site/config/presentations.json')){
     $profile=site_profile_read();$profileIds=[];$profileLibrary=[];

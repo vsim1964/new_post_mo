@@ -8,7 +8,7 @@ require __DIR__.'/../modules/site/pages.php';
 require __DIR__.'/../modules/blocks/regions.php';
 require __DIR__.'/../modules/blocks/model.php';
 function verify_block(bool $ok,string $name): void{if(!$ok){fwrite(STDERR,"FAIL: $name\n");exit(1);}echo "OK: $name\n";}
-verify_block(count(block_registry())===37,'registered kinds');
+verify_block(count(block_registry())===39,'registered kinds');
 $d=block_definition_normalize(array_replace(block_definition_defaults(),['label'=>'Search','kind'=>'search','body'=>'irrelevant']),[],[]);
 verify_block($d['body']===''&&!isset($d['region']),'system definition independent of placement');
 $d=block_definition_normalize(array_replace(block_definition_defaults(),['label'=>'Text','body'=>'<script>text</script>']),[],[]);

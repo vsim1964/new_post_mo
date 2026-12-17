@@ -61,7 +61,7 @@ function site_profile_prepare(array $profile,bool $replaceDrafts): array
 {
     return site_profile_transaction(static function(PDO $pdo) use($profile,$replaceDrafts): array{
         // Never change existing menus, views, block definitions or active layouts.
-        $settings=site_settings();$types=content_types();$byType=array_column($types,null,'machine_name');
+        $settings=$pdo->query('SELECT name,value FROM cms_settings FOR UPDATE')->fetchAll(PDO::FETCH_KEY_PAIR);$types=content_types();$byType=array_column($types,null,'machine_name');
         $catalog=view_catalog();$vocabs=vocabularies();$menuIds=[];$viewIds=[];$blockIds=[];
         $report=['menus'=>0,'views'=>0,'blocks'=>0,'drafts'=>0,'skipped'=>0,'warnings'=>[]];
         $menus=array_column(menu_list(),null,'machine_name');
@@ -140,7 +140,7 @@ function site_profile_prepare(array $profile,bool $replaceDrafts): array
 function site_profile_publish(): array
 {
     return site_profile_transaction(static function(PDO $pdo): array{
-        $settings=site_settings();$library=block_library_list();$prepared=site_profile_state($settings);
+        $settings=$pdo->query('SELECT name,value FROM cms_settings FOR UPDATE')->fetchAll(PDO::FETCH_KEY_PAIR);$library=block_library_list();$prepared=site_profile_state($settings);$catalog=view_catalog();$types=content_types();$checked=[];
         $report=['published'=>0,'skipped'=>0,'warnings'=>[]];
         foreach($prepared as $key=>$hash){
             $target=layout_parse_key((string)$key);
@@ -153,9 +153,10 @@ function site_profile_publish(): array
             foreach($layout['items'] as $item){
                 $block=$byId[$item['block_id']];
                 if($item['enabled']&&$block['enabled']&&$block['kind']==='view'){
-                    $view=view_find((int)$block['view_id']);
+                    $viewId=(int)$block['view_id'];if(isset($checked[$viewId])){continue;}
+                    $view=view_find($viewId);
                     if(!$view||!$view['enabled']){throw new InvalidArgumentException('Представление блока «'.$block['label'].'» отключено или удалено.');}
-                    view_normalize_config(view_decode($view),view_catalog(),content_types());
+                    view_normalize_config(view_decode($view),$catalog,$types);$checked[$viewId]=true;
                 }
             }
             layout_save($pdo,$scope,'active',$layout,$level,$id);$report['published']++;
