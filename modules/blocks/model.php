@@ -20,6 +20,7 @@ function block_registry(): array
         'alphabet'=>['label'=>'Алфавитная навигация','category'=>'Системные'],
         'login'=>['label'=>'Вход в управление','category'=>'Системные'],
         'site_map'=>['label'=>'Каталог словарей (ссылка)','category'=>'Системные'],
+        'taxonomy_map'=>['label'=>'Карта сайта по словарям','category'=>'Системные'],
         'views_link'=>['label'=>'Каталог представлений (ссылка)','category'=>'Системные'],
         'site_footer'=>['label'=>'Название сайта и год','category'=>'Системные'],
         'menu'=>['label'=>'Меню','category'=>'Источники данных'],

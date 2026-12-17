@@ -40,10 +40,6 @@
           "kind": "section",
           "type": "author_article",
           "label": "Статьи Владимира Симиненко"
-        },
-        {
-          "kind": "taxonomy",
-          "label": "Карта сайта"
         }
       ]
     },
@@ -108,7 +104,7 @@
     },
     "latest_material": {
       "machine_name": "encyclopedia_latest_material",
-      "label": "Новая статья — material",
+      "label": "Новая статья — Страницы",
       "types": [
         "material"
       ],
@@ -125,7 +121,7 @@
     },
     "popular_material": {
       "machine_name": "encyclopedia_popular_material",
-      "label": "Популярная статья — material",
+      "label": "Популярная статья — Страницы",
       "types": [
         "material"
       ],
@@ -148,7 +144,7 @@
     },
     "latest_concept": {
       "machine_name": "encyclopedia_latest_concept",
-      "label": "Новая статья — concept",
+      "label": "Новая статья — Понятия",
       "types": [
         "concept"
       ],
@@ -165,7 +161,7 @@
     },
     "popular_concept": {
       "machine_name": "encyclopedia_popular_concept",
-      "label": "Популярная статья — concept",
+      "label": "Популярная статья — Понятия",
       "types": [
         "concept"
       ],
@@ -188,7 +184,7 @@
     },
     "latest_school_of_thought": {
       "machine_name": "encyclopedia_latest_school_of_thought",
-      "label": "Новая статья — school_of_thought",
+      "label": "Новая статья — Направления",
       "types": [
         "school_of_thought"
       ],
@@ -205,7 +201,7 @@
     },
     "popular_school_of_thought": {
       "machine_name": "encyclopedia_popular_school_of_thought",
-      "label": "Популярная статья — school_of_thought",
+      "label": "Популярная статья — Направления",
       "types": [
         "school_of_thought"
       ],
@@ -228,7 +224,7 @@
     },
     "latest_person": {
       "machine_name": "encyclopedia_latest_person",
-      "label": "Новая статья — person",
+      "label": "Новая статья — Персоналии",
       "types": [
         "person"
       ],
@@ -245,7 +241,7 @@
     },
     "popular_person": {
       "machine_name": "encyclopedia_popular_person",
-      "label": "Популярная статья — person",
+      "label": "Популярная статья — Персоналии",
       "types": [
         "person"
       ],
@@ -268,7 +264,7 @@
     },
     "latest_work": {
       "machine_name": "encyclopedia_latest_work",
-      "label": "Новая статья — work",
+      "label": "Новая статья — Произведения",
       "types": [
         "work"
       ],
@@ -285,7 +281,7 @@
     },
     "popular_work": {
       "machine_name": "encyclopedia_popular_work",
-      "label": "Популярная статья — work",
+      "label": "Популярная статья — Произведения",
       "types": [
         "work"
       ],
@@ -308,7 +304,7 @@
     },
     "latest_problem_article": {
       "machine_name": "encyclopedia_latest_problem_article",
-      "label": "Новая статья — problem_article",
+      "label": "Новая статья — Проблемные статьи",
       "types": [
         "problem_article"
       ],
@@ -325,7 +321,7 @@
     },
     "popular_problem_article": {
       "machine_name": "encyclopedia_popular_problem_article",
-      "label": "Популярная статья — problem_article",
+      "label": "Популярная статья — Проблемные статьи",
       "types": [
         "problem_article"
       ],
@@ -348,7 +344,7 @@
     },
     "latest_interpretation": {
       "machine_name": "encyclopedia_latest_interpretation",
-      "label": "Новая статья — interpretation",
+      "label": "Новая статья — Интерпретации",
       "types": [
         "interpretation"
       ],
@@ -365,7 +361,7 @@
     },
     "popular_interpretation": {
       "machine_name": "encyclopedia_popular_interpretation",
-      "label": "Популярная статья — interpretation",
+      "label": "Популярная статья — Интерпретации",
       "types": [
         "interpretation"
       ],
@@ -388,7 +384,7 @@
     },
     "latest_author_article": {
       "machine_name": "encyclopedia_latest_author_article",
-      "label": "Новая статья — author_article",
+      "label": "Новая статья — Авторские статьи",
       "types": [
         "author_article"
       ],
@@ -405,7 +401,7 @@
     },
     "popular_author_article": {
       "machine_name": "encyclopedia_popular_author_article",
-      "label": "Популярная статья — author_article",
+      "label": "Популярная статья — Авторские статьи",
       "types": [
         "author_article"
       ],
@@ -428,7 +424,7 @@
     },
     "latest_legacy_article": {
       "machine_name": "encyclopedia_latest_legacy_article",
-      "label": "Новая статья — legacy_article",
+      "label": "Новая статья — Архивные статьи",
       "types": [
         "legacy_article"
       ],
@@ -445,7 +441,7 @@
     },
     "popular_legacy_article": {
       "machine_name": "encyclopedia_popular_legacy_article",
-      "label": "Популярная статья — legacy_article",
+      "label": "Популярная статья — Архивные статьи",
       "types": [
         "legacy_article"
       ],
@@ -649,111 +645,115 @@
     },
     "latest_material": {
       "kind": "view",
-      "label": "Новая статья — material",
+      "label": "Новая статья — Страницы",
       "view": "latest_material",
       "item_limit": 1
     },
     "popular_material": {
       "kind": "view",
-      "label": "Популярная статья — material",
+      "label": "Популярная статья — Страницы",
       "view": "popular_material",
       "item_limit": 1
     },
     "latest_concept": {
       "kind": "view",
-      "label": "Новая статья — concept",
+      "label": "Новая статья — Понятия",
       "view": "latest_concept",
       "item_limit": 1
     },
     "popular_concept": {
       "kind": "view",
-      "label": "Популярная статья — concept",
+      "label": "Популярная статья — Понятия",
       "view": "popular_concept",
       "item_limit": 1
     },
     "latest_school_of_thought": {
       "kind": "view",
-      "label": "Новая статья — school_of_thought",
+      "label": "Новая статья — Направления",
       "view": "latest_school_of_thought",
       "item_limit": 1
     },
     "popular_school_of_thought": {
       "kind": "view",
-      "label": "Популярная статья — school_of_thought",
+      "label": "Популярная статья — Направления",
       "view": "popular_school_of_thought",
       "item_limit": 1
     },
     "latest_person": {
       "kind": "view",
-      "label": "Новая статья — person",
+      "label": "Новая статья — Персоналии",
       "view": "latest_person",
       "item_limit": 1
     },
     "popular_person": {
       "kind": "view",
-      "label": "Популярная статья — person",
+      "label": "Популярная статья — Персоналии",
       "view": "popular_person",
       "item_limit": 1
     },
     "latest_work": {
       "kind": "view",
-      "label": "Новая статья — work",
+      "label": "Новая статья — Произведения",
       "view": "latest_work",
       "item_limit": 1
     },
     "popular_work": {
       "kind": "view",
-      "label": "Популярная статья — work",
+      "label": "Популярная статья — Произведения",
       "view": "popular_work",
       "item_limit": 1
     },
     "latest_problem_article": {
       "kind": "view",
-      "label": "Новая статья — problem_article",
+      "label": "Новая статья — Проблемные статьи",
       "view": "latest_problem_article",
       "item_limit": 1
     },
     "popular_problem_article": {
       "kind": "view",
-      "label": "Популярная статья — problem_article",
+      "label": "Популярная статья — Проблемные статьи",
       "view": "popular_problem_article",
       "item_limit": 1
     },
     "latest_interpretation": {
       "kind": "view",
-      "label": "Новая статья — interpretation",
+      "label": "Новая статья — Интерпретации",
       "view": "latest_interpretation",
       "item_limit": 1
     },
     "popular_interpretation": {
       "kind": "view",
-      "label": "Популярная статья — interpretation",
+      "label": "Популярная статья — Интерпретации",
       "view": "popular_interpretation",
       "item_limit": 1
     },
     "latest_author_article": {
       "kind": "view",
-      "label": "Новая статья — author_article",
+      "label": "Новая статья — Авторские статьи",
       "view": "latest_author_article",
       "item_limit": 1
     },
     "popular_author_article": {
       "kind": "view",
-      "label": "Популярная статья — author_article",
+      "label": "Популярная статья — Авторские статьи",
       "view": "popular_author_article",
       "item_limit": 1
     },
     "latest_legacy_article": {
       "kind": "view",
-      "label": "Новая статья — legacy_article",
+      "label": "Новая статья — Архивные статьи",
       "view": "latest_legacy_article",
       "item_limit": 1
     },
     "popular_legacy_article": {
       "kind": "view",
-      "label": "Популярная статья — legacy_article",
+      "label": "Популярная статья — Архивные статьи",
       "view": "popular_legacy_article",
       "item_limit": 1
+    },
+    "map": {
+      "kind": "taxonomy_map",
+      "label": "Карта сайта"
     }
   },
   "layouts": [
@@ -849,6 +849,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -938,6 +943,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1027,6 +1037,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1144,6 +1159,11 @@
           "material_incoming",
           "after_content",
           30
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1216,6 +1236,11 @@
           "page_taxonomy_main",
           "content",
           20
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1298,6 +1323,11 @@
           "vocabulary_terms",
           "content",
           20
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1390,6 +1420,11 @@
           "term_materials",
           "content",
           30
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1462,6 +1497,11 @@
           "page_search_main",
           "content",
           20
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1534,6 +1574,11 @@
           "page_views_main",
           "content",
           20
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1606,6 +1651,11 @@
           "page_view_main",
           "content",
           20
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1724,6 +1774,11 @@
           "material_incoming",
           "after_content",
           30
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1814,6 +1869,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -1932,6 +1992,11 @@
           "material_incoming",
           "after_content",
           30
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -2022,6 +2087,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -2140,6 +2210,11 @@
           "material_incoming",
           "after_content",
           30
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -2230,6 +2305,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -2348,6 +2428,11 @@
           "material_incoming",
           "after_content",
           30
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -2438,6 +2523,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -2556,6 +2646,11 @@
           "material_incoming",
           "after_content",
           30
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -2646,6 +2741,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -2764,6 +2864,11 @@
           "material_incoming",
           "after_content",
           30
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -2854,6 +2959,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -2972,6 +3082,11 @@
           "material_incoming",
           "after_content",
           30
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -3062,6 +3177,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -3185,6 +3305,11 @@
           "byline",
           "page_header",
           40
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -3275,6 +3400,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -3393,6 +3523,11 @@
           "material_incoming",
           "after_content",
           30
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -3483,6 +3618,11 @@
           "right",
           40,
           true
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     },
@@ -3556,6 +3696,11 @@
           "material_text",
           "content",
           20
+        ],
+        [
+          "map",
+          "header",
+          35
         ]
       ]
     }

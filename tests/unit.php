@@ -342,3 +342,18 @@ check(page_catalog_normalize([], $catalogTypes)===['home'=>'latest','scope'=>'al
 try{page_catalog_normalize(['scope'=>'selected','types'=>[]],$catalogTypes,true);check(false,'empty selected catalog');}catch(InvalidArgumentException $e){check(true,'empty selected catalog rejected');}
 check(page_catalog_profile(['catalog_profile'=>'general'],[])==='general','explicit profile');
 check(block_matches(array_replace(block_defaults(),['page_scope'=>'section','page_key'=>'7']),page_target_context('section',7)),'section specific block');
+require_once CMS_ROOT.'/modules/site/profile.php';
+if(is_file(CMS_ROOT.'/site/config/presentations.json')){
+    $profile=site_profile_read();$profileIds=[];$profileLibrary=[];
+    foreach($profile['blocks'] as $key=>$spec){
+        $id=count($profileLibrary)+1;$profileIds[$key]=$id;
+        $profileLibrary[]=['id'=>$id,'kind'=>$spec['kind'],'label'=>$spec['label']??$key,'enabled'=>1];
+        check(isset(block_registry()[$spec['kind']]),'profile uses registered block kind');
+    }
+    foreach($profile['layouts'] as $spec){
+        $layout=layout_normalize($spec['scope'],'blocks',site_profile_placements($spec,$profileIds),$profileLibrary);
+        layout_validate_active($spec['scope'],$layout,$profileLibrary);
+        check(true,'profile layout mandatory sources');
+    }
+}
+

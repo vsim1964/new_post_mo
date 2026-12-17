@@ -291,3 +291,18 @@ html.postmo-map-open{overflow:hidden}
 /* Reserved navigation item: no destination until the books section is defined. */
 .theme-postmo .postmo-nav .postmo-nav-pending{display:inline-block;padding:6px 9px;border-radius:8px;color:var(--postmo-muted);cursor:default}
 @media(max-width:520px){.theme-postmo .postmo-nav .postmo-nav-pending{font-size:.81rem;padding:6px 7px}}
+
+/* Composition styling only: order, content and queries belong to the CMS configuration. */
+.theme-postmo.composed-page .composed-header{justify-content:center;gap:12px}
+.theme-postmo.composed-page .composed-header .site-block,.theme-postmo.composed-page .composed-navigation .site-block{border:0;box-shadow:none;background:transparent;padding:8px}
+.theme-postmo.composed-page .block-site-title{font-family:var(--cms-heading-font);font-size:1.7rem;font-weight:650}
+.theme-postmo.composed-page .composed-navigation .site-menu-list{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.theme-postmo.composed-page .composed-navigation{justify-content:center;border-block:1px solid var(--postmo-line)}
+.theme-postmo.composed-page .region-page-header [data-block-kind="material_title"]{background:transparent;border:0;box-shadow:none}
+.theme-postmo.composed-page .context-object-title{font-size:clamp(2rem,4vw,3.3rem);line-height:1.15;margin:0}
+.theme-postmo.composed-page [data-block-kind="material_text"] .article-body,.theme-postmo.composed-page [data-block-kind="material_text"] .rich-content{font-size:1.12rem;line-height:1.3}
+.theme-postmo.composed-page .region-right .custom-values dd{line-height:1.3}
+.theme-postmo.composed-page .region-right .view-cards{grid-template-columns:1fr}
+.theme-postmo.composed-page .region-right .view-item h2{font-size:1.1rem}
+.theme-postmo.composed-page .composed-footer{align-items:flex-start;border-top:1px solid var(--postmo-line)}
+.theme-postmo.composed-page .composed-footer .site-block{flex:1 1 240px}

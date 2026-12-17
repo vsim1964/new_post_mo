@@ -11,13 +11,14 @@ function page_start(string $title,bool $admin=false,array $context=[]): void
     $candidates=$themed?page_presentation_public_candidates($context):[];
     foreach($candidates as $layout){
         $context['layout_mode']=$layout['mode'];
+        $context['layout_has_alphabet']=false;foreach($layout['rows'] as $r){if($r['kind']==='alphabet'&&$r['enabled']&&$r['block_enabled']){$context['layout_has_alphabet']=true;break;}}
         $renderedKinds=[];
         $regions=prepare_public_regions($context,$layout['rows'],$renderedKinds);
         // Never replace the native content if a mandatory renderer produced no output.
         if($layout['mode']==='blocks'&&!layout_render_complete($context['scope'],$renderedKinds)){
             if(page_presentation_is_preview()){page_presentation_preview_error('Обязательный блок не вывел содержимое. Проверьте компоновку.');}
             error_log('CMS layout fallback: mandatory content unavailable');
-            unset($context['layout_mode']);
+            unset($context['layout_mode'],$context['layout_has_alphabet']);
             continue;
         }
         $columns=region_columns($regions);

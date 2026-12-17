@@ -27,6 +27,7 @@ $GLOBALS['cms_page_layout']['regions']=$regions;
 <link rel="stylesheet" href="<?= e(url('theme-css.php')) ?>">
 <link rel="stylesheet" href="<?= e(url('assets/css/rich-editor.css?v='.CMS_VERSION)) ?>">
 <?php render_extension_assets(); ?>
+<script src="<?= e(url('assets/js/taxonomy-map.js?v='.CMS_VERSION)) ?>" defer></script>
 </head><body class="public-theme theme-postmo<?= $isCatalog?' postmo-home':'' ?>">
 <a class="postmo-skip" href="#postmo-content">Перейти к содержанию</a>
 <header class="topbar postmo-header"><div class="wrap postmo-header-inner">

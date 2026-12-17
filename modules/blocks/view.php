@@ -75,6 +75,8 @@ function render_library_block(array $block,array $context): void
             ?><nav class="library-alphabet" aria-label="Алфавитный указатель"><a href="<?= e(page_catalog_url('',$type)) ?>"<?= $letter===''?' aria-current="page"':'' ?>>Все</a><?php foreach(page_catalog_letters() as $l): ?><a href="<?= e(page_catalog_url($l,$type)) ?>"<?= $letter===$l?' aria-current="page"':'' ?>><?= e($l==='latin'?'A–Z':($l==='other'?'#':$l)) ?></a><?php endforeach; ?></nav><?php break;
         case 'login':
             echo '<a href="'.e(url('admin/')).'">Вход / управление</a>';break;
+        case 'taxonomy_map':
+            render_taxonomy_map_block();break;
         case 'site_map':
             echo '<a href="'.e(url('taxonomy.php')).'">Каталог словарей</a>';break;
         case 'views_link':
